@@ -231,3 +231,22 @@ test('面板可用宽度没有写死的像素上限', () => {
   assert.match(block, /window\.innerWidth - 24/, '没有视口约束')
   assert.match(block, /spaceRight/, '没有锚点空间约束')
 })
+
+// ## 第三标签的两屏宽窄差得多（2026-12-04）
+//
+// 用「所有页的最大宽度」会让窄的那屏右侧空出一大块。
+// 所以那里按当前页量 —— 而这只在那一处开启：
+// 它改变了「各页等宽」这个前提，位移按每页自己的宽度算。
+test('第三标签按当前页宽度，第一二标签不变', () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  // Pager 有开关，默认关闭（第一二标签的行为不变）
+  assert.match(src, /fitPage = false/, 'fitPage 没有默认关闭')
+  // 第三标签那一处打开它
+  const at = src.indexOf('pages: [componentsPage, eventsPage]')
+  assert.ok(at > 0, '没找到第三标签的 Pager')
+  const block = src.slice(at - 200, at + 400)
+  assert.match(block, /fitPage: true/, '第三标签没有开启按当前页量')
+  // 其他地方不许开启
+  const count = (src.match(/fitPage: true/g) ?? []).length
+  assert.equal(count, 1, `fitPage: true 出现了 ${count} 次，应当只有一处`)
+})
