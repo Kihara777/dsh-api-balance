@@ -184,6 +184,16 @@ test("反证：减少动态效果时面板显隐也直接跳变（不在淡出�
 //   ① 外层容器也放开（否则子页被外层裁住，量到的还是旧值）
 //   ② 用 auto 而不是 max-content（后者无限撑开，页内两栏会挤在一起）
 //   ③ 放开的宽度必须收回（否则每页永久停在 auto，不再受 pageW 约束）
+test('**只量当前页**，不是所有页的最大值', async () => {
+  // 2026-12-04 她定的：max(所有页) 会让「新加一页就要额外考虑排版」。
+  // 正确语义是「浮窗宽度 = 当前页的内容宽度」。
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  const at = src.indexOf('react.useLayoutEffect(() => {', src.indexOf('function Pager('))
+  const block = src.slice(at, at + 2200)
+  assert.match(block, /pageRefs\.current\[pageIndex\]/, '没有按 pageIndex 取当前页')
+  assert.equal(/for \(const el of pageRefs\.current\)/.test(block), false, '仍在遍历所有页')
+})
+
 test('测量前放开宽度，量完收回', async () => {
   const src = readFileSync(CLIENT_PATH, 'utf8')
   const at = src.indexOf('react.useLayoutEffect(() => {', src.indexOf('function Pager('))
