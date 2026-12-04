@@ -293,3 +293,23 @@ test('**跨组件共享的 state 必须声明在用它之前**', () => {
     if (useAt > 0) assert.ok(declAt < useAt, `${name} 在声明前被使用`)
   }
 })
+
+// ## 横滑要能从竖向列表上抢到手势（2026-12-04）
+//
+// 症状：第三标签第二屏是竖向滚动列表，**横滑回不到上一屏**。
+// 两个原因：
+//   ① `setPointerCapture` 写在 setState 的回调里 —— 那个回调不保证
+//      在当前事件里同步执行，而 `event.currentTarget` 出了事件就失效，
+//      于是 capture 静默失败（外面还有 try/catch 吞掉）。
+//   ② 判据是「横向 > 纵向」—— 竖列表上手指总带纵向分量，列表先赢。
+test('横滑判据在事件体内同步 capture，且留纵向余量', () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  const at = src.indexOf('const onPointerMove = (event) => {')
+  assert.ok(at > 0, '没找到 onPointerMove')
+  const block = src.slice(at, at + 1600)
+  // ① 不许把 setPointerCapture 放进 setDrag 的回调里
+  assert.equal(/setDrag\(\s*\(current\)/.test(block), false, '还在 setState 回调里做副作用')
+  assert.match(block, /event\.currentTarget\.setPointerCapture/, '没有同步 capture')
+  // ② 判据要有余量（不是纯 > 纵向）
+  assert.match(block, /\* 1\.2/, '判据没有给纵向留余量')
+})
