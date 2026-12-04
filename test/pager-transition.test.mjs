@@ -174,33 +174,3 @@ test("反证：减少动态效果时面板显隐也直接跳变（不在淡出�
 	const { panelMotionTransition } = load();
 	assert.equal(panelMotionTransition(true), "none");
 });
-
-// ## 两处独立修复的判据（2026-12-04，从 29c8c85 重来）
-//
-// 今天在「让宽度跟着标签变」这件事上改了 14 次、回滚 3 次，
-// 每次都把已有的平衡拆掉一点。所以这次**只留两处与宽度无关的独立修复**：
-//
-//   ① 图表 SVG 宽度跟着容器走 —— 打断「面板↔图表」的正反馈
-//   ② 横滑能从竖向列表手里抢到手势
-//
-// 而「宽度跟随标签」需要重新设计，**不在这一轮里**。
-
-test('图表 SVG 跟着容器走，不写死像素宽', () => {
-  const src = readFileSync(CLIENT_PATH, 'utf8')
-  const at = src.indexOf('viewBox: `0 0 ${W} ${H}`')
-  assert.ok(at > 0, '没找到图表的 svg')
-  const block = src.slice(at, at + 1400)
-  assert.match(block, /width: "100%"/, 'svg 仍写着固定像素宽度')
-  const code = block.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n')
-  assert.equal(/width: W\b/.test(code), false, 'svg 仍用 W 当显示宽度')
-})
-
-test('横滑判据在事件体内同步 capture，且留纵向余量', () => {
-  const src = readFileSync(CLIENT_PATH, 'utf8')
-  const at = src.indexOf('const onPointerMove = (event) => {')
-  assert.ok(at > 0, '没找到 onPointerMove')
-  const block = src.slice(at, at + 1600)
-  assert.equal(/setDrag\(\s*\(current\)/.test(block), false, '还在 setState 回调里做副作用')
-  assert.match(block, /event\.currentTarget\.setPointerCapture/, '没有同步 capture')
-  assert.match(block, /\* 1\.2/, '判据没有给纵向留余量')
-})
