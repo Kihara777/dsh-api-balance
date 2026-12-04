@@ -175,141 +175,32 @@ test("反证：减少动态效果时面板显隐也直接跳变（不在淡出�
 	assert.equal(panelMotionTransition(true), "none");
 });
 
-// ## 测量时必须先放开宽度（2026-12-04）
+// ## 两处独立修复的判据（2026-12-04，从 29c8c85 重来）
 //
-// 每页吃 `width: ${pageW}px`，而 `scrollWidth` 永远不小于那个宽度 ——
-// 于是测量读到的是上一次的自己，宽度由「先打开的那一页」定死。
+// 今天在「让宽度跟着标签变」这件事上改了 14 次、回滚 3 次，
+// 每次都把已有的平衡拆掉一点。所以这次**只留两处与宽度无关的独立修复**：
 //
-// 修法是先放开、量完收回。而这里要守三件事，少一件就会坏：
-//   ① 外层容器也放开（否则子页被外层裁住，量到的还是旧值）
-//   ② 用 auto 而不是 max-content（后者无限撑开，页内两栏会挤在一起）
-//   ③ 放开的宽度必须收回（否则每页永久停在 auto，不再受 pageW 约束）
-test('**页宽恒等于容器宽** —— 二者不可能背离', async () => {
-  // 2026-12-04 的最后一击：页宽和容器宽曾是两个独立的数，于是
-  //     页比容器宽 → marginLeft:auto 推右的元素被推出可见区（数字整列看不见）
-  //     两侧交错   → 相邻两页的内容互相压
-  //
-  // 现在页宽 = 容器的 100%，位移按容器实测宽度算。
-  const src = readFileSync(CLIENT_PATH, 'utf8')
-  const pageAt = src.indexOf('alignSelf: "flex-start"')
-  assert.ok(pageAt > 0, '没找到页节点')
-  const pageBlock = src.slice(pageAt - 400, pageAt + 40)
-  assert.match(pageBlock, /width: "100%"/, '页宽不是容器的 100%')
-  assert.equal(/width: `\$\{pageW\}px`/.test(pageBlock), false, '页宽仍在用 pageW')
-  // 位移按容器实测宽度
-  assert.match(src, /pagerOffset\(pageIndex, viewportW, drag\)/, '位移没按容器实测宽度算')
-})
+//   ① 图表 SVG 宽度跟着容器走 —— 打断「面板↔图表」的正反馈
+//   ② 横滑能从竖向列表手里抢到手势
+//
+// 而「宽度跟随标签」需要重新设计，**不在这一轮里**。
 
-test('**两个宽度各管一件事** —— 等宽与容器宽度不能共用一个变量', async () => {
-  // 2026-12-04 的教训：一个 pageW 同时承担「各页等宽（拖动位移要用）」
-  // 与「容器多宽」两种语义，于是
-  //
-  //     各页宽度不同 → 位移算错 → **两页叠在一起**
-  //     容器按单页定宽 → 另一页被裁或右边留白
-  //
-  // 现在拆成：
-  //     pageW         各页等宽（取所有页最宽者）
-  //     pageContentW  当前页自己要多宽（报给面板，决定容器）
-  const src = readFileSync(CLIENT_PATH, 'utf8')
-  const at = src.indexOf('react.useLayoutEffect(() => {', src.indexOf('function Pager('))
-  const block = src.slice(at, at + 2600)
-  assert.match(block, /setPageW\(uniform\)/, '没有给「等宽」单独算一个值')
-  assert.match(block, /setPageContentW\(own\)/, '没有给「当前页所需宽度」单独算一个值')
-  assert.match(block, /onContentWidth\(own\)/, '没有把它报给面板')
-})
-
-test('测量前放开宽度，量完收回', async () => {
-  const src = readFileSync(CLIENT_PATH, 'utf8')
-  const at = src.indexOf('react.useLayoutEffect(() => {', src.indexOf('function Pager('))
-  const block = src.slice(at, at + 3000)
-
-  assert.match(block, /style\.width = "auto"/, '没有放开宽度')
-  assert.match(block, /style\.width = previousWidth/, '没有收回宽度')
-  // **外层不再放开** —— 它是 width:100%，跟着面板走（2026-12-04 解耦）
-  const outerAt = src.indexOf('ref: viewportRef')
-  assert.ok(outerAt > 0, '外层容器没有 ref')
-  const outerBlock = src.slice(outerAt, outerAt + 700)
-  assert.match(outerBlock, /width: "100%"/, '外层仍由 pageW 决定宽度')
-  // **不许用 max-content** —— 它是「无限撑开」，会把页内布局挤坏
-  assert.equal(block.includes('max-content'), false, '用了 max-content —— 会把两栏挤在一起')
-})
-
-// ## 标签行不许换行（2026-12-04）
-//
-// 这一行只有三个标签 + 一个「峰时计费」徽章 + 设置按钮。
-// `wrap` 在低峰时刚好排得下、高峰时多出那个徽章就排不下 ——
-// **于是设置按钮被挤到第二行**，而它只在一半时间出现，很难复现。
-test('标签行不换行，设置按钮不被挤下去', () => {
-  const src = readFileSync(CLIENT_PATH, 'utf8')
-  const at = src.indexOf('const normalContent = react.createElement(')
-  const block = src.slice(at, at + 4000)
-  assert.match(block, /flexWrap: "nowrap"/, '标签行还会换行')
-  assert.equal(/flexWrap: "wrap"/.test(block), false, '标签行仍写着 wrap')
-  // 设置按钮必须被一个不收缩的容器包住
-  assert.match(block, /flex: "0 0 auto", display: "flex" \} \}, settingsButton/, '设置按钮没有被保护')
-})
-
-// ## 图表不能参与「面板宽度」的决定（2026-12-04）
-//
-// 原来的循环：
-//
-//     面板宽度 ← 量内容 ← 内容里有 SVG(width 写死) ← 面板宽度
-//
-// 一个正反馈 —— 它会把面板顶到上限，也让「按当前页量宽度」不成立
-// （量到的永远是上一轮自己撑出来的值）。
-//
-// 修法：SVG 用 `width: 100%`，显示宽度交给容器；`viewBox` 仍按内容坐标。
 test('图表 SVG 跟着容器走，不写死像素宽', () => {
   const src = readFileSync(CLIENT_PATH, 'utf8')
   const at = src.indexOf('viewBox: `0 0 ${W} ${H}`')
   assert.ok(at > 0, '没找到图表的 svg')
-  const block = src.slice(at, at + 900)
+  const block = src.slice(at, at + 1400)
   assert.match(block, /width: "100%"/, 'svg 仍写着固定像素宽度')
-  // **跳过注释** —— 那段注释里正写着「原来写死 width: W」这句反例。
   const code = block.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n')
   assert.equal(/width: W\b/.test(code), false, 'svg 仍用 W 当显示宽度')
 })
 
-// ## 先声明后用（2026-12-04）
-//
-// 一天的两次事故都是它：
-//   - index.js 里 hostId 在 credentials 之前取 → 插件整块不加载
-//   - client.js 里 pagerNeedW 声明在下面 → **组件渲染抛异常 → 圆圈消失**
-//
-// 而两次的现象都离真因很远（404、插件消失）。所以钉一条静态判据：
-// **每个 useState 的声明位置必须在使用它之前。**
-test('**跨组件共享的 state 必须声明在用它之前**', () => {
-  // 全量判「每个 state 是否先声明后用」不可行：`menu`、`active`、`state`
-  // 这类名字在别处到处出现，正则分不清是哪个组件的。
-  //
-  // 所以只钉**真正会跨很远使用的那一个** —— 面板宽度与屏幕所需宽度。
-  // 2026-12-04 的两次事故都出在这一类：声明在下面、引用在上面，
-  // ReferenceError → **组件整个不渲染 → 圆圈消失**。
-  const src = readFileSync(CLIENT_PATH, 'utf8')
-  for (const name of ['pagerNeedW', 'panelWidth']) {
-    const declAt = src.indexOf(`const [${name}, set`)
-    const useAt = src.indexOf(`typeof ${name} ===`)
-    assert.ok(declAt > 0, `${name} 没有声明`)
-    if (useAt > 0) assert.ok(declAt < useAt, `${name} 在声明前被使用`)
-  }
-})
-
-// ## 横滑要能从竖向列表上抢到手势（2026-12-04）
-//
-// 症状：第三标签第二屏是竖向滚动列表，**横滑回不到上一屏**。
-// 两个原因：
-//   ① `setPointerCapture` 写在 setState 的回调里 —— 那个回调不保证
-//      在当前事件里同步执行，而 `event.currentTarget` 出了事件就失效，
-//      于是 capture 静默失败（外面还有 try/catch 吞掉）。
-//   ② 判据是「横向 > 纵向」—— 竖列表上手指总带纵向分量，列表先赢。
 test('横滑判据在事件体内同步 capture，且留纵向余量', () => {
   const src = readFileSync(CLIENT_PATH, 'utf8')
   const at = src.indexOf('const onPointerMove = (event) => {')
   assert.ok(at > 0, '没找到 onPointerMove')
   const block = src.slice(at, at + 1600)
-  // ① 不许把 setPointerCapture 放进 setDrag 的回调里
   assert.equal(/setDrag\(\s*\(current\)/.test(block), false, '还在 setState 回调里做副作用')
   assert.match(block, /event\.currentTarget\.setPointerCapture/, '没有同步 capture')
-  // ② 判据要有余量（不是纯 > 纵向）
   assert.match(block, /\* 1\.2/, '判据没有给纵向留余量')
 })
