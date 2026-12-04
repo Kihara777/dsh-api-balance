@@ -200,9 +200,12 @@ test('测量前放开宽度，量完收回', async () => {
   const block = src.slice(at, at + 3000)
 
   assert.match(block, /style\.width = "auto"/, '没有放开宽度')
-  assert.match(block, /style\.width = prev/, '没有收回宽度')
-  // 外层：viewportRef 存在，且也放开
-  assert.match(block, /viewportRef\.current/, '没有放开外层容器')
+  assert.match(block, /style\.width = previousWidth/, '没有收回宽度')
+  // **外层不再放开** —— 它是 width:100%，跟着面板走（2026-12-04 解耦）
+  const outerAt = src.indexOf('ref: viewportRef')
+  assert.ok(outerAt > 0, '外层容器没有 ref')
+  const outerBlock = src.slice(outerAt, outerAt + 700)
+  assert.match(outerBlock, /width: "100%"/, '外层仍由 pageW 决定宽度')
   // **不许用 max-content** —— 它是「无限撑开」，会把页内布局挤坏
   assert.equal(block.includes('max-content'), false, '用了 max-content —— 会把两栏挤在一起')
 })
