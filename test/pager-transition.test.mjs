@@ -174,3 +174,25 @@ test("反证：减少动态效果时面板显隐也直接跳变（不在淡出�
 	const { panelMotionTransition } = load();
 	assert.equal(panelMotionTransition(true), "none");
 });
+
+// ## 测量时必须先放开宽度（2026-12-04）
+//
+// 每页吃 `width: ${pageW}px`，而 `scrollWidth` 永远不小于那个宽度 ——
+// 于是测量读到的是上一次的自己，宽度由「先打开的那一页」定死。
+//
+// 修法是先放开、量完收回。而这里要守三件事，少一件就会坏：
+//   ① 外层容器也放开（否则子页被外层裁住，量到的还是旧值）
+//   ② 用 auto 而不是 max-content（后者无限撑开，页内两栏会挤在一起）
+//   ③ 放开的宽度必须收回（否则每页永久停在 auto，不再受 pageW 约束）
+test('测量前放开宽度，量完收回', async () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  const at = src.indexOf('react.useLayoutEffect(() => {', src.indexOf('function Pager('))
+  const block = src.slice(at, at + 3000)
+
+  assert.match(block, /style\.width = "auto"/, '没有放开宽度')
+  assert.match(block, /style\.width = prev/, '没有收回宽度')
+  // 外层：viewportRef 存在，且也放开
+  assert.match(block, /viewportRef\.current/, '没有放开外层容器')
+  // **不许用 max-content** —— 它是「无限撑开」，会把页内布局挤坏
+  assert.equal(block.includes('max-content'), false, '用了 max-content —— 会把两栏挤在一起')
+})
