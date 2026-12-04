@@ -253,3 +253,27 @@ test('图表 SVG 跟着容器走，不写死像素宽', () => {
   const code = block.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n')
   assert.equal(/width: W\b/.test(code), false, 'svg 仍用 W 当显示宽度')
 })
+
+// ## 先声明后用（2026-12-04）
+//
+// 一天的两次事故都是它：
+//   - index.js 里 hostId 在 credentials 之前取 → 插件整块不加载
+//   - client.js 里 pagerNeedW 声明在下面 → **组件渲染抛异常 → 圆圈消失**
+//
+// 而两次的现象都离真因很远（404、插件消失）。所以钉一条静态判据：
+// **每个 useState 的声明位置必须在使用它之前。**
+test('**跨组件共享的 state 必须声明在用它之前**', () => {
+  // 全量判「每个 state 是否先声明后用」不可行：`menu`、`active`、`state`
+  // 这类名字在别处到处出现，正则分不清是哪个组件的。
+  //
+  // 所以只钉**真正会跨很远使用的那一个** —— 面板宽度与屏幕所需宽度。
+  // 2026-12-04 的两次事故都出在这一类：声明在下面、引用在上面，
+  // ReferenceError → **组件整个不渲染 → 圆圈消失**。
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  for (const name of ['pagerNeedW', 'panelWidth']) {
+    const declAt = src.indexOf(`const [${name}, set`)
+    const useAt = src.indexOf(`typeof ${name} ===`)
+    assert.ok(declAt > 0, `${name} 没有声明`)
+    if (useAt > 0) assert.ok(declAt < useAt, `${name} 在声明前被使用`)
+  }
+})
