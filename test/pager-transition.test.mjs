@@ -313,3 +313,24 @@ test('横滑判据在事件体内同步 capture，且留纵向余量', () => {
   // ② 判据要有余量（不是纯 > 纵向）
   assert.match(block, /\* 1\.2/, '判据没有给纵向留余量')
 })
+
+// ## 内容块不该由窗口宽度决定（2026-12-04）
+//
+// 「标签左、数值右」如果靠 `marginLeft: auto` 实现，就等于要求
+// 「内容两端对齐 → 容器够宽 → 容器宽到窗口」——
+// 于是「这一块该多宽」变成了「窗口有多大」。
+//
+// 测试形态：数值行用两列 grid + 固定列间距，块宽按内容取。
+test('数值行用 grid 而不拉满', () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  const at = src.indexOf('const metricRow = (label, value, extra) =>')
+  assert.ok(at > 0, '没找到 metricRow')
+  const block = src.slice(at, at + 1400)
+  assert.match(block, /display: "grid"/, 'metricRow 还是 flex')
+  assert.match(block, /gridTemplateColumns/, '没有两列定义')
+  assert.match(block, /justifyContent: "start"/, '没有「不撑满」')
+  // 值那一列不许再用 marginLeft: auto 拉右缘
+  const valueAt = block.indexOf('textAlign: "right"')
+  assert.ok(valueAt > 0, '值列没有 textAlign: right')
+  assert.equal(/marginLeft: "auto"/.test(block), false, '还在用 marginLeft: auto 拉满')
+})
