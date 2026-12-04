@@ -184,14 +184,22 @@ test("反证：减少动态效果时面板显隐也直接跳变（不在淡出�
 //   ① 外层容器也放开（否则子页被外层裁住，量到的还是旧值）
 //   ② 用 auto 而不是 max-content（后者无限撑开，页内两栏会挤在一起）
 //   ③ 放开的宽度必须收回（否则每页永久停在 auto，不再受 pageW 约束）
-test('**只量当前页**，不是所有页的最大值', async () => {
-  // 2026-12-04 她定的：max(所有页) 会让「新加一页就要额外考虑排版」。
-  // 正确语义是「浮窗宽度 = 当前页的内容宽度」。
+test('**两个宽度各管一件事** —— 等宽与容器宽度不能共用一个变量', async () => {
+  // 2026-12-04 的教训：一个 pageW 同时承担「各页等宽（拖动位移要用）」
+  // 与「容器多宽」两种语义，于是
+  //
+  //     各页宽度不同 → 位移算错 → **两页叠在一起**
+  //     容器按单页定宽 → 另一页被裁或右边留白
+  //
+  // 现在拆成：
+  //     pageW         各页等宽（取所有页最宽者）
+  //     pageContentW  当前页自己要多宽（报给面板，决定容器）
   const src = readFileSync(CLIENT_PATH, 'utf8')
   const at = src.indexOf('react.useLayoutEffect(() => {', src.indexOf('function Pager('))
-  const block = src.slice(at, at + 2200)
-  assert.match(block, /pageRefs\.current\[pageIndex\]/, '没有按 pageIndex 取当前页')
-  assert.equal(/for \(const el of pageRefs\.current\)/.test(block), false, '仍在遍历所有页')
+  const block = src.slice(at, at + 2600)
+  assert.match(block, /setPageW\(uniform\)/, '没有给「等宽」单独算一个值')
+  assert.match(block, /setPageContentW\(own\)/, '没有给「当前页所需宽度」单独算一个值')
+  assert.match(block, /onContentWidth\(own\)/, '没有把它报给面板')
 })
 
 test('测量前放开宽度，量完收回', async () => {
