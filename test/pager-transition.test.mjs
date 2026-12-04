@@ -174,3 +174,22 @@ test("反证：减少动态效果时面板显隐也直接跳变（不在淡出�
 	const { panelMotionTransition } = load();
 	assert.equal(panelMotionTransition(true), "none");
 });
+
+// ## 同一面板里的明细行必须同一形态（2026-12-04）
+//
+// 症状（她指出的第一处明显问题）：
+//
+//     ■ 系统提示词        ← 标签在左
+//     ~13k               ← **数值换到下一行，也在左**
+//
+// 原因：`dt` / `dd` 都是块级元素，各占一行；而同一面板里「余额」
+// 那几条用的是 flex + 一行两端。**两套形态并存，看起来就是没对齐。**
+test('用量明细行是一行两端，不是上下两行', () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  // 有两个 USAGE_ROWS.map：第一个算分段宽度，第二个才是渲染。
+  const at = src.indexOf('USAGE_ROWS.map((row) =>', src.indexOf('USAGE_ROWS.map((row) =>') + 1)
+  assert.ok(at > 0, '没找到用法明细行')
+  const block = src.slice(at, at + 2600)
+  assert.match(block, /display: "flex"/, '仍是块级上下两行')
+  assert.match(block, /marginLeft: "auto"/, '数值没有推到右缘')
+})
