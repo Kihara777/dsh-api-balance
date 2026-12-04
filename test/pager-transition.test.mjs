@@ -196,3 +196,18 @@ test('测量前放开宽度，量完收回', async () => {
   // **不许用 max-content** —— 它是「无限撑开」，会把页内布局挤坏
   assert.equal(block.includes('max-content'), false, '用了 max-content —— 会把两栏挤在一起')
 })
+
+// ## 标签行不许换行（2026-12-04）
+//
+// 这一行只有三个标签 + 一个「峰时计费」徽章 + 设置按钮。
+// `wrap` 在低峰时刚好排得下、高峰时多出那个徽章就排不下 ——
+// **于是设置按钮被挤到第二行**，而它只在一半时间出现，很难复现。
+test('标签行不换行，设置按钮不被挤下去', () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  const at = src.indexOf('const normalContent = react.createElement(')
+  const block = src.slice(at, at + 4000)
+  assert.match(block, /flexWrap: "nowrap"/, '标签行还会换行')
+  assert.equal(/flexWrap: "wrap"/.test(block), false, '标签行仍写着 wrap')
+  // 设置按钮必须被一个不收缩的容器包住
+  assert.match(block, /flex: "0 0 auto", display: "flex" \} \}, settingsButton/, '设置按钮没有被保护')
+})
