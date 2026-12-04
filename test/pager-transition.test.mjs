@@ -213,3 +213,21 @@ test('明细行的数值可以折行，不被裁切', () => {
   assert.match(block, /overflowWrap: "anywhere"/, '没有允许折行')
   assert.match(block, /textAlign: "right"/, '折行后没有右对齐')
 })
+
+// ## 面板宽度上限只由屏幕空间决定（2026-12-04）
+//
+// 原来还额外 `Math.min(640, …)`，于是 640 成了真正的瓶颈：
+// 「金额  10.69 CNY」这种两端对齐装不下，数值从右边溢出被裁掉
+// （显示成 `10.69 CN'`）。
+//
+// 她定的是「装得下就够」。所以上限只该由**屏幕空间**决定。
+test('面板可用宽度没有写死的像素上限', () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  const at = src.indexOf('const spaceRight = Math.round(anchor.right')
+  assert.ok(at > 0, '没找到可用宽度的计算')
+  const block = src.slice(at, at + 400)
+  assert.equal(/Math\.min\(640/.test(block), false, '还有 640 的固定上限')
+  // 仍要受「视口 − 24」与锚点空间约束（不出屏）
+  assert.match(block, /window\.innerWidth - 24/, '没有视口约束')
+  assert.match(block, /spaceRight/, '没有锚点空间约束')
+})
