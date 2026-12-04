@@ -184,6 +184,22 @@ test("反证：减少动态效果时面板显隐也直接跳变（不在淡出�
 //   ① 外层容器也放开（否则子页被外层裁住，量到的还是旧值）
 //   ② 用 auto 而不是 max-content（后者无限撑开，页内两栏会挤在一起）
 //   ③ 放开的宽度必须收回（否则每页永久停在 auto，不再受 pageW 约束）
+test('**页宽恒等于容器宽** —— 二者不可能背离', async () => {
+  // 2026-12-04 的最后一击：页宽和容器宽曾是两个独立的数，于是
+  //     页比容器宽 → marginLeft:auto 推右的元素被推出可见区（数字整列看不见）
+  //     两侧交错   → 相邻两页的内容互相压
+  //
+  // 现在页宽 = 容器的 100%，位移按容器实测宽度算。
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  const pageAt = src.indexOf('alignSelf: "flex-start"')
+  assert.ok(pageAt > 0, '没找到页节点')
+  const pageBlock = src.slice(pageAt - 400, pageAt + 40)
+  assert.match(pageBlock, /width: "100%"/, '页宽不是容器的 100%')
+  assert.equal(/width: `\$\{pageW\}px`/.test(pageBlock), false, '页宽仍在用 pageW')
+  // 位移按容器实测宽度
+  assert.match(src, /pagerOffset\(pageIndex, viewportW, drag\)/, '位移没按容器实测宽度算')
+})
+
 test('**两个宽度各管一件事** —— 等宽与容器宽度不能共用一个变量', async () => {
   // 2026-12-04 的教训：一个 pageW 同时承担「各页等宽（拖动位移要用）」
   // 与「容器多宽」两种语义，于是
