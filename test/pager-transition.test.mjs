@@ -221,3 +221,24 @@ test('标签行不换行，设置按钮不被挤下去', () => {
   // 设置按钮必须被一个不收缩的容器包住
   assert.match(block, /flex: "0 0 auto", display: "flex" \} \}, settingsButton/, '设置按钮没有被保护')
 })
+
+// ## 图表不能参与「面板宽度」的决定（2026-12-04）
+//
+// 原来的循环：
+//
+//     面板宽度 ← 量内容 ← 内容里有 SVG(width 写死) ← 面板宽度
+//
+// 一个正反馈 —— 它会把面板顶到上限，也让「按当前页量宽度」不成立
+// （量到的永远是上一轮自己撑出来的值）。
+//
+// 修法：SVG 用 `width: 100%`，显示宽度交给容器；`viewBox` 仍按内容坐标。
+test('图表 SVG 跟着容器走，不写死像素宽', () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  const at = src.indexOf('viewBox: `0 0 ${W} ${H}`')
+  assert.ok(at > 0, '没找到图表的 svg')
+  const block = src.slice(at, at + 900)
+  assert.match(block, /width: "100%"/, 'svg 仍写着固定像素宽度')
+  // **跳过注释** —— 那段注释里正写着「原来写死 width: W」这句反例。
+  const code = block.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n')
+  assert.equal(/width: W\b/.test(code), false, 'svg 仍用 W 当显示宽度')
+})
