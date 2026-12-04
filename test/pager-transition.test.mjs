@@ -193,3 +193,23 @@ test('用量明细行是一行两端，不是上下两行', () => {
   assert.match(block, /display: "flex"/, '仍是块级上下两行')
   assert.match(block, /marginLeft: "auto"/, '数值没有推到右缘')
 })
+
+// ## 数值不被裁切（2026-12-04）
+//
+// 症状：「金额  10.24 CNY」在面板右缘显示成「10.24 CN'」——
+// 最后一位被切掉。
+//
+// 原因：数值是 `whiteSpace: nowrap`，面板宽度不够时它从右边溢出，
+// 被面板的 overflow 裁掉。
+//
+// 她定的：**这一块本就是左右两部分** —— 够宽一行两端，
+// 不够宽折到第二行，而不是被切半截。
+test('明细行的数值可以折行，不被裁切', () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  const at = src.indexOf('const metricRow = (label, value, extra) =>')
+  assert.ok(at > 0, '没找到 metricRow')
+  const block = src.slice(at, at + 1300)
+  assert.equal(/whiteSpace: "nowrap"/.test(block), false, '数值仍被强制一行（会被裁切）')
+  assert.match(block, /overflowWrap: "anywhere"/, '没有允许折行')
+  assert.match(block, /textAlign: "right"/, '折行后没有右对齐')
+})
