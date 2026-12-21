@@ -13,12 +13,11 @@
 //
 // 另外两条要求也在这里钉住：
 // - **非线性**：曲线必须是 cubic-bezier（不是默认 ease）；
-// - **支持打断**：拖动要能在切页动画中途接续，而不是先跳回整数页
-//   （`translateXOf` + `pagerOffset` 的数学）。
+// - **宽度跟随内容**：面板宽度来自内容包裹层的 max-content 实测，不靠递增的
+//   测量状态，也不存在「面板宽 ↔ 图表宽」的正反馈。
 //
-// 覆盖范围（不冒充）：这里只验证纯逻辑（媒体查询读取 + 过渡字符串 +
-// 位移换算）。真实浏览器里高度确实会插值、动画是否顺滑，要靠页面实测，
-// 不在本文件内。
+// 覆盖范围（不冒充）：这里验证纯逻辑与源码结构契约。真实浏览器里的插值、
+// 宽度跟随与拖拽切换要靠页面实测，不在本文件内。
 
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -53,15 +52,11 @@ function load() {
 		${extractFunction(source, "heightTransition")}
 		${extractFunction(source, "pagerSlideTransition")}
 		${extractFunction(source, "panelMotionTransition")}
-		${extractFunction(source, "translateXOf")}
-		${extractFunction(source, "pagerOffset")}
 		return {
 			prefersReducedMotion,
 			heightTransition,
 			pagerSlideTransition,
 			panelMotionTransition,
-			translateXOf,
-			pagerOffset,
 		};
 	`;
 	return new Function(text)();
@@ -130,31 +125,6 @@ test("反证：减少动态效果时**两者都**是 none（不能只关掉一�
 	const { heightTransition, pagerSlideTransition } = load();
 	assert.equal(heightTransition(true), "none");
 	assert.equal(pagerSlideTransition(true), "none");
-});
-
-// ── 打断：从当前视觉位置接续 ─────────────────────────────────────────
-test("translateXOf：2D / 3D 矩阵取 translateX，none 与垃圾值按 0", () => {
-	const { translateXOf } = load();
-	assert.equal(translateXOf("none"), 0);
-	assert.equal(translateXOf("matrix(1, 0, 0, 1, -220, 0)"), -220);
-	assert.equal(translateXOf("matrix(1, 0, 0, 1, 37.5, 0)"), 37.5);
-	assert.equal(
-		translateXOf("matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -220, 0, 0, 1)"),
-		-220,
-	);
-	assert.equal(translateXOf("rotate(30deg)"), 0, "不认识的 transform 不能当数字");
-	assert.equal(translateXOf(""), 0);
-	assert.equal(translateXOf(undefined), 0);
-});
-
-test("pagerOffset：打断切页动画时从当前位置接续，不跳回整数页", () => {
-	const { pagerOffset } = load();
-	// 静止：当前页基准位
-	assert.equal(pagerOffset(1, 300, null), -300);
-	// 普通拖动：基准 + 手指位移
-	assert.equal(pagerOffset(1, 300, { base: 0, dx: 40 }), -260);
-	// 打断：按下时动画停在 -180（相对基准 +120），再拖 -30 → -210
-	assert.equal(pagerOffset(1, 300, { base: 120, dx: -30 }), -210);
 });
 
 // ── 面板显隐 / 尺寸扩张 ──────────────────────────────────────────────
@@ -232,21 +202,39 @@ test('面板可用宽度没有写死的像素上限', () => {
   assert.match(block, /spaceRight/, '没有锚点空间约束')
 })
 
-// ## 第三标签的两屏宽窄差得多（2026-12-04）
+// ## 自适应宽度：内容决定面板宽度（2026-12-21 重写）
 //
-// 用「所有页的最大宽度」会让窄的那屏右侧空出一大块。
-// 所以那里按当前页量 —— 而这只在那一处开启：
-// 它改变了「各页等宽」这个前提，位移按每页自己的宽度算。
-test('第三标签按当前页宽度，第一二标签不变', () => {
+// 上一版靠 panelWidth 状态、scrollWidth 测量和「每页等宽」三条链互相追赶，
+// 先后出现只增不减、图表正反馈、切换标签宽度不缩回。现在只有一个来源：
+// 内容包裹层 width:max-content + maxWidth 可用空间，ResizeObserver 把它的
+// 实测宽度写回 panelWidth；内容变，面板自己跟着变。
+test('面板宽度由内容包裹层的 max-content 实测驱动，不再临时改 width 去量', () => {
   const src = readFileSync(CLIENT_PATH, 'utf8')
-  // Pager 有开关，默认关闭（第一二标签的行为不变）
-  assert.match(src, /fitPage = false/, 'fitPage 没有默认关闭')
-  // 第三标签那一处打开它
-  const at = src.indexOf('pages: [componentsPage, eventsPage]')
-  assert.ok(at > 0, '没找到第三标签的 Pager')
-  const block = src.slice(at - 200, at + 400)
-  assert.match(block, /fitPage: true/, '第三标签没有开启按当前页量')
-  // 其他地方不许开启
-  const count = (src.match(/fitPage: true/g) ?? []).length
-  assert.equal(count, 1, `fitPage: true 出现了 ${count} 次，应当只有一处`)
+  assert.match(src, /const contentW = content\.offsetWidth;/, '没有用 offsetWidth 实测内容宽度')
+  assert.doesNotMatch(src, /const contentW = content\.getBoundingClientRect\(\)\.width;/, '读数会受面板缩放影响')
+  assert.match(src, /width: settingsOpen[\s\S]{0,80}: "max-content"/, '内容包裹层没有设为 max-content')
+  assert.match(src, /maxWidth: `\$\{panelContentMaxWidth\}px`/, '内容包裹层没有可用空间上限')
+  assert.match(src, /new ResizeObserver\(sync\)/, '内容变化没有观察器')
+})
+
+// 当前页占流：非当前页不参与宽度
+test('Pager 只让当前页占据文档流，其余页绝对定位且隐藏', () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  const at = src.indexOf('function Pager({ pages, pageIndex, onPageChange, t })')
+  assert.ok(at > 0, '没找到 Pager')
+  const block = src.slice(at, at + 12000)
+  assert.match(block, /position: active \? "relative" : "absolute"/, '非当前页仍在文档流里')
+  assert.match(block, /visibility: visible \? "visible" : "hidden"/, '非当前页没有隐藏')
+  assert.match(block, /width: "100%"/, '页宽没有跟随容器')
+  assert.doesNotMatch(block, /\[pageW, setPageW\]/, '还留着按页登记的宽度状态')
+  assert.doesNotMatch(block, /fitPage/, '还残留旧的 fitPage 特判')
+})
+
+// 图表与图例不能反过来决定面板宽度
+test('图表 SVG 与图例不参与 max-content 宽度计算', () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  assert.match(src, /position: "relative", height: H, marginTop: "4px"/, '图表缺少固定高度外壳')
+  assert.match(src, /preserveAspectRatio: "none"/, 'SVG 可能被纵向留白')
+  assert.match(src, /width: 0,/, '图例仍会把自己的总宽撑给面板')
+  assert.match(src, /minWidth: "100%"/, '图例没有让宽度跟随父级')
 })
