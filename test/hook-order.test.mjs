@@ -25,3 +25,12 @@ test("移除疑问窗口整页滚动后不再残留旧标识符", () => {
     assert.equal(source.includes(token), false, `残留 ${token}`);
   }
 });
+
+test('疑问窗口整页滚动保留为已停用的设置行（与底部统计条同类）', () => {
+  assert.ok(
+    source.includes('settingRow("settings.questionScrollLabel", false, null, "settings.questionScrollHint", true)'),
+    '没有已停用的疑问窗口设置行',
+  );
+  assert.equal((source.match(/"settings.questionScrollLabel"/g) ?? []).length, 4, '三语标签+界面引用应为 4 处');
+  assert.equal((source.match(/"settings.questionScrollHint"/g) ?? []).length, 4, '三语说明+界面引用应为 4 处');
+});

@@ -238,3 +238,12 @@ test('图表 SVG 与图例不参与 max-content 宽度计算', () => {
   assert.match(src, /width: 0,/, '图例仍会把自己的总宽撑给面板')
   assert.match(src, /minWidth: "100%"/, '图例没有让宽度跟随父级')
 })
+
+// 竖向滚动的列表自己就是滚动容器：touch-action 必须写在它身上
+test('状态事件列表作为滚动容器时也把横向手势留给 Pager', () => {
+  const src = readFileSync(CLIENT_PATH, 'utf8')
+  const at = src.indexOf('maxHeight: "260px"')
+  assert.ok(at > 0, '没找到事件列表滚动容器')
+  const block = src.slice(at, at + 400)
+  assert.match(block, /touchAction: "pan-y"/, '滚动容器没声明 pan-y，横向手势会被浏览器收走')
+})
