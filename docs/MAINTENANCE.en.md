@@ -4,6 +4,18 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-21T17:54:54+09:00
+
+**Summary**: fix(client): keep question-dialog scrolling as a disabled setting row; hand horizontal gestures to Pager from the events list
+
+- The settings UI again shows a greyed-out "Question dialog: whole-page scroll" row in the retired style of the bottom stats bar, noting that the official collapsed-content solution is better; all three locales updated
+- The status events list scroll container now declares `touch-action: pan-y`, so horizontal gestures are no longer taken by the browser; drag threshold 8→6px
+
+| Commit | Description |
+|------|------|
+| `fdcc997` | fix(client): keep question-dialog scrolling as a disabled setting row; hand horizontal gestures to Pager from the events list |
+| `952844b` | docs: restore the retired question-dialog scrolling entry (four languages) |
+
 ## 2026-12-21T15:55:52+09:00
 
 **Summary**: fix(client): panel/pager width follows current content; remove question-dialog whole-page scroll
