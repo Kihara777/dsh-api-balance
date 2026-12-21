@@ -35,6 +35,7 @@ API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按
 設定 独立 dialog 非：panel 右上「⚙ 設定」押時、**同一 panel 其場 拡張** 設定視図 化（幅 `min(520px, 94vw)` 迄、高度 内容 追従）。「戻」 元視図 與 尺寸 縮。panel 自身 表示/非表示 亦 220ms 非線形 transition（不透明度 + 右下 微拡大）、急速 開閉 現在値 続（再播放 不）。
 
 - **底部統計条**：**已停用** —— 官方界面 更良方案 採用：統計条 各指標 **click 可能 情報塊**、開即 完全指標 表示（模型用時、平均 TTFT、輸出速度、token、cache hit）。設定 該行 置灰 残置、何処行 了 知便；旧版 注入 style 自動 清掃。
+- **疑問 window 整頁 scroll**：**已停用** —— 官方界面 更良方案 採用：長題干 折畳、選択肢 圧迫 不、比 我等 整頁 scroll 更優雅；設定 内 置灰 一行 残置、何処行 了 知便。
 - **Enter key 動作**：Enter = 改行、Shift+Enter = 送信（預設有効；DSH 原生動作 Enter = 送信）。無効時原生動作復帰。会話入力欄限定作用、他入力欄不影響。
 - **移動端 session 切替 keyboard 不弾出**：觸屏 device 上、入力欄**既定 編集不可**、故 session 切替 / 新規 session 時 DSH 程序性聚焦 軟 keyboard 喚出不能（実際 `focusin` cancel 不可、`focus` 後 blur 既遅）。guard 有効中、入力欄 対 程序性 `focus()` **直接 飲込**（keyboard 於 focus 瞬間 要求、其手前 停止 初 意味 有；「同一 frame 内 属性 書戻 後 聚焦」競合 閉）。tap / 按鍵 700ms 意図 window 開放、輸入中 更新継続、window 過 再 閉。tap 後 入力 従来通。預設有効、此処無効化可。
 - **右上 menu 全屏切替**：会話 header 右上「…」menu 内「全屏切替」（次節）預設表示；off 時 行 全 消失、無反応項目 残 不。
