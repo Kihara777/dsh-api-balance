@@ -4,6 +4,21 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-21T15:55:52+09:00
+
+**Summary**: fix(client): panel/pager width follows current content; remove question-dialog whole-page scroll
+
+- Panel width and height are measured from the content wrapper's `max-content` + available space (ResizeObserver / `offsetWidth`), adapting when tabs, pages, or the settings view change
+- Pager keeps only the active page in flow; other pages are absolutely positioned and hidden, so width depends only on the current page; transitions and drag paging are preserved
+- Removed the question-dialog whole-page scroll setting, styles, locale copy, and leftovers (the official folded-content UI supersedes it)
+- Fixed React #300 caused by `settingsButtonRef` being declared after the `context` early return (ring disappeared when the pressure projection appeared/disappeared); numeric rows can now wrap instead of being clipped
+
+| Commit | Description |
+|------|------|
+| `01f2e4b` | fix(client): remove "Question dialog: whole-page scroll"; drop layout measurements for CSS auto-sizing |
+| `a4ae23d` | fix(client): panel and pager widths follow current content; fix hook order |
+| `c9cfdc0` | docs: remove question-dialog scrolling docs and update adaptive panel description (four languages) |
+
 ## 2026-11-07T19:51:09+09:00
 
 **Summary**: feat: third status page + ring readout + Japanese; fix: mobile handle and TTS language
