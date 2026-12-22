@@ -1,6 +1,6 @@
 {
   "name": "@kihara777/dsh-api-balance",
-  "version": "0.1.70",
+  "version": "0.1.71",
   "description": "API 用量余额插件 for the DeepSeek Harness — 在 webui 原有用量显示旁添加「用量 / 开销」标签切换，切换为「开销」后展示当前 API KEY 的用量信息、账户花费与余额（DeepSeek /user/balance）",
   "license": "MIT",
   "repository": {
@@ -24,7 +24,7 @@
     "cordis.patch.yml"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-credentials": "0.1.1-rc.2"
+    "@deepseek-ai/dsh-credentials": "0.3.0-rc.4"
   },
   "dsh": {
     "bundle": {
@@ -38,5 +38,11 @@
       ],
       "platform": "web"
     }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.4"
   }
 }

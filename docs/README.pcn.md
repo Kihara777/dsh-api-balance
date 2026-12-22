@@ -13,7 +13,7 @@ API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按
 |------|-----|
 | 類型 | DSH Host + Client 插件 |
 | package 名 | `@kihara777/dsh-api-balance` |
-| 版 | `0.1.1` |
+| 版 | `0.1.71` |
 | 許可 | MIT |
 | 數據來源 | DeepSeek 公式 `GET /user/balance`（API 鍵認証）+ platform 制御台用量 API（platform 会話 token 認証） |
 
@@ -27,7 +27,7 @@ API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按
 
 ### platform token 取得（二段、全自動優先）
 
-- **本機瀏覽器自動掃描（預設有効）**：宿主本機 Chromium 系瀏覽器（Edge / Chrome / Brave / Chromium / Vivaldi / Opera、全 Profile）`Local Storage/leveldb` 読取、LevelDB 表構造精確解析（footer → index → 數據 block → snappy 解凍 → entry 走査）`userToken` 取出（解析失敗時生 byte 啓発式回退）、初命中 `$DSH_HOME/api-balance-token`（0600）保存。本機瀏覽器一度 platform 登録済即無感取得；節流預設 6 時間最多一回（`browserScanIntervalMs` 設定可、`browserScan = false` 無効）、token 失効（40003/401）後次回 query 即再掃描。
+- **本機瀏覽器自動掃描（預設有効）**：宿主本機 Chromium 系瀏覽器（Edge / Chrome / Brave / Chromium / Vivaldi / Opera、全 Profile）`Local Storage/leveldb` 読取、LevelDB 表構造精確解析（footer → index → 數據 block → snappy 解凍 → entry 走査）`userToken` 取出（解析失敗時 userToken marker 近傍 JSON value のみ 回退（任意 "value"/base64 候補 platform 送 不））、初命中 `$DSH_HOME/api-balance-token`（0600）保存。本機瀏覽器一度 platform 登録済即無感取得；節流預設 6 時間最多一回（`browserScanIntervalMs` 設定可、`browserScan = false` 無効）、token 失効（40003/401）後次回 query 即再掃描。
 - **未登録検出與登録案内**：scan 不命中時面板「platform 未登録」prompt 自動表示——「前往登録」新標籤開登録頁、polling token 自動取得。手動輸入 prompt 内二級 option 限定（登録不要時備）。接続後灰顯「✓ 登録済」按鈕與 token 取得元（本機瀏覽器自動取得 / 手動連接）表示、手動更新毎 token 未取得時自動快掃登録状態確認——按鈕操作不要。
 
 ### 界面設定（⚙ 設定 → 界面）
@@ -75,13 +75,12 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 
 ### 音声放送
 
-使用量 chart「日別 / 月別」切替按鈕 click 時対応視図音声使用量放送（pack segment + TTS 數字連結）。内容：入（未命中輸入）、缓存命中、出、金額（幣種）——官方使用量頁分項基準一致。放送語言與音色 DSH 界面語言（zh / en）追従。「⚙ 設定 → 音声」標籤備：
+使用量 chart「日別 / 月別」切替按鈕 click 時対応視図音声使用量放送（pack segment + TTS 數字連結）。内容：入（未命中輸入）、缓存命中、出、金額（幣種）——官方使用量頁分項基準一致。放送語言與音色 DSH 界面語言（zh / en）追従。「⚙ 設定 → 音声」標籤 現状 提供：
 
-- 自動放送 switch（残高閾値下通知、30 分 rate 制限）
-- TTS backend 選択（瀏覽器内蔵 / 自訂 TTS API——host 経由 proxy CORS 回避、URL template placeholder `{text}` `{lang}` `{rate}`）
-- **音色選択**（既定「自動」：界面言語**與実際 話 変体** 以 選——普通話 要求 普通話 音色 之内 的 選、広東語 音色 不 選。panel 実際 使用 音色 表示。特定 音色 指名 指定 亦 可能、engine 勝手 別 言語 読 場合 無条件 効 唯一 出口）
-- 音声 pack library 管理（複数 zip import、行 click 使用 pack 切替、複数選択一括削除；各 pack 展開「音声試聴」——該 pack 対応全音声一条毎試聴可；`$DSH_HOME/api-balance-voicepack/` 保存全 device 共有）
-- 「音声 pack 管理」次級 menu 内作成器（瀏覽器録音或音声 file import、録音中可視化浮窗與 sample text 表示、言語跨録音可能、打包 download / compile 適用）
+- 音声放送 switch、turn 終了時 自動朗読、朗読速度、Breeze 不到時 browser 音声 fallback、診断 区 與 service 状態
+- Breeze model 與 clone 音色（下記）
+
+> 旧 TTS backend 選択、browser 音色選択、音声 pack library 與 作成器 入口 現在 `LEGACY_VOICE_UI = false` 帰档、設定頁 非表示；音声 Breeze 単一経路 統一、関連 API 與 保存 data 残存。
 
 #### Breeze model 與 clone 音色（2026-12-22）
 

@@ -13,7 +13,7 @@ API usage balance plugin (DeepSeek Harness) — adds a 「Usage / Balance」 tab
 |------|-----|
 | Type | DSH Host + Client plugin |
 | Package name | `@kihara777/dsh-api-balance` |
-| Version | `0.1.1` |
+| Version | `0.1.71` |
 | License | MIT |
 | Data sources | DeepSeek official `GET /user/balance` (API-key auth) + the platform console usage API (platform session token auth) |
 
@@ -27,7 +27,7 @@ API usage balance plugin (DeepSeek Harness) — adds a 「Usage / Balance」 tab
 
 ### Platform token acquisition (two tiers, fully automatic first)
 
-- **Local browser auto-scan (on by default)**: the host reads the `Local Storage/leveldb` of local Chromium-family browsers (Edge / Chrome / Brave / Chromium / Vivaldi / Opera, every profile) — parsing the LevelDB tables exactly (footer → index → data blocks → snappy decompression → entry walk) to read `userToken`, falling back to raw-byte heuristics if parsing fails — and saves the first hit to `$DSH_HOME/api-balance-token` (0600). Signing in to the platform once in a local browser is all it takes. Throttled to one scan per 6 hours by default (`browserScanIntervalMs` configurable, `browserScan = false` disables); after token invalidation (40003/401) the next query rescans immediately.
+- **Local browser auto-scan (on by default)**: the host reads the `Local Storage/leveldb` of local Chromium-family browsers (Edge / Chrome / Brave / Chromium / Vivaldi / Opera, every profile) — parsing the LevelDB tables exactly (footer → index → data blocks → snappy decompression → entry walk) to read `userToken`, falling back only to the JSON value adjacent to the userToken marker if parsing fails (no arbitrary "value"/base64 candidates are sent to the platform) — and saves the first hit to `$DSH_HOME/api-balance-token` (0600). Signing in to the platform once in a local browser is all it takes. Throttled to one scan per 6 hours by default (`browserScanIntervalMs` configurable, `browserScan = false` disables); after token invalidation (40003/401) the next query rescans immediately.
 - **Not-signed-in detection and login guidance**: when the scan finds nothing, the panel pops up 「Platform login not detected」 — 「Go to login」 opens the login page in a new tab and picks up the token automatically via polling; manual token entry is only a secondary option inside the prompt (for those who don't want to log in). Once connected, a greyed 「✓ Signed in」 button and the token source (auto from local browser / manual) are shown; every manual refresh also auto-quick-scans the login state when no token exists — no button clicks needed.
 
 ### Interface settings (⚙ Settings → Interface)
@@ -75,13 +75,12 @@ DeepSeek's current peak/off-peak rule (official pricing footnote): **peak = Mon�
 
 ### Voice broadcast
 
-Clicking the usage chart's 「Daily / Monthly」 toggle broadcasts the matching view's voice usage (pack segments + TTS numbers), covering: in (uncached input), cache hit, out, and cost (currency) — matching the official usage page's itemization; broadcast language and voice follow the DSH UI language (zh / en). The 「⚙ Settings → Voice」 tab provides:
+Clicking the usage chart's 「Daily / Monthly」 toggle broadcasts the matching view's voice usage (pack segments + TTS numbers), covering: in (uncached input), cache hit, out, and cost (currency) — matching the official usage page's itemization; broadcast language and voice follow the DSH UI language (zh / en). The 「⚙ Settings → Voice」 tab currently provides:
 
-- an auto-broadcast toggle (balance alerts when below the threshold, with a 30-minute rate limit)
-- TTS backend selection (browser built-in / custom TTS API proxied through the host to avoid CORS, URL template placeholders `{text}` `{lang}` `{rate}`)
-- **voice selection** (defaults to "Auto": picked by UI language *and* by the variety actually spoken — a Mandarin request only ever picks a Mandarin voice, never a Cantonese one; the panel shows which voice it will really use. You can also name a voice explicitly, the one escape hatch that always wins when the engine picks the wrong language by itself)
-- voice-pack library management (import multiple zips, switch the active pack by clicking rows, multi-select removal; each pack expands into an 「audition」 view to play all of its supported audio one by one; stored under `$DSH_HOME/api-balance-voicepack/`, shared by all devices)
-- a creator inside the 「Voice pack management」 sub-menu (browser recording or audio-file import, with a visual recording float window and sample texts; cross-language recording; package & download / compile & apply)
+- speech on/off, auto-read at turn end, speaking rate, browser-voice fallback when Breeze is unreachable, diagnostics and service status
+- Breeze model and cloned voice (below)
+
+> The old TTS backend picker, browser voice selector, voice-pack library and creator are archived behind `LEGACY_VOICE_UI = false` and are not shown in settings; speech now uses the Breeze-only path. The related APIs and stored data remain.
 
 #### Breeze model and cloned voice (2026-12-22)
 
