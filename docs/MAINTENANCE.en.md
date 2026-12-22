@@ -4,6 +4,19 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T04:45:00+09:00
+
+**Summary**: user-config-dir voice config-file compatibility layer and agent setup prompt
+
+- Added reader for `~/.config/dsh-api-balance/config.json` (`XDG_CONFIG_HOME` / `DSH_API_BALANCE_CONFIG` override): `source` + `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`; precedence env > file > defaults; external-mode detection includes config fields and `source: "nixos"`; `speech` `instructions` honors the file.
+- External/NixOS mode: the Model tab keeps only read-only current-model info, service status, playback and cloned voice; model-switching controls appear only in plugin-managed mode.
+- Added a localized agent setup prompt (schema/verification/license notes) shown in the Model tab when managed Breeze is not enabled, this is not NixOS declarative config, and the platform is non-Linux or non-NixOS (`voice.agentPrompt*`, 361 dictionary keys).
+- Tests: new `test/voice-config-file.test.mjs` (config read/invalid JSON/path precedence + static constraints); `npm test` 91 pass; integration probe verified file fields, declarative marker, env override and instruction forwarding. NixKits declarative generation commit follows.
+
+| Commit | Description |
+|------|------|
+| `149c4e4` | feat(voice): config-file compatibility layer + agent setup prompt |
+
 ## 2026-12-23T04:05:00+09:00
 
 **Summary**: prepare next version 0.3.0-rc.4.1 (peerDependencies, unreachable-Breeze hint)

@@ -4,6 +4,19 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T04:45:00+09:00
+
+**摘要**：user config 目录 voice 設定 file 互換層 與 agent 設定 prompt
+
+- 追加 `~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME` / `DSH_API_BALANCE_CONFIG` 上書き）読取：`source` + `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`；優先順位 env > file > default；外部 mode 判定 設定 file 項目 與 `source: "nixos"` 含；`speech` `instructions` file 設定 対応。
+- 外部/NixOS mode：model 頁 現在 model 読取表示・service 状態・朗読・clone 音色 のみ；model 切替 control 只 plugin 管理 mode 表示。
+- 三語 agent 設定 prompt（schema/検証/license 注意）追加：管理 Breeze 無効・NixOS 宣言設定 非・platform 非 Linux 或 非 NixOS 時 model 頁 copy 可能 prompt 表示（`voice.agentPrompt*`、辞書 361 key）。
+- 検証：新規 `test/voice-config-file.test.mjs`（設定読取/不正 JSON/path 優先順位 + static 制約）；`npm test` 91 項全過；統合 probe file 項目・declarative marker・env 上書き・instruction 転送 確認。NixKits 宣言生成 次 commit。
+
+| 提交 | 説明 |
+|------|------|
+| `149c4e4` | feat(voice): 設定 file 互換層 + agent 設定 prompt |
+
 ## 2026-12-23T04:05:00+09:00
 
 **摘要**：次版 0.3.0-rc.4.1 準備（peerDependencies、Breeze 不到 hint）

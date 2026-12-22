@@ -4,6 +4,19 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2026-12-23T04:45:00+09:00
+
+**概要**：ユーザー設定ディレクトリの voice 設定ファイル互換層とエージェント向け設定プロンプト
+
+- `~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME` / `DSH_API_BALANCE_CONFIG` 上書き）の読み取りを追加：`source` + `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`；優先順位 env > file > default；外部モード判定に設定ファイル項目と `source: "nixos"` を含む；`speech` の `instructions` はファイル設定に対応。
+- 外部/NixOS モード：モデルタブは現在モデルの読み取り表示・サービス状態・朗読・クローン音色のみ；モデル切替コントロールはプラグイン管理モードだけに表示。
+- エージェント向け設定プロンプト（三言語、スキーマ/検証/ライセンス注意）を追加：管理 Breeze 無効・NixOS 宣言設定でない・プラットフォームが非 Linux または非 NixOS のときモデルタブにコピー可能なプロンプトを表示（`voice.agentPrompt*`、辞書 361 キー）。
+- 検証：新規 `test/voice-config-file.test.mjs`（設定読み取り/不正 JSON/パス優先順位 + 静的制約）；`npm test` 91 項全通過；統合プローブで file 項目・declarative マーカー・env 上書き・instruction 転送を確認。NixKits 宣言生成は次のコミット。
+
+| コミット | 説明 |
+|------|------|
+| `149c4e4` | feat(voice): 設定ファイル互換層 + エージェント設定プロンプト |
+
 ## 2026-12-23T04:05:00+09:00
 
 **概要**：次バージョン 0.3.0-rc.4.1 の準備（peerDependencies、Breeze 不到ヒント）

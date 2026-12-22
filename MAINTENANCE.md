@@ -4,6 +4,19 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-23T04:45:00+09:00
+
+**摘要**：用户配置目录 voice 配置文件兼容层与智能体配置提示词
+
+- 新增 `~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME` / `DSH_API_BALANCE_CONFIG` 覆盖）读取：`source` + `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`；优先级 env > 文件 > 默认；外部模式识别包含配置文件字段与 `source: "nixos"`；`speech` 的 `instructions` 支持文件设置。
+- 外部 / NixOS 模式：设置页「模型」只保留当前模型只读信息、服务状态、朗读与克隆音色；模型切换控件只在插件内置托管模式显示。
+- 新增智能体配置提示词（三语，含配置 schema/校验/许可提醒）：当未启用内置 Breeze、非 NixOS 声明式配置，且平台非 Linux 或非 NixOS 时，在模型页显示可复制提示词（`voice.agentPrompt*`，字典 361 键）。
+- 测试：新增 `test/voice-config-file.test.mjs`（配置文件读取/非法 JSON/路径优先级 + 静态约束）；`npm test` 91 项全过；集成探针验证 file 字段、declarative 标记、env 覆盖与 instruction 传入 Breeze。NixKits 声明式生成同步待提交。
+
+| 提交 | 说明 |
+|------|------|
+| `149c4e4` | feat(voice): 用户配置目录 voice 配置文件兼容层与智能体配置提示词 |
+
 ## 2026-12-23T04:05:00+09:00
 
 **摘要**：下一版本 0.3.0-rc.4.1 准备（peerDependencies、Breeze 不可达提示）
