@@ -4,7 +4,7 @@
 
 [中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | 偽中国語
 
-[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-2ea44f)](accessibility-audit.md) [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
 
 API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按鈕左 上下文使用量表示）弾出面板「用量 / 余額」標籤切替提供。
 
@@ -120,7 +120,9 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 
 ## 無障礙声明
 
-用量環 鍵盤 與 支援技術 利用可能 界面 目指：操作要素 原生 `button` + ARIA 状態/label 使用、page 切替 與 panel 高 遷移 系統「減少動画」設定 追従、配色 DSH theme 変数 淺色/深色 追従。正式 WCAG 2.2 AA 監査 未実施；障壁 遭遇時 [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues) 反饋、browser・screen reader・再現手順 添付。開発者 mode 強制 override 診断専用、正常界面状態 表 不。
+本 plugin 狐莉 小爪 無障礙輔助 下 開発：小爪 UI・screenshot 朗読、操作・検証 補助、設計・受入 狐莉 担当。
+
+製品界面 **WCAG 2.2 AA** 自審 完了（axe-core 自動 scan + 鍵盤/焦點/目標尺寸/重排/動画/contrast 検査、中文 / English / 日本語・淺色/深色 対応）：A/AA 56 項目 中 47 項目 通過、9 項目 該当 無。報告 [accessibility-audit.md](accessibility-audit.md)・機械可読結果 [wcag-audit.json](wcag-audit.json) 参照；`npm test` 報告 與 現行 source 一致 検査（界面変更後 `npm run audit:wcag` 再実行）。範囲・限界 報告 参照：DSH host page・外部 charge page 対象外、保守者 自監査 第三方認証 非。障壁 [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues) 反饋。
 
 ## 導入
 

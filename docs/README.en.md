@@ -4,7 +4,7 @@
 
 [中文](README.md) | English | [日本語](README.ja.md) | [偽中国語](README.pcn.md)
 
-[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-2ea44f)](accessibility-audit.md) [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
 
 API usage balance plugin (DeepSeek Harness) — adds a 「Usage / Balance」 tab switch to the popover panel of the webui usage ring (the context-usage circle left of the send button).
 
@@ -120,7 +120,9 @@ Speech needs a local Breeze-TTS-2 service (compatible `/v1/audio/speech`):
 
 ## Accessibility statement
 
-Usage ring aims to be usable with keyboards and assistive technology: controls use native `button` elements with ARIA state/labels, paging and panel-height transitions respect the system reduce-motion preference, and colors use DSH theme tokens to follow light/dark themes. A formal WCAG 2.2 AA audit has not been completed; report accessibility barriers in [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues) with your browser, screen reader and reproduction steps. Developer-mode overrides are for debugging only and do not represent normal UI state.
+This plugin was developed by Kitsunori with accessibility assistance from Kitsunome: Kitsunome relays UI and screenshots and assists with operation and verification; design and acceptance are by Kitsunori.
+
+The product UI has completed a **WCAG 2.2 AA** self-audit (axe-core scans plus keyboard/focus/target-size/reflow/motion/contrast checks across 中文 / English / 日本語 and light/dark themes): 47 of 56 A/AA criteria pass and 9 are not applicable. See the [audit report](accessibility-audit.md) and [machine-readable result](wcag-audit.json); `npm test` verifies that the report matches the current sources (re-run `npm run audit:wcag` after UI changes). Scope and limits are in the report: DSH host chrome and the external top-up page are excluded, and this is a maintainer self-audit rather than third-party certification. Report barriers in [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues).
 
 ## Install
 

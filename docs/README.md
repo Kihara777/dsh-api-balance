@@ -4,7 +4,7 @@
 
 中文 | [English](README.en.md) | [日本語](README.ja.md) | [偽中国語](README.pcn.md)
 
-[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-2ea44f)](accessibility-audit.md) [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
 
 API 用量余额插件（DeepSeek Harness）——在 webui 用量圆圈（发送按钮左侧的上下文已用显示）的弹出面板中提供「用量 / 余额」标签切换。
 
@@ -120,7 +120,9 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 
 ## 无障碍声明
 
-用量环力求让界面可被键盘与辅助技术使用：交互控件使用原生 `button` 与 ARIA 状态/标签，翻页、面板高度等过渡尊重系统「减少动态效果」设置，配色使用 DSH 主题变量以跟随浅色/深色主题。尚未完成正式的 WCAG 2.2 AA 全面审计；如遇到无障碍问题，请在 [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues) 反馈，并附上浏览器、读屏器与复现步骤。开发者模式中的强制覆盖仅用于排查，不代表正常界面状态。
+本插件由狐莉在小爪的无障碍辅助下开发：小爪转述界面与截图、协助操作与验证，设计与验收由狐莉完成。
+
+产品界面已完成 **WCAG 2.2 AA** 自审（axe-core 自动扫描 + 键盘/焦点/目标尺寸/重排/动效/对比度检查，覆盖中文 / English / 日本語与浅色 / 深色主题）：56 条 A/AA 准则中 47 条通过、9 条不适用。报告见 [accessibility-audit.md](accessibility-audit.md)，机器可读结果见 [wcag-audit.json](wcag-audit.json)；`npm test` 会校验报告与当前源码一致（改动界面后需 `npm run audit:wcag` 重跑）。范围与限制见报告：不含 DSH 宿主页面与外链充值页，是维护者自审而非第三方认证。无障碍问题请在 [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues) 反馈。
 
 ## 安装
 

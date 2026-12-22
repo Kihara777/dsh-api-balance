@@ -74,9 +74,16 @@ dsh plugin --profile web add 'github:Kihara777/dsh-api-balance#<40位commit>'
 - **无 Breeze 时**：核心面板不受影响；设置页显示语音服务不可用，可点托管安装或启用「Breeze 连不上时回落浏览器语音」（回落语言跟随界面语言）。`DSH_VOICE_INSTRUCTION` 可设置 voice design 的声线描述。
 - **用户配置文件（兼容层）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`，`DSH_API_BALANCE_CONFIG` 可覆盖；权限建议 600）。字段：`source`（NixOS 声明式写 `"nixos"`）、`devMode`（`false` 强制禁用开发者模式）、`voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。优先级：环境变量 > 配置文件 > 内置默认。NixKits `services.dsh-voice` 通过 dsh `preStart` 声明式生成该文件并保留 env 注入；普通 Linux 用户可手写同一 schema。`devMode` 也可由 `DSH_API_BALANCE_DEV_MODE=0` 禁用；只能关不能强开。
 - **外部 vs 自托管**：只有插件内置托管（managed）模式显示 Breeze 安装/启停/模型切换；NixOS 或配置文件/环境变量指向的外部服务只显示语音服务状态、朗读与克隆音色，模型默认由配置/NixOS 决定（`/voice-config` 的 modelMode API 保留兼容，但 UI 不暴露）。非 Linux 或非 NixOS、未启用内置且 `source != "nixos"` 时，设置页显示可复制的智能体配置提示词（`voice.agentPrompt*`），指导外部 Breeze 安装与写配置文件。
-- **关于与开发者模式**：设置页外层标签为界面 / 语音 / 关于（+ 解锁后的「开发者」）。「关于」显示版本/作者（狐莉和小爪）/仓库/许可/DSH 兼容/配置文件/开发者状态与无障碍声明；连续点击版本号 7 次（2 秒内，Android 式）解锁开发者标签。开发者菜单内层：排查（原语音「排查」迁入：暂停注入探针、导出 DOM/控制台/插件状态调试信息、重置开发者选项）与界面（强制峰谷计费、强制余额/用量有效或失效并显示调试数字、界面调试信息与 HUD 开关、脱敏浏览器登录扫描报告）。任一开发者选项启用时设置按钮文字变为「开发者模式」；选项存 `localStorage["dsh-api-balance-developer"]`。`/api/api-balance/debug` 返回版本、配置来源与脱敏扫描报告（仅计数/路径标签/耗时/分层，绝不返回令牌值）。
+- **关于与开发者模式**：设置页外层标签为界面 / 语音 / 关于（+ 解锁后的「开发者」）。「关于」显示版本/作者（狐莉和小爪）/仓库/许可/DSH 兼容/配置文件/开发者状态与**无障碍开发声明**（声明的是开发过程：狐莉在小爪的无障碍辅助下开发，不是产品 WCAG 声明）；连续点击版本号 7 次（2 秒内，Android 式）解锁开发者标签。开发者菜单内层：排查（原语音「排查」迁入：暂停注入探针、导出 DOM/控制台/插件状态调试信息、重置开发者选项）与界面（强制峰谷计费、强制余额/用量有效或失效并显示调试数字、界面调试信息与 HUD 开关、脱敏浏览器登录扫描报告）。任一开发者选项启用时设置按钮文字变为「开发者模式」；选项存 `localStorage["dsh-api-balance-developer"]`。`/api/api-balance/debug` 返回版本、配置来源与脱敏扫描报告（仅计数/路径标签/耗时/分层，绝不返回令牌值）。
 - **高级/测试**：`DSH_BREEZE_DATA_DIR` 覆盖数据目录（默认 `~/.local/share/breeze-tts`）；`DSH_BREEZE_BINARY` 指向自带 `breeze-server` 跳过运行时下载（NixOS 上若只测试托管流程可用它指向 `pkgs.breeze-tts` 的 wrapper，但正式 NixOS 仍用 `services.dsh-voice`）。
 - **浏览器偏好**：自动播报、自动朗读、朗读速度、回落浏览器语音等是 localStorage 项，不走 `nixkits.dsh.settings`；需要声明式设置的只有上面的 host 配置。
+
+## 无障碍与 WCAG 2.2 AA 测试
+
+- **作者**：`狐莉和小爪`（`package.json.author`、关于页、LICENSE）。
+- **产品无障碍声明**：审计报告 `docs/accessibility-audit.md`、机器可读结果 `docs/wcag-audit.json`；README 与四语文档展示 WCAG 2.2 AA 徽章并链接报告。关于页的「无障碍开发声明」是另一件事，不要混用。
+- **测试项**：`test/wcag.test.mjs` 校验 56 条 A/AA 准则结论、axe 95 个状态零违规、目标尺寸 0 失败、15 项键盘/焦点/重排/文字间距手工检查、明暗主题对比度探针，以及报告 `sourceHash` 与当前 `lib/client.js` + `lib/index.js` 一致。
+- **修改界面后**：必须运行 `npm run audit:wcag` 重跑审计并提交新的 `docs/wcag-audit.json`，否则 `npm test` 的哈希校验会失败。审计需要运行中的 DSH（默认 `http://harukax.lan:8625/`）、Chromium 与可进入会话的浏览器 profile；可用 `DSH_A11Y_URL` / `DSH_A11Y_CHROMIUM` / `DSH_A11Y_PROFILE` / `DSH_A11Y_TOKEN` 覆盖。依赖为 devDependencies 的 `axe-core` 与 `puppeteer-core`。
 
 ## 验收清单
 
@@ -84,7 +91,8 @@ dsh plugin --profile web add 'github:Kihara777/dsh-api-balance#<40位commit>'
 
 ```bash
 node --check lib/index.js && node --check lib/client.js
-npm test                       # 94 项，node:test
+npm test                       # 100 项，node:test（含 WCAG 2.2 AA 报告/源码哈希/静态护栏）
+npm run audit:wcag             # 改动界面后重跑真实界面 axe 审计并更新报告
 npm pack --dry-run             # 确认 locale/icon/docs/assets 都在包里
 ```
 

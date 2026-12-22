@@ -4,7 +4,7 @@
 
 [中文](README.md) | [English](README.en.md) | 日本語 | [偽中国語](README.pcn.md)
 
-[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-2ea44f)](accessibility-audit.md) [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
 
 API 使用量残高プラグイン（DeepSeek Harness）——webui の使用量リング（送信ボタン左のコンテキスト使用量表示）のポップオーバーパネルに「用量 / 残高」タブ切替を提供する。
 
@@ -120,7 +120,9 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 
 ## アクセシビリティ声明
 
-用量環はキーボードと支援技術で利用できる界面を目指しています：操作要素は ARIA 状態/ラベル付きのネイティブ `button` を使用し、ページ切替やパネル高さの遷移はシステムの「アニメーションを減らす」設定に従い、配色は DSH テーマ変数でライト/ダークに追従します。正式な WCAG 2.2 AA 監査は未実施です。障壁があれば [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues) にブラウザ・スクリーンリーダー・再現手順を添えてご連絡ください。開発者モードの強制上書きは診断専用で、通常の界面状態を表しません。
+本プラグインは狐莉が小爪のアクセシビリティ支援のもとで開発しました：小爪が UI・スクリーンショットの読み上げや操作・検証を補助し、設計と受入は狐莉が担当します。
+
+プロダクト界面は **WCAG 2.2 AA** の自审を完了しました（axe-core 自動スキャン + キーボード/フォーカス/ターゲットサイズ/リフロー/モーション/コントラスト検査、中文 / English / 日本語・ライト/ダーク対応）：A/AA 56 項目中 47 項目通過、9 項目該当なし。報告書 [accessibility-audit.md](accessibility-audit.md)・機械可読結果 [wcag-audit.json](wcag-audit.json) を参照；`npm test` が報告と現行ソースの一致を検査します（界面変更後は `npm run audit:wcag` を再実行）。範囲と限界は報告書を参照：DSH 宿主页面と外部チャージページは対象外で、保守者による自监査であり第三方認証ではありません。障壁は [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues) へ。
 
 ## インストール
 

@@ -4,7 +4,7 @@
 
 中文 | [English](docs/README.en.md) | [日本語](docs/README.ja.md) | [偽中国語](docs/README.pcn.md)
 
-[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-2ea44f)](docs/accessibility-audit.md) [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
 
 作者：狐莉和小爪。DeepSeek Harness 的 API 用量余额插件「用量环」——在 webui 用量圆环与弹出面板中查看账户余额、用量明细、消耗图表、服务状态，并支持本地 Breeze 语音播报。
 
@@ -81,12 +81,14 @@ NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.
 - **平台令牌自动获取**：默认从本机浏览器登录态自动扫描，手动连接为回退
 - **语音播报**：Breeze-TTS 本地合成；设置页分「模型 / 音色 / 朗读」三个子标签，支持官方量化模型切换与自定义克隆音色（参考 WAV + 逐字文本），峰谷计费自动提示；NixOS 使用 NixKits `services.dsh-voice`，非 NixOS 的 Linux x64 可由插件下载并托管 Breeze 运行时，模型切换会重启对应服务
 - **关于与开发者模式**：设置页新增「关于」标签（版本、作者、仓库、许可、DSH 兼容、配置文件、开发者状态）；连续点击版本号 7 次（Android 式）解锁隐藏的「开发者」标签。开发者菜单内分「排查」（原语音排查：暂停注入探针、导出调试信息）与「界面」（强制峰谷计费、强制余额 / 用量有效或失效并显示调试数字、界面调试信息与 HUD、脱敏的浏览器登录获取状态）。任一开发者选项启用时，设置按钮文字显示「开发者模式」。配置文件写 `"devMode": false`（或 NixKits `services.dsh-voice.devMode = false`、环境变量 `DSH_API_BALANCE_DEV_MODE=0`）可强制禁用；此时连点版本号只提示不可用。
-- **多语言**：中文 / English / 日本語（423 条文案，三语逐键对齐）
+- **多语言**：中文 / English / 日本語（425 条文案，三语逐键对齐）
 - **界面增强**：峰时红色标识、面板按内容自适应宽度、回车换行开关、右上「…」菜单切换全屏等
 
 ## 无障碍声明
 
-用量环力求让界面可被键盘与辅助技术使用：交互控件使用原生 `button` 与 ARIA 状态/标签，翻页、面板高度等过渡尊重系统「减少动态效果」设置，配色使用 DSH 主题变量以跟随浅色/深色主题。尚未完成正式的 WCAG 2.2 AA 全面审计；如遇到无障碍问题，请在 [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues) 反馈，并附上浏览器、读屏器与复现步骤。开发者模式中的强制覆盖仅用于排查，不代表正常界面状态。
+本插件由狐莉在小爪的无障碍辅助下开发：小爪转述界面与截图、协助操作与验证，设计与验收由狐莉完成。
+
+产品界面已完成 **WCAG 2.2 AA** 自审（axe-core 自动扫描 + 键盘/焦点/目标尺寸/重排/动效/对比度检查，覆盖中文 / English / 日本語与浅色 / 深色主题）：56 条 A/AA 准则中 47 条通过、9 条不适用。报告见 [docs/accessibility-audit.md](docs/accessibility-audit.md)，机器可读结果见 [docs/wcag-audit.json](docs/wcag-audit.json)；`npm test` 会校验报告与当前源码一致（改动界面后需 `npm run audit:wcag` 重跑）。范围与限制见报告：不含 DSH 宿主页面与外链充值页，是维护者自审而非第三方认证。无障碍问题请在 [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues) 反馈。
 
 ## 开发
 

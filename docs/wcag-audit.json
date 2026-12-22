@@ -1,0 +1,1172 @@
+{
+  "standard": "WCAG 2.2 AA",
+  "result": "pass",
+  "generatedAt": "2026-12-22T22:15:27.817Z",
+  "sourceHash": "882ecad728fe67f102f6e7736a85a198fbac98753460ee3a60f3ed650f732373",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "chromium": "/nix/store/swyvvpx6r2hn4vi0g17bry5sjniafbi9-chromium-159.0.8154.107/bin/chromium",
+    "axe": "4.11.0",
+    "languages": [
+      "zh",
+      "en",
+      "ja"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "url": "http://harukax.lan:8625/"
+  },
+  "summary": {
+    "states": 95,
+    "violations": 0,
+    "targetSizeFailures": 0,
+    "failures": []
+  },
+  "axe": [
+    {
+      "id": "panel-balance",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 3,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 7,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 7,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "login-prompt",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "manual-token-form",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 6,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 3,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 8,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 3,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 7,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "login-prompt",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "manual-token-form",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 6,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 8,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "ja",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "ja",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "ja",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "ja",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "ja",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "ja",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "ja",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "ja",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "ja",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "ja",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "ja",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 7,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "login-prompt",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "manual-token-form",
+      "lang": "ja",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 3,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 7,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 7,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "agent-prompt",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    }
+  ],
+  "manualChecks": {
+    "focusOnOpen": true,
+    "escapeClosesPanel": true,
+    "focusReturnsToTrigger": true,
+    "pagerKeyboard": true,
+    "pagerTargetSize": true,
+    "modalFocusInside": true,
+    "modalFocusTrap": true,
+    "modalEscapeCloses": true,
+    "modalFocusReturns": true,
+    "statusExpandKeyboard": true,
+    "statusExpanded": true,
+    "reducedMotionRespected": true,
+    "reflow320": true,
+    "textSpacing": true,
+    "focusNotObscured": true
+  },
+  "manualContrast": [
+    {
+      "theme": "light",
+      "panelBg": "rgba(252, 253, 254, 0.7)",
+      "base": "rgb(255, 255, 255)",
+      "ratios": {
+        "primary": 18.66,
+        "secondary": 5.73,
+        "ok": 4.95,
+        "warn": 4.96,
+        "danger": 5.66
+      }
+    },
+    {
+      "theme": "dark",
+      "panelBg": "rgba(48, 49, 54, 0.64)",
+      "base": "rgb(21, 21, 23)",
+      "ratios": {
+        "primary": 14.28,
+        "secondary": 9.91,
+        "ok": 10.63,
+        "warn": 10.35,
+        "danger": 7.86
+      }
+    }
+  ],
+  "criteria": [
+    {
+      "id": "1.1.1",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Decorative icons aria-hidden; chart role=img with data summary; status strip role=img with affected/day count; icon-only controls have accessible names."
+    },
+    {
+      "id": "1.2.1",
+      "level": "A",
+      "status": "not-applicable",
+      "evidence": "No prerecorded audio-only or video-only content; TTS is live synthesized speech with a visible text equivalent."
+    },
+    {
+      "id": "1.2.2",
+      "level": "A",
+      "status": "not-applicable",
+      "evidence": "No prerecorded synchronized media."
+    },
+    {
+      "id": "1.2.3",
+      "level": "A",
+      "status": "not-applicable",
+      "evidence": "No prerecorded synchronized media."
+    },
+    {
+      "id": "1.2.4",
+      "level": "AA",
+      "status": "not-applicable",
+      "evidence": "No live audio-only or video-only content; usage narration is generated from visible text and has a text equivalent."
+    },
+    {
+      "id": "1.2.5",
+      "level": "AA",
+      "status": "not-applicable",
+      "evidence": "No prerecorded audio described content."
+    },
+    {
+      "id": "1.3.1",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Tabs use role=tab/aria-selected; dialogs have accessible names; form fields have labels/aria-label; balance dl structure fixed (definition-list/dlitem clean)."
+    },
+    {
+      "id": "1.3.2",
+      "level": "A",
+      "status": "pass",
+      "evidence": "DOM order matches visual order; tabs, settings and debug sections read in logical sequence."
+    },
+    {
+      "id": "1.3.3",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Instructions do not rely on color, shape, size or position alone."
+    },
+    {
+      "id": "1.3.4",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "No orientation lock; UI reflows in portrait/landscape and at 320px."
+    },
+    {
+      "id": "1.3.5",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Input purposes are programmatically identified; token field is labelled and accepts paste."
+    },
+    {
+      "id": "1.4.1",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Peak badge/text and status labels carry text; chart/status graphics have text alternatives and legend."
+    },
+    {
+      "id": "1.4.2",
+      "level": "A",
+      "status": "pass",
+      "evidence": "No auto-playing audio; narration is user-initiated."
+    },
+    {
+      "id": "1.4.3",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "axe-core color-contrast: 0 violations across zh/en/ja, light/dark; manual contrast probe ≥4.5:1 for primary/secondary/status text."
+    },
+    {
+      "id": "1.4.4",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Text resizes with browser zoom; 320px reflow check passes without loss of content/function."
+    },
+    {
+      "id": "1.4.5",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "No images of text; labels are real text."
+    },
+    {
+      "id": "1.4.10",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Reflow at 320 CSS px: panel fits viewport, no horizontal overflow; content scrolls vertically."
+    },
+    {
+      "id": "1.4.11",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Non-text contrast: chart palette ≥3:1 on light/dark panels; pager dots use secondary token; focus ring 2px brand color."
+    },
+    {
+      "id": "1.4.12",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Text-spacing override (1.5 line-height, 0.12em letter, 0.16em word, 2em paragraphs) causes no clipping/overflow."
+    },
+    {
+      "id": "1.4.13",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Hover/focus content is supplemental; no essential content depends on hover."
+    },
+    {
+      "id": "2.1.1",
+      "level": "A",
+      "status": "pass",
+      "evidence": "All controls are native buttons/inputs or role=button with Enter/Space; pager dots are tabbable; modal/panel Escape closes."
+    },
+    {
+      "id": "2.1.2",
+      "level": "A",
+      "status": "pass",
+      "evidence": "No keyboard trap; Tab/Shift+Tab cycle within modal, Escape closes and returns focus."
+    },
+    {
+      "id": "2.1.4",
+      "level": "A",
+      "status": "pass",
+      "evidence": "No character-key shortcuts."
+    },
+    {
+      "id": "2.2.1",
+      "level": "A",
+      "status": "pass",
+      "evidence": "No time limit."
+    },
+    {
+      "id": "2.2.2",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Only loading spinner (progress indicator); no distracting auto-moving content."
+    },
+    {
+      "id": "2.3.1",
+      "level": "A",
+      "status": "pass",
+      "evidence": "No flashing content."
+    },
+    {
+      "id": "2.4.1",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Plugin UI is a single popover; focus moves directly into panel/dialog, no repeated blocks."
+    },
+    {
+      "id": "2.4.2",
+      "level": "A",
+      "status": "not-applicable",
+      "evidence": "Plugin is not a standalone web page; its dialog has an accessible name."
+    },
+    {
+      "id": "2.4.3",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Focus order follows content; opening focuses first tab; closing returns focus to ring trigger; settings back returns to settings button."
+    },
+    {
+      "id": "2.4.4",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Links use descriptive text (repository link names the repository)."
+    },
+    {
+      "id": "2.4.5",
+      "level": "AA",
+      "status": "not-applicable",
+      "evidence": "Single popover surface, not a multi-page set with multiple ways."
+    },
+    {
+      "id": "2.4.6",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Headings/labels describe topic or purpose (tabs, section titles, form labels)."
+    },
+    {
+      "id": "2.4.7",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Visible 2px focus outline on buttons/links/inputs/selects/textareas/tabindex elements."
+    },
+    {
+      "id": "2.4.10",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Content organized with tabs and labeled sections; section labels describe purpose."
+    },
+    {
+      "id": "2.4.11",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Focus not obscured: focus-into-view works in scrollable panel; modal focus trap verified; focus-hit check passes."
+    },
+    {
+      "id": "2.5.1",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Drag/swipe pagination has button alternatives (pager dots); no path-based gestures required."
+    },
+    {
+      "id": "2.5.2",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Buttons activate on click (up); no down-event activation."
+    },
+    {
+      "id": "2.5.3",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Visible labels are included in accessible names (axe label-content-name-mismatch clean)."
+    },
+    {
+      "id": "2.5.4",
+      "level": "A",
+      "status": "pass",
+      "evidence": "No device motion or user motion actuation."
+    },
+    {
+      "id": "2.5.7",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Pager drag has keyboard/button alternatives with 24px targets."
+    },
+    {
+      "id": "2.5.8",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Target-size measurement: 0 controls below 24×24 CSS px across all audited states."
+    },
+    {
+      "id": "3.1.1",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Document language follows DSH locale; zh/en/ja audited."
+    },
+    {
+      "id": "3.1.2",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Language of parts set by document language; model names/technical terms are proper nouns."
+    },
+    {
+      "id": "3.2.1",
+      "level": "A",
+      "status": "pass",
+      "evidence": "No context change on focus."
+    },
+    {
+      "id": "3.2.2",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Changes occur on explicit activation; no unexpected form submission."
+    },
+    {
+      "id": "3.2.3",
+      "level": "AA",
+      "status": "not-applicable",
+      "evidence": "Single popover surface; no repeated navigation across pages."
+    },
+    {
+      "id": "3.2.4",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Controls with same function are identified consistently across views and languages."
+    },
+    {
+      "id": "3.2.6",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Help/feedback link is consistently placed in About (GitHub Issues)."
+    },
+    {
+      "id": "3.3.1",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Errors are described in text (API errors, invalid WAV, missing token)."
+    },
+    {
+      "id": "3.3.2",
+      "level": "A",
+      "status": "pass",
+      "evidence": "Inputs have labels/instructions; token and clone fields labelled."
+    },
+    {
+      "id": "3.3.3",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Error messages state the problem and next step (e.g., WAV only, unreachable service)."
+    },
+    {
+      "id": "3.3.4",
+      "level": "AA",
+      "status": "not-applicable",
+      "evidence": "No legal/financial transaction occurs in plugin UI; top-up opens external platform."
+    },
+    {
+      "id": "3.3.7",
+      "level": "A",
+      "status": "pass",
+      "evidence": "No repeated data entry required in a single flow."
+    },
+    {
+      "id": "3.3.8",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Authentication is token paste/OS browser scan; no cognitive test, CAPTCHA or memory test."
+    },
+    {
+      "id": "4.1.2",
+      "level": "A",
+      "status": "pass",
+      "evidence": "axe-core name-role-value checks clean; native controls with ARIA states."
+    },
+    {
+      "id": "4.1.3",
+      "level": "AA",
+      "status": "pass",
+      "evidence": "Toast uses role=status/aria-live=polite; modal status text aria-live=polite."
+    }
+  ]
+}
