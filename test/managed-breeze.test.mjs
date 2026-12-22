@@ -106,6 +106,8 @@ test('托管 Breeze：服务端动作、voice design、客户端文案与无同�
   assert.ok(client.includes('postManaged("install")') || client.includes('postManaged(action)'))
   assert.ok(client.includes('managedAction: action'))
   assert.ok(!client.includes('utter.lang = "zh-CN";'), '浏览器回落语言不应硬编码')
+  assert.ok(client.includes('speech.breezeUnreachableHint'), 'Breeze 不可达时应提示安装或浏览器回落')
+  assert.ok(client.includes('code === "breeze-unreachable"'))
 })
 
 test('托管 Breeze：无法执行的运行时应快速失败，而不是等健康超时', async () => {

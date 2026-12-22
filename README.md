@@ -13,7 +13,7 @@ DeepSeek Harness 的 API 用量余额插件「用量环」——在 webui 用量
 ```bash
 dsh plugin --profile web add @kihara777/dsh-api-balance
 # 或锁定版本
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.1
 ```
 
 包内 `dsh.bundle` 指向 `cordis.patch.yml`，安装后即作为 profile 的一个 layer 激活。
@@ -30,7 +30,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 ### 声明式安装（NixOS / NixKits）
 
 NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.dsh` 模块声明式安装——
-`pkgs.dsh-api-balance` 从 npm 包锁定（0.3.0-rc.4），`pkgs.dsh-api-balance-unstable` 从 GitHub `main` 构建：
+`pkgs.dsh-api-balance` 从 npm 包锁定（0.3.0-rc.4.1），`pkgs.dsh-api-balance-unstable` 从 GitHub `main` 构建：
 
 ```nix
 {
@@ -65,7 +65,7 @@ NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.
 - **服务状态页**：代理 `status.deepseek.com`（该站无公开 JSON API 且无 CORS 头，故走服务端桥）。主视图是各组件可用性 + 30 天条带，可折叠「对话服务」下的子项；副屏是历史事件（可刷新、滑到底自动续、到底有提示）。**接口失败时自动落到这一页**并说明原因
 - **平台令牌自动获取**：默认从本机浏览器登录态自动扫描，手动连接为回退
 - **语音播报**：Breeze-TTS 本地合成；设置页分「模型 / 音色 / 朗读 / 排查」四个子标签，支持官方量化模型切换与自定义克隆音色（参考 WAV + 逐字文本），峰谷计费自动提示；NixOS 使用 NixKits `services.dsh-voice`，非 NixOS 的 Linux x64 可由插件下载并托管 Breeze 运行时，模型切换会重启对应服务
-- **多语言**：中文 / English / 日本語（354 条文案，三语逐键对齐）
+- **多语言**：中文 / English / 日本語（355 条文案，三语逐键对齐）
 - **界面增强**：峰时红色标识、面板按内容自适应宽度、回车换行开关、右上「…」菜单切换全屏等
 
 ## 开发
@@ -88,7 +88,7 @@ npm test                          # node:test 全套测试
 | `icon.svg`、`assets/icon-180.png` | 用量环图标（插件管理器 / 市场卡片） |
 | `test/` | node:test 测试；`test/localization.test.mjs` 覆盖三语键与错误码映射 |
 
-版本与 release tag 对齐当前 DSH 版本（`0.3.0-rc.4`）；`main` 是持续开发分支，release 快照在 `release/v0.3.0-rc.4` 分支与 `v0.3.0-rc.4` tag。
+当前发布为 `0.3.0-rc.4.1`（当前 DSH `0.3.0-rc.4` 的修复版）；`main` 是持续开发分支，release 快照在 `release/v0.3.0-rc.4.1` 分支与 `v0.3.0-rc.4.1` tag。
 
 ## 许可
 

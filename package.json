@@ -1,6 +1,6 @@
 {
   "name": "@kihara777/dsh-api-balance",
-  "version": "0.3.0-rc.4",
+  "version": "0.3.0-rc.4.1",
   "description": "用量环 — DeepSeek Harness API 用量余额插件：在用量圆环弹出面板中查看账户余额、用量明细、消耗图表与服务状态，并支持本地 Breeze 语音提醒与模型/克隆音色设置",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -30,9 +30,6 @@
     "assets",
     "lib/breeze-runtime.js"
   ],
-  "dependencies": {
-    "@deepseek-ai/dsh-credentials": "0.3.0-rc.4"
-  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -66,5 +63,11 @@
   ],
   "publishConfig": {
     "access": "public"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-credentials": "^0.3.0-rc.4"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-credentials": "0.3.0-rc.4"
   }
 }

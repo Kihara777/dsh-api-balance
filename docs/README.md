@@ -10,7 +10,7 @@ API 用量余额插件（DeepSeek Harness）——在 webui 用量圆圈（发�
 |------|-----|
 | 类型 | DSH Host + Client 插件 |
 | 包名 | `@kihara777/dsh-api-balance` |
-| 版本 | `0.3.0-rc.4` |
+| 版本 | `0.3.0-rc.4.1` |
 | 许可 | MITNC-1.0 |
 | 数据源 | DeepSeek 官方 `GET /user/balance`（API key 认证）+ 平台控制台用量接口（平台会话令牌认证） |
 
@@ -107,7 +107,7 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 ```bash
 dsh plugin --profile web add @kihara777/dsh-api-balance
 # 或锁定版本
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.1
 ```
 
 包内 `dsh.bundle` 指向 `cordis.patch.yml`，安装后即作为 profile 的一个 layer 激活。
@@ -126,7 +126,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
-    # 稳定：NixKits 从 npm 包锁定（0.3.0-rc.4）
+    # 稳定：NixKits 从 npm 包锁定（0.3.0-rc.4.1）
     package = pkgs.dsh-api-balance;
     # 尝鲜/本地开发：从 GitHub main 构建
     # package = pkgs.dsh-api-balance-unstable;
