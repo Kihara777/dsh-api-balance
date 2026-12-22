@@ -69,5 +69,6 @@
   },
   "devDependencies": {
     "@deepseek-ai/dsh-credentials": "0.3.0-rc.4"
-  }
+  },
+  "author": "狐莉和小爪"
 }

@@ -16,6 +16,7 @@ API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按
 | package 名 | `@kihara777/dsh-api-balance` |
 | 版 | `0.3.0-rc.4.1` |
 | 許可 | MITNC-1.0 |
+| 作者 | 狐莉和小爪 |
 | 數據來源 | DeepSeek 公式 `GET /user/balance`（API 鍵認証）+ platform 制御台用量 API（platform 会話 token 認証） |
 
 ## 功能
@@ -116,6 +117,10 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 - **開発者 menu**：内側標籤「診断」（旧音声診断：朗読 button 注入 一時停止、DOM / console / plugin 状態 debug 情報 export、開発者 option reset）與「界面」（ピーク / オフピーク 強制、残高 / 使用量 有効・無効 強制 與 debug 数値、界面 debug 情報 與 HUD、button 切替；脱敏 browser login scan 状態：件数・path label・所要時間・階層 のみ、token 値 含 不）。
 - **button 表示**：何れ 開発者 option 有効時、設定 button 文字「⚙ 設定」→「開発者モード」変更。option 此 browser localStorage 只 保存。
 - **強制無効**：設定 file `"devMode": false`（NixKits `services.dsh-voice.devMode = false` 宣言的 書込）或 `DSH_API_BALANCE_DEV_MODE=0` 設定時、開発者 標籤 非表示・option 無効、版本号 連打 時 強制無効 旨 只 表示。
+
+## 無障礙声明
+
+用量環 鍵盤 與 支援技術 利用可能 界面 目指：操作要素 原生 `button` + ARIA 状態/label 使用、page 切替 與 panel 高 遷移 系統「減少動画」設定 追従、配色 DSH theme 変数 淺色/深色 追従。正式 WCAG 2.2 AA 監査 未実施；障壁 遭遇時 [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues) 反饋、browser・screen reader・再現手順 添付。開発者 mode 強制 override 診断専用、正常界面状態 表 不。
 
 ## 導入
 

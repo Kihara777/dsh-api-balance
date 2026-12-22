@@ -16,6 +16,7 @@ API usage balance plugin (DeepSeek Harness) — adds a 「Usage / Balance」 tab
 | Package name | `@kihara777/dsh-api-balance` |
 | Version | `0.3.0-rc.4.1` |
 | License | MITNC-1.0 |
+| Author | 狐莉和小爪 |
 | Data sources | DeepSeek official `GET /user/balance` (API-key auth) + the platform console usage API (platform session token auth) |
 
 ## Features
@@ -116,6 +117,10 @@ Speech needs a local Breeze-TTS-2 service (compatible `/v1/audio/speech`):
 - **Developer menu**: inner tabs Debug (the former voice Diagnostics: pause read-aloud button injection, export DOM / console / plugin-state debug info, reset developer options) and UI (force peak / off-peak pricing, force balance / usage valid or invalid with debug numbers, UI debug info and HUD toggle; redacted browser login scan status with counts, path labels, timings and tiers — never token values).
 - **Button label**: when any developer option is active, the settings button text changes from 「⚙ Settings」 to 「Developer mode」; options live only in this browser's localStorage.
 - **Force disable**: write `"devMode": false` in the config file (NixKits `services.dsh-voice.devMode = false` writes it declaratively) or set `DSH_API_BALANCE_DEV_MODE=0`; the Developer tab is hidden, options have no effect, and tapping the version only reports that developer mode is force-disabled.
+
+## Accessibility statement
+
+Usage ring aims to be usable with keyboards and assistive technology: controls use native `button` elements with ARIA state/labels, paging and panel-height transitions respect the system reduce-motion preference, and colors use DSH theme tokens to follow light/dark themes. A formal WCAG 2.2 AA audit has not been completed; report accessibility barriers in [GitHub Issues](https://github.com/Kihara777/dsh-api-balance/issues) with your browser, screen reader and reproduction steps. Developer-mode overrides are for debugging only and do not represent normal UI state.
 
 ## Install
 
