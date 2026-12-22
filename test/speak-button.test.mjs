@@ -63,3 +63,17 @@ test('清理逻辑与 client.js 的源码一致（防复制漂移）', () => {
 	assert.ok(!src.includes('……（以下略）'), '仍会给朗读追加「以下略」')
 	assert.ok(src.includes('SPEECH_URL = "/api/api-balance/speech"'), '端点常量不在源码里')
 })
+
+test('DSH 0.3 助理操作栏：用 data-clock=end / assistant-actions 槽位 / data-turn-tail 识别', () => {
+	// 0.3 把复制、反馈、分支、用量 pill 放进 slot 包装，直接子按钮只剩 2 个；
+	// 旧的「直接子按钮 ≥ 3」会把整条助理消息判掉，所有播报按钮一起消失。
+	const src = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')
+	assert.ok(src.includes('[data-slot="conversation.chat.assistant-actions"]'), '缺少助理操作栏 slot 识别')
+	assert.ok(src.includes('[data-clock="end"]'), '缺少 data-clock=end 识别')
+	assert.ok(src.includes('[data-turn-tail]'), '缺少 data-turn-tail 归属校验')
+	const at = src.indexOf('function findActionBars()')
+	const body = src.slice(at, src.indexOf('\n\t\tfunction sweepSpeakButtons()', at))
+	assert.ok(body.includes('const assistantBars = new Set()'), '缺少助理栏候选集合')
+	assert.ok(body.includes('bars.push({ el: bar, kind: "message", pre: null })'), '助理栏未加入 bars')
+	assert.ok(!/for \(const slot of document\.querySelectorAll\('\[data-slot="conversation\.chat\.assistant-actions"\]'\)\)[\s\S]*?data-clock="start"/.test(body), '不应选中用户栏')
+})
