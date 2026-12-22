@@ -57,8 +57,9 @@ test('纯时间结尾也被剥掉', () => {
 
 test('清理逻辑与 client.js 的源码一致（防复制漂移）', () => {
 	const src = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')
-	// 三个正则的关键片段必须都在源码里
-	assert.ok(src.includes('用量\\s*[\\d.]+\\s*[kKmM]?\\s*tok'), '用量正则不在源码里')
-	assert.ok(src.includes('(复制|Copy|赞|踩|分享|Like|Dislike|Share)'), '操作栏正则不在源码里')
+	// 0.3 起从 turn-tail 的 data 属性取 response 行，且不再截断长回复。
+	assert.ok(src.includes('data-chat-group-part="response"'), '缺少 DSH 0.3 response 行提取')
+	assert.ok(!src.includes('SOFT_SPEAK_CHARS'), '仍在按 500 字截断朗读')
+	assert.ok(!src.includes('……（以下略）'), '仍会给朗读追加「以下略」')
 	assert.ok(src.includes('SPEECH_URL = "/api/api-balance/speech"'), '端点常量不在源码里')
 })

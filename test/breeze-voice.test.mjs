@@ -1,0 +1,40 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const client = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')
+const server = readFileSync(new URL('../lib/index.js', import.meta.url), 'utf8')
+
+test('Breeze 模型/克隆音色端点齐备且不再截断 2000 字', () => {
+  assert.ok(server.includes('const VOICE_CONFIG_ROUTE = "/api/api-balance/voice-config"'))
+  assert.ok(server.includes('const VOICE_CLONE_ROUTE = "/api/api-balance/voice-clone"'))
+  assert.ok(server.includes('"ref_audio"'))
+  assert.ok(server.includes('"ref_text"'))
+  assert.ok(!server.includes('input: text.slice(0, 2000)'), '仍在 2000 字处静默截断朗读文本')
+  assert.ok(server.includes('requestBody: "buffered"'), 'DSH 0.3 query 路由前门仍缺 requestBody')
+})
+
+test('语音设置里有默认/自定义模型与克隆音色 UI', () => {
+  assert.ok(client.includes('function BreezeVoiceSection({ t })'))
+  assert.ok(client.includes('react.createElement(BreezeVoiceSection, { t })'))
+  for (const key of [
+    'voice.modelDefaultOption',
+    'voice.modelCustomOption',
+    'voice.useDefaultVoice',
+    'voice.useSavedClone',
+    'voice.cloneSave',
+    'voice.cloneRemove',
+  ]) {
+    const count = (client.match(new RegExp(`"${key}":`, 'g')) ?? []).length
+    assert.equal(count, 3, `${key} 应在 zh/en/ja 各有一条`)
+  }
+})
+
+test('朗读按 DSH 0.3 的 turn-tail/response 语义取全文，并修好 autoRead', () => {
+  assert.ok(client.includes('data-chat-flow-kind="assistant-step"'))
+  assert.ok(client.includes('data-chat-group-part="response"'))
+  assert.ok(client.includes('actionsEl.closest?.("[data-turn-tail]")'))
+  assert.ok(client.includes('const lastEl = lastBar.el;'), 'autoRead 仍把 bar 对象当 DOM 元素')
+  assert.ok(client.includes('void speakStreaming(closeSentence(text), btn, false);'), 'autoRead 仍引用未定义的 toSpeak')
+  assert.ok(!client.includes('SOFT_SPEAK_CHARS'), '仍有 500 字截断')
+})

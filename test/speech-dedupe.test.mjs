@@ -7,16 +7,12 @@ import { CLIENT_PATH } from "./voice-toolkit.mjs";
 
 const source = readFileSync(CLIENT_PATH, "utf8");
 
-test("播报带令牌：旧队列在下一段之前退出", () => {
-	assert.ok(source.includes("let speechToken = 0;"), "缺少播报令牌");
-	assert.ok(source.includes("const token = ++speechToken;"), "没有递增令牌");
+test("播报去重：同一段文本 120 秒内只自动播一次（手动点击不受限）", () => {
+	assert.ok(source.includes('let lastSpokenText = "";'), "缺少上次播报文本");
+	assert.ok(source.includes('const head = (t) => String(t ?? "").slice(0, 80);'), "缺少文本前缀比较");
 	assert.ok(
-		source.includes("playParts(parts, lang, config, pack, () => token === speechToken)"),
-		"playParts 没有拿到「是否仍当前」的判断",
-	);
-	assert.ok(
-		source.includes('if (typeof isCurrent === "function" && !isCurrent()) return;'),
-		"播放循环里没有中途退出",
+		source.includes("fromUser !== true && head(text) === head(lastSpokenText) && nowMs - lastSpokenAt < 120000"),
+		"缺少按前缀与时间窗口的播报去重",
 	);
 });
 

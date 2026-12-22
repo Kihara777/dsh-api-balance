@@ -18,10 +18,8 @@ const source = readFileSync(CLIENT_PATH, "utf8");
 
 test("折叠必须走官方 layout.toggleSidebar()，且插件声明依赖 layout", () => {
 	assert.ok(source.includes("layout.toggleSidebar()"), "没有调用官方折叠接口");
-	assert.ok(
-		source.includes('const inject = ["slots", "connection", "locale", "layout"]'),
-		"inject 未声明 layout 服务",
-	);
+	// 0.2.3 起 inject 还包含 contextMenus，不能再按整串相等断言。
+	assert.match(source, /const inject = \[[^\]]*"layout"[^\]]*\];/, "inject 未声明 layout 服务");
 });
 
 test("frame 靠「内联 grid 列 + 首列像素值」定位，折叠标记只作状态判据", () => {
