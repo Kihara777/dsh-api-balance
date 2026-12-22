@@ -24,7 +24,7 @@ test('语音设置里有默认/自定义模型与克隆音色 UI', () => {
   assert.ok(client.includes('function BreezeVoiceSection({ t, section = "all" })'))
   assert.ok(client.includes('section: voiceTab === "voice" ? "voice" : "model"'))
   assert.ok(client.includes('role: "tablist"'))
-  assert.ok(client.includes('["model", "voice", "speech", "debug"].map'))
+  assert.ok(client.includes('["model", "voice", "speech"].map'))
   for (const key of [
     'voice.tabModel',
     'voice.tabVoice',

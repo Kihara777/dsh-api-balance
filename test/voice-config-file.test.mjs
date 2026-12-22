@@ -40,11 +40,13 @@ test('配置文件读取：路径覆盖、voice 字段、source 标记与非法 
     assert.equal(cfg.source, '')
     writeFileSync(configPath, JSON.stringify({
       source: 'nixos',
+      devMode: false,
       voice: { endpoint: 'http://127.0.0.1:8605', id: 'g41', instruction: 'calm', service: 'breeze-tts', defaultModel: '/m/q8.gguf', modelDirs: '/m', modelState: '/m/sel' },
     }))
     cfg = api.readPluginConfig()
     assert.equal(cfg.exists, true)
     assert.equal(cfg.source, 'nixos')
+    assert.equal(cfg.devMode, false)
     assert.equal(cfg.voice.endpoint, 'http://127.0.0.1:8605')
     assert.equal(cfg.voice.id, 'g41')
     assert.equal(cfg.voice.instruction, 'calm')
@@ -54,6 +56,7 @@ test('配置文件读取：路径覆盖、voice 字段、source 标记与非法 
     assert.equal(cfg.exists, true)
     assert.ok(cfg.error)
     assert.equal(cfg.voice.endpoint, '')
+    assert.equal(cfg.devMode, null)
     const xdg = make({ XDG_CONFIG_HOME: join(root, 'xdg') })
     assert.equal(xdg.apiBalanceConfigPath(), join(root, 'xdg', 'dsh-api-balance', 'config.json'))
     const home = make({})
