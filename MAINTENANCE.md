@@ -4,6 +4,16 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-23T04:52:00+09:00
+
+**摘要**：README/四语文档顶部添加 Awesome DSH Plugin 与 npm 版本徽章
+
+- 依据 awesome-dsh-plugin README 的官方 Badge 段加入 `https://awesome-dsh-plugin.com/badge.svg` 链接；同时加 npm 版本徽章（当前显示 0.3.0-rc.4；下载量徽章在 npm 统计尚未就绪时显示 package not found/too new，暂不加）。文档改动，`npm test` 91 项全过。
+
+| 提交 | 说明 |
+|------|------|
+| `6183510` | docs(readme): 添加 Awesome DSH Plugin 与 npm 版本徽章 |
+
 ## 2026-12-23T04:45:00+09:00
 
 **摘要**：用户配置目录 voice 配置文件兼容层与智能体配置提示词

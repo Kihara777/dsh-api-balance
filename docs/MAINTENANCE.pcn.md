@@ -4,6 +4,16 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T04:52:00+09:00
+
+**摘要**：README・四語 docs 上部 Awesome DSH Plugin 與 npm 版 badge 追加
+
+- awesome-dsh-plugin README 公式 Badge 段 `https://awesome-dsh-plugin.com/badge.svg` 與 npm 版 badge（現在 0.3.0-rc.4）追加。downloads badge npm 統計 未整備 package not found/too new 表示 為 見送。docs 只、`npm test` 91 項全過。
+
+| 提交 | 説明 |
+|------|------|
+| `6183510` | docs(readme): Awesome DSH Plugin 與 npm 版 badge 追加 |
+
 ## 2026-12-23T04:45:00+09:00
 
 **摘要**：user config 目录 voice 設定 file 互換層 與 agent 設定 prompt

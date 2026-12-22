@@ -4,6 +4,16 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T04:52:00+09:00
+
+**Summary**: add Awesome DSH Plugin and npm version badges to README and four-language docs
+
+- Added the official badge from awesome-dsh-plugin's Badge section (`https://awesome-dsh-plugin.com/badge.svg`) and an npm version badge (currently 0.3.0-rc.4; the downloads badge shows "package not found or too new" before npm stats exist, so it was skipped). Docs-only; `npm test` 91 pass.
+
+| Commit | Description |
+|------|------|
+| `6183510` | docs(readme): add Awesome DSH Plugin and npm version badges |
+
 ## 2026-12-23T04:45:00+09:00
 
 **Summary**: user-config-dir voice config-file compatibility layer and agent setup prompt

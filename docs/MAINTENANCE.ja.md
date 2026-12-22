@@ -4,6 +4,16 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2026-12-23T04:52:00+09:00
+
+**概要**：README・四言語 docs 上部に Awesome DSH Plugin と npm 版バッジを追加
+
+- awesome-dsh-plugin README の公式 Badge 段の `https://awesome-dsh-plugin.com/badge.svg` と npm 版バッジ（現在 0.3.0-rc.4）を追加。downloads バッジは npm 統計未整備で package not found/too new になるため見送り。docs のみ、`npm test` 91 項全通過。
+
+| コミット | 説明 |
+|------|------|
+| `6183510` | docs(readme): Awesome DSH Plugin と npm 版バッジ追加 |
+
 ## 2026-12-23T04:45:00+09:00
 
 **概要**：ユーザー設定ディレクトリの voice 設定ファイル互換層とエージェント向け設定プロンプト
