@@ -2,6 +2,8 @@
 
 [中文](README.md) | [English](README.en.md) | 日本語 | [偽中国語](README.pcn.md)
 
+[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
+
 API 使用量残高プラグイン（DeepSeek Harness）——webui の使用量リング（送信ボタン左のコンテキスト使用量表示）のポップオーバーパネルに「用量 / 残高」タブ切替を提供する。
 
 ## 基本情報

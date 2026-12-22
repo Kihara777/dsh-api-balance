@@ -2,6 +2,8 @@
 
 [中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | 偽中国語
 
+[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
+
 API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按鈕左 上下文使用量表示）弾出面板「用量 / 余額」標籤切替提供。
 
 ## 基本情報

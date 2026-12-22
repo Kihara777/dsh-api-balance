@@ -2,6 +2,8 @@
 
 中文 | [English](docs/README.en.md) | [日本語](docs/README.ja.md) | [偽中国語](docs/README.pcn.md)
 
+[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
+
 DeepSeek Harness 的 API 用量余额插件「用量环」——在 webui 用量圆环与弹出面板中查看账户余额、用量明细、消耗图表、服务状态，并支持本地 Breeze 语音播报。
 
 ## 安装
