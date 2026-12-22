@@ -4,6 +4,16 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-22T20:25:00+09:00
+
+**摘要**：0.1.73——音声設定 4 子標籤 分割（model/音声/朗読/診断）
+
+- `VoiceSettingsModal` 追加 `voiceTab` 標籤欄（tablist/aria-selected）；service 状態+model、clone/default 音声、自動朗読/速度/fallback、一時停止/debug export 各標籤 配置；`BreezeVoiceSection` section 別 描画；三言語 docs/key 同期；npm test 80 項全過
+
+| 提交 | 説明 |
+|------|------|
+| `b0dbf9a` | feat(ui): 音声設定 4 子標籤 分割 |
+
 ## 2026-12-22T20:10:00+09:00
 
 **摘要**：0.1.72——可視音声設定 残 硬编码 中国語 三言語化

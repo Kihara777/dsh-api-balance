@@ -4,6 +4,16 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T20:25:00+09:00
+
+**Summary**: 0.1.73 — voice settings split into Model / Voice / Playback / Diagnostics sub-tabs
+
+- `VoiceSettingsModal` adds a `voiceTab` tablist with aria-selected; service status + model in Model, clone/default voice in Voice, auto-broadcast/auto-read/rate/fallback in Playback, pause injection/debug export in Diagnostics; `BreezeVoiceSection` renders by section; docs/keys synced in three languages; npm test 80 pass
+
+| Commit | Description |
+|------|------|
+| `b0dbf9a` | feat(ui): split voice settings into four sub-tabs |
+
 ## 2026-12-22T20:10:00+09:00
 
 **Summary**: 0.1.72 — remaining hardcoded Chinese in visible voice settings moved to i18n
