@@ -4,6 +4,17 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-22T20:55:00+09:00
+
+**摘要**：0.1.74——客户端硬编码清理 + 服务端错误三语映射
+
+- 客户端：语音服务状态/组件计数/候选无效/菜单导出全部接入 i18n；朗读按钮 aria-label 改 tr("speech.btnLabel")，识别与暂停清理改用 data-tts-speak/data-tts-btn；toast/错误/代码与表格拼句按当前语言；NOISE/用量/日期/菜单识别补英日关键词
+- 服务端：voice-config、voice-clone、模型下载/切换、余额/用量查询错误加 code/reason + params；前端 serverErrorText 查 apiErr.<code>，未知回退原文；三语各 315 键、占位符一致；npm test 84 项全过（新增 test/localization.test.mjs）
+
+| 提交 | 说明 |
+|------|------|
+| `3590327` | i18n: 清客户端可见硬编码并为服务端错误加三语映射 |
+
 ## 2026-12-22T20:25:00+09:00
 
 **摘要**：0.1.73——语音设置拆成模型/音色/朗读/排查四个子标签

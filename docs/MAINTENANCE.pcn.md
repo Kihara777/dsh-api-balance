@@ -4,6 +4,17 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-22T20:55:00+09:00
+
+**摘要**：0.1.74——client 硬编码 整理 + server error 三言語 mapping
+
+- client：音声 service 状態/component 数/候補無効/menu export i18n；朗読 button aria-label tr("speech.btnLabel")、識別 與 一時停止掃除 data-tts-speak/data-tts-btn；toast/error/コード・表 朗読文 現言語；NOISE/使用量/日付/menu regex 英日 keyword 追加
+- server：voice-config/voice-clone/model DL・切替/残高・使用量 error code/reason + params；serverErrorText apiErr.<code> 解決、未知 原文 fallback；各言語 315 key、placeholder 一致；npm test 84 項全過（test/localization.test.mjs 追加）
+
+| 提交 | 説明 |
+|------|------|
+| `3590327` | i18n: client 硬编码整理 + server error 三言語化 |
+
 ## 2026-12-22T20:25:00+09:00
 
 **摘要**：0.1.73——音声設定 4 子標籤 分割（model/音声/朗読/診断）

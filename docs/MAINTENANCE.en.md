@@ -4,6 +4,17 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T20:55:00+09:00
+
+**Summary**: 0.1.74 — client hardcoded strings cleaned + server errors mapped in three languages
+
+- Client: voice service status/component count/invalid candidates/menu export use i18n; read-aloud button aria-label uses tr("speech.btnLabel"), recognition and pause cleanup use data-tts-speak/data-tts-btn; toasts/errors/code+table speech wrappers follow current locale; noise/usage/date/menu regexes add English/Japanese keywords
+- Server: voice-config, voice-clone, model download/switch, balance/usage query errors carry code/reason + params; client serverErrorText resolves apiErr.<code>, falls back to raw text; 315 keys per language, placeholders aligned; npm test 84 pass (new test/localization.test.mjs)
+
+| Commit | Description |
+|------|------|
+| `3590327` | i18n: client hardcoded strings + server error localization |
+
 ## 2026-12-22T20:25:00+09:00
 
 **Summary**: 0.1.73 — voice settings split into Model / Voice / Playback / Diagnostics sub-tabs
