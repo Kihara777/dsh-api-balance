@@ -1,8 +1,8 @@
 {
   "standard": "WCAG 2.2 AA",
   "result": "pass",
-  "generatedAt": "2026-12-22T22:15:27.817Z",
-  "sourceHash": "882ecad728fe67f102f6e7736a85a198fbac98753460ee3a60f3ed650f732373",
+  "generatedAt": "2026-12-22T23:25:51.747Z",
+  "sourceHash": "798f2442981d38695f0340743066d5fe5222be6c4915458b9633af4cae667cc9",
   "environment": {
     "node": "v24.22.1",
     "platform": "linux",
@@ -368,7 +368,7 @@
       "lang": "en",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 3,
+      "incompleteContrast": 1,
       "targetSizeFailures": []
     },
     {
@@ -472,7 +472,7 @@
       "lang": "ja",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 2,
+      "incompleteContrast": 1,
       "targetSizeFailures": []
     },
     {
@@ -496,7 +496,7 @@
       "lang": "ja",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 8,
+      "incompleteContrast": 7,
       "targetSizeFailures": []
     },
     {

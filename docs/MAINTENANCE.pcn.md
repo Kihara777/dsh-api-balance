@@ -4,6 +4,19 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T08:30:00+09:00
+
+**摘要**：DSH 0.3 assistant 操作 bar 構造変更 起因 朗読 button 消失 修正
+
+- 根因：DSH 0.3 copy・feedback slot・branch・usage pill を slot wrapper 内 移動、操作 bar 直接子 button 4 個 → 2 個 減少。旧 `findActionBars` message bar「直接子 button ≥ 3」要求、全 assistant message 除外、朗読 button 全消失。
+- 修正：`[data-clock="end"]` 與 `[data-slot="conversation.chat.assistant-actions"]` 認識、`[data-turn-tail]` 内 且 code block 外 限定；user bar（`data-clock="start"`）選択 不。
+- 検証：実 session assistant 操作 bar 朗読 button 再表示（可視、copy/feedback/branch 隣、order=-1）；click 時 stop icon 切替、pageerror 無；`npm test` 101 項全過（静的 regression test 追加）；WCAG 監査 95 状態 0 違反/0 target size 失敗（報告 更新）。
+
+| 提交 | 説明 |
+|------|------|
+| `0acd5b7` | fix(speech): DSH 0.3 assistant 操作 bar slot 構造 対応、朗読 button 復旧 |
+| 本条 | docs(MAINTENANCE): 朗読 button 修正 與 WCAG 報告 更新 記録 |
+
 ## 2026-12-23T06:55:00+09:00
 
 **摘要**：概要 作者 狐莉和小爪 変更、無障礙声明 追加、三語 screenshot 更新

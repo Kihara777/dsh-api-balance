@@ -4,6 +4,19 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T08:30:00+09:00
+
+**Summary**: fix disappearing read-aloud button after DSH 0.3 assistant action bar change
+
+- Root cause: DSH 0.3 moved copy, feedback slot, branch and usage pill into slot wrappers; the action bar now has only 2 direct child buttons instead of 4. The old `findActionBars` required >=3 direct buttons for message bars, so every assistant message was skipped and all read-aloud buttons vanished.
+- Fix: recognize `[data-clock="end"]` and `[data-slot="conversation.chat.assistant-actions"]`, bounded to `[data-turn-tail]` and excluding code blocks; user bars (`data-clock="start"`) are not selected.
+- Verification: in a live session the assistant action bar again shows the read-aloud button (visible, next to copy/feedback/branch, order=-1); clicking switches to the stop icon with no pageerror; `npm test` 101 pass (new static regression test); WCAG audit 95 states 0 violations / 0 target-size failures with updated report.
+
+| Commit | Description |
+|------|------|
+| `0acd5b7` | fix(speech): adapt to DSH 0.3 assistant action bar slot structure, restore read-aloud button |
+| this entry | docs(MAINTENANCE): record read-aloud button fix and WCAG report refresh |
+
 ## 2026-12-23T06:55:00+09:00
 
 **Summary**: About author set to 狐莉和小爪 + accessibility statement; trilingual screenshots refreshed
