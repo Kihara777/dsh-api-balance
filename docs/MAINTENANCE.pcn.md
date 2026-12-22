@@ -4,6 +4,20 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-22T23:58:00+09:00
+
+**摘要**：本地 Breeze runtime 插件托管（Linux x64）與 無 service fallback 改善
+
+- 追加 `lib/breeze-runtime.js`：公式 v0.1.7 linux-x64-vulkan runtime（72,505,162 byte）download・検証・展開、子 process 管理（loopback port 自動退避、health check、backend log 解析、pid 引継、再起動上限、終了時清理）；`linux/x64` のみ、glibc ≥ 2.35、AVX2、NixOS 既定 管理 mode 拒否（NixKits `services.dsh-voice` 案内）。
+- host：`/voice-config` `managedAction` install/start/stop/restart 與 `acceptLicense` 追加；管理 model 切替 子 process 再起動 + rollback；`/voice-status` 非同期 journalctl 與 `DSH_VOICE_SERVICE` 使用、管理 mode 子 log 読取；`DSH_VOICE_ID` 未設定時 `voice` 省略 voice design（`DSH_VOICE_INSTRUCTION` 対応）；`DSH_BREEZE_DATA_DIR` / `DSH_BREEZE_BINARY` 上級上書き。
+- client：設定 → 音声 → model「本地 Breeze（plugin 托管）」panel（download/有効化、license 同意、起動/無効化/再起動、状態 與 endpoint）；既定 model 表記 中立化；browser fallback 語言 page 語言 追従；`/voice-status` 自動更新。
+- 四語 docs 與 AGENTS 管理 install、platform/license/security 境界 追記；`test/managed-breeze.test.mjs` 追加（platform 判定 + 偽 server lifecycle + static 断言）。
+- 検証：`npm test` 88 項全過；偽 Breeze 統合 probe（start 202→running、speech 200 voice 無、model default 切替 pid 変更、stop 200 enabled=false pid=null、install 202→running）；実 72.5 MB download/検証/展開 成功；**実際 非 NixOS 実機 UI/GPU 通し実行 未実施**。
+
+| 提交 | 説明 |
+|------|------|
+| `e8a85a1` | feat(breeze): 本地 Breeze runtime 插件托管（Linux x64）+ fallback 改善 |
+
 ## 2026-12-22T23:25:00+09:00
 
 **摘要**：用量環 0.3.0-rc.4 發布準備（DSH 元数据/図標、docs 整合、AGENTS 導入指南）

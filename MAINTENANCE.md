@@ -4,6 +4,20 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-22T23:58:00+09:00
+
+**摘要**：插件托管本地 Breeze 运行时（Linux x64）与无服务降级修补
+
+- 新增 `lib/breeze-runtime.js`：下载并校验官方 v0.1.7 linux-x64-vulkan 运行时（72,505,162 字节）+ 解压 + 子进程管理（回环端口自动避让、健康检查、backend 日志解析、pid 接管、自动重启上限、退出清理）；仅 `linux/x64`，glibc ≥ 2.35、AVX2，NixOS 默认拒绝托管（提示用 NixKits `services.dsh-voice`）。
+- 插件 host：`/voice-config` 增加 `managedAction` install/start/stop/restart 与 `acceptLicense`；托管模式模型切换直接重启子进程并回滚；`/voice-status` 改异步 journalctl 且用 `DSH_VOICE_SERVICE`，托管模式读子进程日志；未设 `DSH_VOICE_ID` 时省略 `voice` 走 voice design（支持 `DSH_VOICE_INSTRUCTION`）；新增 `DSH_BREEZE_DATA_DIR` / `DSH_BREEZE_BINARY` 高级覆盖。
+- 客户端：设置 → 语音 → 模型新增「本地 Breeze（插件托管）」面板（下载/启用、同意权重许可、启动/停用/重启、状态与端点）；模型默认选项改中性；浏览器回落语言跟随页面语言；`/voice-status` 自动刷新。
+- 文档四语 + AGENTS 更新托管安装、平台/许可/安全边界；新增 `test/managed-breeze.test.mjs`（平台门槛 + 假 server 生命周期 + 静态断言）。
+- 验证：`npm test` 88 项全过；假 Breeze 进程集成探针：start 202→running、speech 200（payload 无 voice）、model default 切换换 pid、stop 200 enabled=false pid=null、install 202→running；真实 72.5 MB 运行时下载/哈希/解压实测成功；**未在真实非 NixOS 机器上跑完整 UI/GPU 流程**。
+
+| 提交 | 说明 |
+|------|------|
+| `e8a85a1` | feat(breeze): 插件托管本地 Breeze 运行时（Linux x64）+ 无服务降级修补 |
+
 ## 2026-12-22T23:25:00+09:00
 
 **摘要**：用量环 0.3.0-rc.4 发布准备（DSH 元数据/图标、文档对齐、AGENTS 部署指南）

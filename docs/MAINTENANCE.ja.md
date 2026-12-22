@@ -4,6 +4,20 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2026-12-22T23:58:00+09:00
+
+**概要**：ローカル Breeze ランタイムのプラグイン管理（Linux x64）とサービス不在時のフォールバック改善
+
+- `lib/breeze-runtime.js` を追加：公式 v0.1.7 linux-x64-vulkan ランタイム（72,505,162 バイト）をダウンロード・検証・展開し、子プロセスを管理（ループバックポート自動退避、ヘルスチェック、backend ログ解析、pid 引継ぎ、再起動上限、終了時清理）；`linux/x64` のみ、glibc ≥ 2.35、AVX2、NixOS は既定で管理モードを拒否（NixKits `services.dsh-voice` を案内）。
+- host：`/voice-config` に `managedAction` install/start/stop/restart と `acceptLicense` を追加；管理モデル切替は子プロセスを再起動しロールバック；`/voice-status` は非同期 journalctl と `DSH_VOICE_SERVICE` を使用、管理モードは子ログを読む；`DSH_VOICE_ID` 未設定時は `voice` を省略して voice design（`DSH_VOICE_INSTRUCTION` 対応）；`DSH_BREEZE_DATA_DIR` / `DSH_BREEZE_BINARY` の上級上書き。
+- client：設定 → 音声 → モデルに「ローカル Breeze（プラグイン管理）」パネル（ダウンロード/有効化、ライセンス同意、起動/無効化/再起動、状態とエンドポイント）；既定モデル表記を中立化；ブラウザフォールバック言語をページ言語に追従；`/voice-status` 自動更新。
+- 四言語 docs と AGENTS に管理インストール、プラットフォーム/ライセンス/セキュリティ境界を追記；`test/managed-breeze.test.mjs` 追加（プラットフォーム判定 + 偽 server ライフサイクル + 静的断言）。
+- 検証：`npm test` 88 項全通過；偽 Breeze 統合プローブ（start 202→running、speech 200 で voice なし、model default 切替で pid 変更、stop 200 enabled=false pid=null、install 202→running）；実 72.5 MB のダウンロード/検証/展開は成功；**実際の非 NixOS 実機での UI/GPU 通し実行は未実施**。
+
+| コミット | 説明 |
+|------|------|
+| `e8a85a1` | feat(breeze): ローカル Breeze ランタイムのプラグイン管理（Linux x64）+ フォールバック改善 |
+
 ## 2026-12-22T23:25:00+09:00
 
 **概要**：使用量リング 0.3.0-rc.4 リリース準備（DSH メタデータ/アイコン、ドキュメント整合、AGENTS 導入ガイド）

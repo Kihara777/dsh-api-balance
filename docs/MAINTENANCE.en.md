@@ -4,6 +4,20 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T23:58:00+09:00
+
+**Summary**: plugin-managed local Breeze runtime (Linux x64) and no-service fallback polish
+
+- Added `lib/breeze-runtime.js`: downloads and verifies the official v0.1.7 linux-x64-vulkan runtime (72,505,162 bytes), extracts it, and supervises a child process (loopback port fallback, health check, backend log parsing, pid adoption, capped auto-restart, exit cleanup); `linux/x64` only, glibc ≥ 2.35, AVX2, and NixOS refuses managed mode by default (points to NixKits `services.dsh-voice`).
+- Host: `/voice-config` adds `managedAction` install/start/stop/restart and `acceptLicense`; managed model switching restarts the child with rollback; `/voice-status` uses async journalctl and `DSH_VOICE_SERVICE`; managed mode reads the child log; unset `DSH_VOICE_ID` now omits `voice` to use voice design (with `DSH_VOICE_INSTRUCTION`); advanced `DSH_BREEZE_DATA_DIR` / `DSH_BREEZE_BINARY` overrides.
+- Client: Settings → Voice → Model gets a "Local Breeze (plugin-managed)" panel (download/enable, license acceptance, start/stop/restart, status and endpoint); neutral default-model label; browser fallback language follows the page language; `/voice-status` auto-refreshes.
+- Four-language docs + AGENTS updated with managed install, platform/license/security boundaries; added `test/managed-breeze.test.mjs` (platform gate + fake-server lifecycle + static assertions).
+- Verification: `npm test` 88 pass; fake-Breeze integration probe (start 202→running, speech 200 without voice field, model default switch changes pid, stop 200 enabled=false pid=null, install 202→running); real 72.5 MB runtime download/hash/extract verified; **no full UI/GPU run on a real non-NixOS machine**.
+
+| Commit | Description |
+|------|------|
+| `e8a85a1` | feat(breeze): plugin-managed local Breeze runtime (Linux x64) + fallback polish |
+
 ## 2026-12-22T23:25:00+09:00
 
 **Summary**: Usage ring 0.3.0-rc.4 release prep (DSH metadata/icon, docs alignment, AGENTS deploy guide)
