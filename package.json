@@ -1,7 +1,7 @@
 {
   "name": "@kihara777/dsh-api-balance",
-  "version": "0.1.76",
-  "description": "API 用量余额插件 for the DeepSeek Harness — 在 webui 原有用量显示旁添加「用量 / 开销」标签切换，切换为「开销」后展示当前 API KEY 的用量信息、账户花费与余额（DeepSeek /user/balance）",
+  "version": "0.3.0-rc.4",
+  "description": "用量环 — DeepSeek Harness API 用量余额插件：在用量圆环弹出面板中查看账户余额、用量明细、消耗图表与服务状态，并支持本地 Breeze 语音提醒与模型/克隆音色设置",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
@@ -16,12 +16,18 @@
     "./client": {
       "default": "./lib/client.js"
     },
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "lib/index.js",
     "lib/client.js",
-    "cordis.patch.yml"
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "assets"
   ],
   "dependencies": {
     "@deepseek-ai/dsh-credentials": "0.3.0-rc.4"
@@ -43,6 +49,21 @@
     "test": "node --test test/*.test.mjs"
   },
   "engines": {
-    "dsh": ">=0.3.0-rc.4"
+    "dsh": "^0.3.0-rc.4"
+  },
+  "homepage": "https://github.com/Kihara777/dsh-api-balance#readme",
+  "bugs": {
+    "url": "https://github.com/Kihara777/dsh-api-balance/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "usage",
+    "balance",
+    "voice",
+    "breeze"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -1,0 +1,106 @@
+# AGENTS.md — 用量环（dsh-api-balance）智能体部署指南
+
+本文件写给接手部署、升级或验收的编码智能体。先读本页，再动手。
+
+## 版本与兼容性
+
+- 插件显示名：**用量环**（英文 Usage ring，日文 使用量リング）；npm 包名 `@kihara777/dsh-api-balance`。
+- 当前 release：`0.3.0-rc.4`，与当前 DSH 版本一致；`engines.dsh = "^0.3.0-rc.4"`。
+- 部署前先用 `dsh --version` 确认宿主版本；不满足 `engines.dsh` 时不要强行安装。
+- **三条安装路线只能选一条**：它们都会注册同一个 `api-balance` entry id，叠加会重复注册。
+- 稳定版从 npm 安装 / 由 Nix 锁定；`main` 分支是持续开发的不稳定版，release 快照在 `release/v0.3.0-rc.4` 分支和 `v0.3.0-rc.4` tag。
+
+## 路线 A：npm（推荐）
+
+```bash
+dsh plugin --profile web add @kihara777/dsh-api-balance
+# 需要精确版本时：
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4
+```
+
+包内 `dsh.bundle` 指向 `cordis.patch.yml`，安装后作为 profile 的一个 layer 激活。
+卸载：`dsh plugin --profile web remove @kihara777/dsh-api-balance`。
+
+## 路线 B：GitHub 源码（main 为不稳定版）
+
+```bash
+dsh plugin --profile web add github:Kihara777/dsh-api-balance
+# 可复现地锁定某个 commit：
+dsh plugin --profile web add 'github:Kihara777/dsh-api-balance#<40位commit>'
+```
+
+纯 JS 插件，无 `prepare` 构建脚本；`main` 不保证可复现，发布给用户请优先路线 A 或 C。
+
+## 路线 C：NixOS 声明式（NixKits）
+
+在 NixKits 的 `nixkits.dsh.plugins.packages` 中声明（**不要**再同时走路线 A/B）：
+
+```nix
+{
+  nixkits.dsh.plugins.packages = [{
+    # 稳定版：NixKits 从 npm 包锁定（0.3.0-rc.4）
+    package = pkgs.dsh-api-balance;
+    # 本地/尝鲜：从 GitHub main 构建，不走 npm
+    # package = pkgs.dsh-api-balance-unstable;
+    id = "api-balance";
+    name = "@kihara777/dsh-api-balance";
+    config = {
+      # 可选（默认值即下列值）：
+      # apiKeyEnv = "DEEPSEEK_API_KEY";     # credential-ref，回退进程环境变量
+      # baseURL = "https://api.deepseek.com";
+      # browserScan = true;                 # 本机 Chromium 系浏览器令牌扫描
+      # browserScanIntervalMs = 21600000;   # 6 小时节流
+    };
+  }];
+}
+```
+
+**本机（狐莉）当前约定：`/etc/nixos/system/software/dsh.nix` 使用 `pkgs.dsh-api-balance-unstable`。**
+
+部署步骤（NixOS）：
+
+1. 修改配置 → 先构建：`nixos_apply stage=build flakeDir=/etc/nixos`（失败会留在上一代）。
+2. 再激活：`nixos_apply stage=switch flakeDir=/etc/nixos justification="..."`；查 `/run/nixos-apply/<unit>.status` 等到 `done ... exit=0`。
+3. **插件更新后必须重启 dsh**：激活本身不一定重启 dsh 进程。用 `nixos_shell`（`sudo: true`）执行 `systemctl restart dsh`。
+4. 验收产品而不是验收系统代际：核对 `systemctl show dsh -p ExecMainStartTimestamp` 确实变了、`readlink /run/dsh/current` 指向新包、运行中包的 `package.json` 版本正确。
+
+## 运行配置与凭据
+
+- **API Key**：默认从 DSH credentials 的 `DEEPSEEK_API_KEY` 读取（回退进程环境变量）。可用 `apiKeyEnv` 改名。
+- **平台令牌**：默认自动扫描本机 Chromium 系浏览器登录态（可关 `browserScan = false`）；扫描不到时通过面板手动连接。令牌落盘 `$DSH_HOME/api-balance-token`（0600）。
+- **语音（可选）**：本地 Breeze-TTS 由 NixKits `services.dsh-voice` 提供；插件读 `DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_MODEL_STATE` 等环境。模型分支下载/切换会写状态并重启 user 级 `breeze-tts`；克隆音色存 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）。
+- **浏览器偏好**：自动播报、自动朗读、朗读速度、回落浏览器语音等是 localStorage 项，不走 `nixkits.dsh.settings`；需要声明式设置的只有上面的 host 配置。
+
+## 验收清单
+
+在仓库里：
+
+```bash
+node --check lib/index.js && node --check lib/client.js
+npm test                       # 84 项，node:test
+npm pack --dry-run             # 确认 locale/icon/docs/assets 都在包里
+```
+
+部署后：
+
+- 打开 WebUI → 用量圆环弹出面板能看到「用量 / 余额 / 状态」；
+- ⚙ 设置 → 语音能看到「模型 / 音色 / 朗读 / 排查」四个子标签；
+- 浏览器控制台无 pageerror；
+- 认证后 `GET /api/api-balance/voice-config` 返回 `ok: true`；
+- 插件管理器显示标题「用量环」、图标与三语描述。
+
+## 常见故障
+
+| 现象 | 先查 |
+|------|------|
+| `api-balance: API key 未配置` | 宿主 credentials 的 `DEEPSEEK_API_KEY` 或 `apiKeyEnv` 指向的变量 |
+| 余额正常但用量未登录 | 浏览器扫描未命中：登录 platform.deepseek.com，或面板手动连接；`$DSH_HOME/api-balance-token` |
+| 同一 entry 重复/配置冲突 | 是否同时用了 npm/GitHub 与 NixKits 两条路线 |
+| 升级后行为没变 | dsh 进程没重启：核对 `ExecMainStartTimestamp`，不是只看 `/run/current-system` |
+| 朗读失败/Breeze 不可用 | user 级 `breeze-tts`、`DSH_VOICE_ENDPOINT`；或设置 → 语音 → 排查导出调试信息 |
+
+## 发布与分支（维护者）
+
+- 发布版本跟随当前 DSH 版本；`main` 继续不稳定开发；release 分支 `release/v0.3.0-rc.4` 与 tag `v0.3.0-rc.4` 对应 npm `0.3.0-rc.4`。
+- npm 发布前：干净工作树 → 全量测试 → `npm pack --dry-run` → `npm publish --access public --tag latest`。
+- NixKits 的 `dsh-api-balance` 包装锁 npm tarball；`dsh-api-balance-unstable` 包装从 GitHub `main` 的 commit 构建。

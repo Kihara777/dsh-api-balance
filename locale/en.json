@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Usage ring",
+    "description": "Shows your DeepSeek account balance, usage breakdown, cost charts and service status in the WebUI usage ring popover, with local Breeze voice alerts and model/cloned-voice settings."
+  }
+}

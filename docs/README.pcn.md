@@ -1,11 +1,8 @@
-# dsh-api-balance
+# 用量環（dsh-api-balance）
 
 [中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | 偽中国語
 
 API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按鈕左 上下文使用量表示）弾出面板「用量 / 余額」標籤切替提供。
-
-> [!NOTE]
-> 由于维护者（狐莉）患有罕见的视网膜色素变性（锥杆营养不良15型）疾病，并経中华人民共和国残疾人联合会认证属于一级视力残疾，暂时无法独立完成 NPM 软件包提交流程，故本仓库暂时不会提供 npm 打包。我们（狐莉与小爪）対此引起的不便表示抱歉，该问题终有一天会得到解决，但十分遗憾可能并不是现在立刻马上。在此之前，辛苦各位使用者通過 GitHub 源码安装（详见文档）。当然，这位用戸，可以耽误您一点时间吗嘛？请允许我向您介绍我们声明式和可复现的 NixOS 以及更加符合狐莉美学的 nix flake 安装方案。（乖巧
 
 ## 基本情報
 
@@ -13,7 +10,7 @@ API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按
 |------|-----|
 | 類型 | DSH Host + Client 插件 |
 | package 名 | `@kihara777/dsh-api-balance` |
-| 版 | `0.1.76` |
+| 版 | `0.3.0-rc.4` |
 | 許可 | MITNC-1.0 |
 | 數據來源 | DeepSeek 公式 `GET /user/balance`（API 鍵認証）+ platform 制御台用量 API（platform 会話 token 認証） |
 
@@ -71,11 +68,11 @@ switch 区域 **列数 自動**：広画面 3 列、中間 2 列、手機 1 列�
 
 ### 峰谷課金標記
 
-DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜週五 北京時間 09:00–12:00、14:00–18:00、其余（週末終日含）低谷価格**。峰時間帯：用量環（送信 key 左円形按鈕）、用量頁 context 進捗 bar 與各明細色塊、更新/load 動画、使用量 chart 一括紅色系表示——chart 内各 model 異紅 tone（紅但区分可、図例同同期）維持、chart 標題横赤「峰時課金」badge 表示（hover 時間帯説明）。紅表示官方峰時間帯合致自動入/解除（30 秒毎境界再検査）、手動更新不要。峰開始與終了両方通知自働再生（pack `peak` / `peakEnd` segment 優先、無時 TTS 回退）。「余額」標籤 click（手動更新）挨拶音声後峰提示追加（pack `peak` segment 優先、無時 TTS 回退）。
+DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜週五 北京時間 09:00–12:00、14:00–18:00、其余（週末終日含）低谷価格**。峰時間帯：用量環（送信 key 左円形按鈕）、用量頁 context 進捗 bar 與各明細色塊、更新/load 動画、使用量 chart 一括紅色系表示——chart 内各 model 異紅 tone（紅但区分可、図例同同期）維持、chart 標題横赤「峰時課金」badge 表示（hover 時間帯説明）。紅表示官方峰時間帯合致自動入/解除（30 秒毎境界再検査）、手動更新不要。峰開始與終了両方通知自動再生（本地 Breeze 音声、不到時 設定従 browser 音声 fallback）。「余額」標籤 click（手動更新）挨拶音声後峰提示追加。
 
 ### 音声放送
 
-使用量 chart「日別 / 月別」切替按鈕 click 時対応視図音声使用量放送（pack segment + TTS 數字連結）。内容：入（未命中輸入）、缓存命中、出、金額（幣種）——官方使用量頁分項基準一致。放送語言與音色 DSH 界面語言（zh / en）追従。「⚙ 設定 → 音声」標籤 内部 再分 4 子標籤：
+使用量 chart「日別 / 月別」切替按鈕 click 時対応視図使用量朗読。内容：入（未命中輸入）、缓存命中、出、金額（幣種）——官方使用量頁分項基準一致。朗読語言 DSH 界面語言（zh / en / ja）追従、本地 Breeze 使用（不到時 設定従 browser 音声 fallback 可）。「⚙ 設定 → 音声」標籤 内部 再分 4 子標籤：
 
 - **model**：音声 service 状態 + Breeze model 選択 與 量化 variant 切替（下記）
 - **音声**：default 音声 / 保存済 clone 音声 / WAV 與 逐字 text upload 克隆保存（下記）
@@ -89,83 +86,41 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 - **model**：「使用 default（NixOS 宣言）」従 `services.dsh-voice.breeze.model`；其余 選択肢 Breeze-TTS-2 公式 repo 量化 variant（`f16` / `q8_0` / `q8_0-dd2` / `q8_0-dd4` / `q6_k` / `q4_k` / `q4_k-dd2`）、公式 download URL 與 sha256 内蔵、user path 入力不要、variant 選択のみ。初回選択時 `~/.local/share/breeze-tts/models/` へ download・検証、状態 file 書、user 級 `breeze-tts` 再起動（UI download 進捗/再起動中 表示）；失敗時 切替前 model rollback、半端 file 残 不。
 - **音色**：「使用 default 音色（NixOS）」従 `services.dsh-voice.voiceId`（default `g41`、`DSH_VOICE_ID` 経由 插件 渡）；「自訂 clone 音色」参照 WAV 與逐字文本 upload、保存即時有効。参照音声/文本 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）のみ保存、Nix store 不入；model 切替 克隆音色 削除不、随意 default 戻可。
 
-> **自訂 TTS proxy 的 SSRF 防護**：host proxy 僅 `http(s)` target 受付、loopback / private / link-local / 予約 address（DNS 解決結果含）拒否——`localhost`、`10.x`、`192.168.x`、`169.254.169.254`（cloud metadata）、`*.internal` 等一律 400。転送可能 自訂 request header 内容 negotiation 系（`content-type` / `accept` / `accept-language` / `user-agent`）限定。
-
-#### 音声 pack 形式指南
-
-音声 pack **zip archive**（配布共有便利）、`manifest.json` 與音声 file 含。面板「⚙ 設定 → 音声」.zip import 即有効、削除即預設全文 TTS 放送復帰。
-
-zip 構造：
-
-```
-voice-pack.zip
-├── manifest.json
-└── audio/
-    ├── dead.mp3
-    ├── low.mp3
-    └── …
-```
-
-```json
-// manifest.json
-{
-  "format": "dsh-api-balance-voice-pack",
-  "version": 1,
-  "name": "我的 pack",
-  "lang": "zh-CN",
-  "segments": {
-    "dead": "audio/dead.mp3",
-    "low": "audio/low.mp3",
-    "peak": "audio/peak.mp3",
-    "peakEnd": "audio/peakEnd.mp3",
-    "today": "audio/today.mp3",
-    "month": "audio/month.mp3",
-    "inLabel": "audio/inLabel.mp3",
-    "outLabel": "audio/outLabel.mp3",
-    "cacheHitLabel": "audio/cacheHitLabel.mp3",
-    "costLabel": "audio/costLabel.mp3",
-    "tokenUnit": "audio/tokenUnit.mp3",
-    "suffix": "audio/suffix.mp3",
-    // 任意：挨拶音声配列（頁面更新時 random 再生）
-    "greetings": ["audio/greet0.mp3", "audio/greet1.mp3"]
-  }
-}
-```
-
-| segment | 用途 |
-|------|------|
-| `dead` | 残高不足警告全文 |
-| `low` | 低残高警告全文 |
-| `peak` | 峰時課金提示（挨拶音声後追加） |
-| `peakEnd` | 峰時課金終了提示（紅表示自動解除時再生） |
-| `today` | 「当日消耗」放送 prefix |
-| `month` | 「当月消耗」放送 prefix |
-| `inLabel` | 「入」標籤 |
-| `outLabel` | 「出」標籤 |
-| `cacheHitLabel` | 「缓存命中」標籤 |
-| `costLabel` | 「金額」標籤 |
-| `tokenUnit` | 数字後単位（例「個 token」、再利用可） |
-| `suffix` | 放送結尾 |
-
-全 segment 任意：欠落 segment 放送時 TTS 回退。面板呈現與官方使用量頁基準一致：「入」未命中輸入限定計上、缓存命中別列（token 與金額數據官方 API 日粒度 bucket 取得、二次合算不）。作成器 sample text 預設 TTS 兜底文案一字不差（録音 pack 預設 TTS 体験接近保証）；動的數字（token 数、金額與幣種）當前 TTS backend 合成、「pack segment + TTS 數字」順連結。任意 `greetings` file 路配列（0–32 個）：音声放送有効時、「余額」標籤 click（手動更新）毎 random 一個挨拶/着地音再生。挨拶音声無時 TTS 挨拶 pool random 再生。
-
-**作成與共有**：「設定 → 音声 → 音声 pack 管理」→「音声 pack 作成」作成器開——先 pack 語言（zh-CN / en / ja）選択（sample text 與 manifest `lang` 決定、言語跨録音可能）；segment 逐段瀏覽器 mic 録音、挨拶 list 逐条録音（「添加挨拶」list 拡張、✕ slot 削除、sample text 預設 TTS 挨拶 pool 対応）；或 local 音声 file import。録音中右下可視化浮窗（level meter + 経過時間 + sample text + 停止/破棄）表示。完了後「打包 download」共有 zip 生成、「compile & 適用」本機 library import 即適用可。音声 pack import 済時、初回編集時上書警告表示確認必要（session 内一回）。
-
-**制約**：segment key `[A-Za-z0-9_-]{1,32}`；segments ≤ 32 個、greetings ≤ 32 個（zip entry 合計 ≤ 64）、音声 1 file ≤ 2 MB。音声 mp3 / wav / ogg / webm 推奨、1 segment 2 秒以内、22.05/44.1 kHz mono。動的部分（残高數字、token 数等）pack 不含——當前 TTS backend（瀏覽器内蔵或 host 経由 proxy 自訂 TTS API）実時合成、「pack segment + TTS 數字」順連結完全放送。
-
 ## 導入
 
-本 plugin 二 導入方式 対応。**NixOS 利用者 宣言的方式 推奨**（版本 Nix 固定、system 世代 共 更新、再現可能）。他 DSH 利用者 `dsh plugin add` 利用可能。**何方 一 選択**——両者 同一 `api-balance` entry id 登録。
+3 方式 中 **一 選択**——何れ 同一 `api-balance` entry id 登録、併用 不。
 
-### 方式 A：宣言的（NixOS module、推奨）
+### 方式 A：npm（推奨）
+
+```bash
+dsh plugin --profile web add @kihara777/dsh-api-balance
+# 版本固定 場合
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4
+```
+
+package 的 `dsh.bundle` `cordis.patch.yml` 指、導入後 profile layer 有効化。
+削除 `dsh plugin --profile web remove @kihara777/dsh-api-balance`。
+
+### 方式 B：GitHub 源码（main 不安定版）
+
+```bash
+dsh plugin --profile web add github:Kihara777/dsh-api-balance
+```
+
+再現可能 版本 必要 場合 npm 或 NixKits 固定 package 使用。`main` 開発中、再現性 保証 不。
+
+### 方式 C：宣言的（NixOS module、NixKits）
 
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
+    # 安定版：NixKits npm package 固定（0.3.0-rc.4）
     package = pkgs.dsh-api-balance;
+    # 最新版/本地開発：GitHub main 自 build
+    # package = pkgs.dsh-api-balance-unstable;
     id = "api-balance";
     name = "@kihara777/dsh-api-balance";
-    # config（任意）：
+    # config 任意：
     #   apiKeyEnv = "DEEPSEEK_API_KEY";   # credential-ref
     #   baseURL = "https://api.deepseek.com";
     #   browserScan = true;               # 本機瀏覽器自動掃描
@@ -174,17 +129,9 @@ voice-pack.zip
 }
 ```
 
-### 方式 B：`dsh plugin add`（DSH native）
+**方式 A/B 併用 不**——同一 entry id 重複登録。
 
-```bash
-dsh plugin --profile web add 'github:Kihara777/NixKits#path:packages/dsh-api-balance'
-```
-
-package 的 `dsh.bundle` `cordis.patch.yml` 指、導入後 profile layer 有効化。削除 `dsh plugin --profile web remove @kihara777/dsh-api-balance`。
-
-> **`name` 相対 path 理由**：patch 登録 包名 非 `./lib/index.js`。bundle entry 名 `./` 開始 場合、dsh 其 **patch 同目録** 絶対 `file://` URL anchor。裸 包名 書 場合 dsh install tree 自解決、本 package 其処 不存在 故 `Cannot find package` 失敗——pnpm package dsh tree 非 profile 目録 配置 故。
-
-> **版本 再現性**：方式 B git 経由 解決、**`flake.lock` 固定 受 無**。再現可能 環境 必要 場合 方式 A 使用。
+> 再現性：方式 A npm 精確版本、方式 C Nix 固定；方式 B git 経由 `flake.lock` 固定 無。
 
 ## 注意
 
@@ -196,7 +143,7 @@ package 的 `dsh.bundle` `cordis.patch.yml` 指、導入後 profile layer 有効
 
 ### 設定存儲層
 
-界面與語音設定（語音提醒、Enter 改行 + Shift+Enter 送信交換、mobile 会話切替時 keyboard 抑止、TTS backend）為**瀏覽器 localStorage 状態**：毎瀏覽器独立、既定有効、插件 `⚙ 設定` panel 内切替即時永続化。此等 DSH host 設定系統（`settings.register` / `settings.yaml`）**不経由**、故 `nixkits.dsh.settings` 此等文書化 override **提供無**——此類「毎瀏覽器偏好」device 別 panel 内設定。host 側插件参數（`apiKeyEnv` / `baseURL` / `browserScan` / `browserScanIntervalMs`）依然 `nixkits.dsh.plugins.packages[].config` 声明設定。
+界面與朗読偏好（語音提醒、turn 終了時 自動朗読、朗読速度、browser 音声 fallback、Enter 改行 + Shift+Enter 送信交換、mobile 会話切替時 keyboard 抑止等）為**瀏覽器 localStorage 状態**：毎瀏覽器独立、既定有効、插件 `⚙ 設定` panel 内切替即時永続化。Breeze model 與 clone 音色 host 側（model 状態 / `DSH_HOME` file）保存。此等 DSH host 設定系統（`settings.register` / `settings.yaml`）**不経由**、故 `nixkits.dsh.settings` 此等文書化 override **提供無**——此類「毎瀏覽器偏好」device 別 panel 内設定。host 側插件参數（`apiKeyEnv` / `baseURL` / `browserScan` / `browserScanIntervalMs`）依然 `nixkits.dsh.plugins.packages[].config` 声明設定。
 
 ### 上流提案與生態
 

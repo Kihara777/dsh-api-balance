@@ -1,50 +1,62 @@
-# dsh-api-balance
+# 用量环（dsh-api-balance）
 
 中文 | [English](docs/README.en.md) | [日本語](docs/README.ja.md) | [偽中国語](docs/README.pcn.md)
 
-API 用量余额插件（DeepSeek Harness）——在 webui 用量圆圈（发送按钮左侧的上下文已用显示）的弹出面板中提供「用量 / 余额」标签切换。
-
-> [!NOTE]
-> 由于维护者（狐莉）患有罕见的视网膜色素变性（锥杆营养不良15型）疾病，并经中华人民共和国残疾人联合会认证属于一级视力残疾，暂时无法独立完成 NPM 软件包提交流程，故本仓库暂时不会提供 npm 打包。我们（狐莉与小爪）对此引起的不便表示抱歉，该问题终有一天会得到解决，但十分遗憾可能并不是现在立刻马上。在此之前，辛苦各位使用者通过 GitHub 源码安装（详见文档）。当然，这位用户，可以耽误您一点时间吗嘛？请允许我向您介绍我们声明式和可复现的 NixOS 以及更加符合狐莉美学的 nix flake 安装方案。（乖巧
+DeepSeek Harness 的 API 用量余额插件「用量环」——在 webui 用量圆环与弹出面板中查看账户余额、用量明细、消耗图表、服务状态，并支持本地 Breeze 语音播报。
 
 ## 安装
 
-### 从 GitHub 源码安装
+三种方式任选其一（都会注册同一个 `api-balance` entry id，**不可叠加**）。
+
+### npm（推荐）
 
 ```bash
-dsh plugin --profile web add github:Kihara777/dsh-api-balance
+dsh plugin --profile web add @kihara777/dsh-api-balance
+# 或锁定版本
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4
 ```
 
 包内 `dsh.bundle` 指向 `cordis.patch.yml`，安装后即作为 profile 的一个 layer 激活。
 卸载：`dsh plugin --profile web remove @kihara777/dsh-api-balance`。
 
-### 声明式安装（NixOS）
+### 从 GitHub 源码安装（main 为不稳定版）
+
+```bash
+dsh plugin --profile web add github:Kihara777/dsh-api-balance
+```
+
+需要可复现版本请走 npm 或 NixKits 锁定包；`main` 分支持续开发，不保证可复现。
+
+### 声明式安装（NixOS / NixKits）
 
 NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.dsh` 模块声明式安装——
-版本由 Nix 锁定、随系统代际更新、可复现：
+`pkgs.dsh-api-balance` 从 npm 包锁定（0.3.0-rc.4），`pkgs.dsh-api-balance-unstable` 从 GitHub `main` 构建：
 
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
+    # 稳定版：从 npm 包锁定
     package = pkgs.dsh-api-balance;
+    # 本地/尝鲜：从 GitHub main 构建
+    # package = pkgs.dsh-api-balance-unstable;
     id = "api-balance";
     name = "@kihara777/dsh-api-balance";
   }];
 }
 ```
 
-详见[完整文档](docs/README.md#安装)。
+详见[完整文档](docs/README.md#安装)；智能体部署指南见 [`AGENTS.md`](AGENTS.md)。
 
 ## 功能
 
-- **余额 / 用量面板**：webui 用量圆圈弹出面板内的「用量 / 余额 / 状态」三页切换
+- **余额 / 用量面板**：webui 用量圆环弹出面板内的「用量 / 余额 / 状态」三页切换
 - **圆环读数**：底部用量圆环旁的百分比后接账户余额（`58% - ¥213.60`）；余额拉取失败时只显示百分比，不显示假数据
 - **账户余额**：DeepSeek 官方 `GET /user/balance`（API key 认证）
 - **用量明细**：当日 / 当月 / 30 日消耗（金额 + token + 分模型明细）与图表
 - **服务状态页**：代理 `status.deepseek.com`（该站无公开 JSON API 且无 CORS 头，故走服务端桥）。主视图是各组件可用性 + 30 天条带，可折叠「对话服务」下的子项；副屏是历史事件（可刷新、滑到底自动续、到底有提示）。**接口失败时自动落到这一页**并说明原因
 - **平台令牌自动获取**：默认从本机浏览器登录态自动扫描，手动连接为回退
-- **语音播报**：Breeze-TTS 本地合成；支持模型切换（NixOS 默认 / 官方量化分支）与自定义克隆音色（参考 WAV + 逐字文本，保留 NixOS 默认音色），峰谷计费自动提示；模型切换会重启 `breeze-tts` 服务
-- **多语言**：中文 / English / 日本語（190 条文案，三语逐键对齐）
+- **语音播报**：Breeze-TTS 本地合成；设置页分「模型 / 音色 / 朗读 / 排查」四个子标签，支持官方量化模型切换与自定义克隆音色（参考 WAV + 逐字文本），峰谷计费自动提示；模型切换会重启 `breeze-tts` 服务
+- **多语言**：中文 / English / 日本語（315 条文案，三语逐键对齐）
 - **界面增强**：峰时红色标识、面板按内容自适应宽度、回车换行开关、右上「…」菜单切换全屏等
 
 ## 开发
@@ -53,6 +65,7 @@ NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.
 
 ```bash
 npm install --legacy-peer-deps    # 安装依赖（peer 由宿主 dsh 在运行时提供）
+npm test                          # node:test 全套测试
 ```
 
 代码结构：
@@ -62,6 +75,11 @@ npm install --legacy-peer-deps    # 安装依赖（peer 由宿主 dsh 在运行�
 | `lib/index.js` | host 半部：端点、令牌管理、上游查询 |
 | `lib/client.js` | client 半部：webui 面板与交互 |
 | `cordis.patch.yml` | bundle patch：供 `dsh plugin add` 注册本插件 |
+| `locale/*.json` | 插件管理器展示元数据（en / zh / ja） |
+| `icon.svg`、`assets/icon-180.png` | 用量环图标（插件管理器 / 市场卡片） |
+| `test/` | node:test 测试；`test/localization.test.mjs` 覆盖三语键与错误码映射 |
+
+版本与 release tag 对齐当前 DSH 版本（`0.3.0-rc.4`）；`main` 是持续开发分支，release 快照在 `release/v0.3.0-rc.4` 分支与 `v0.3.0-rc.4` tag。
 
 ## 许可
 
