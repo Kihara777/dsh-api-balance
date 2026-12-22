@@ -71,6 +71,8 @@ NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.
 - **许可**：模型权重适用 BreezeBlue Research and Non-Commercial License（非商用），插件不打包权重；参考音频请自备并取得相关方同意。
 - **其他平台**：macOS / ARM 没有上游预编译；Windows 可手动运行上游 Breeze 并设置 `DSH_VOICE_ENDPOINT`。没有 Breeze 时用量、余额与状态页照常工作，朗读可在设置里开启浏览器语音回落。
 
+- **托管路径验证（2026-12-23）**：在 Debian 12 容器（非 NixOS Linux x64）完成真实下载→启动→MP3 合成的端到端验证（CPU 后端）；记录见 [docs/breeze-managed-validation.md](docs/breeze-managed-validation.md)。
+
 ## 功能
 
 - **余额 / 用量面板**：webui 用量圆环弹出面板内的「用量 / 余额 / 状态」三页切换

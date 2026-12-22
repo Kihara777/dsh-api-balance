@@ -111,6 +111,8 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 |---|---|---|
 | <img src="screenshots/panel-zh.png" width="240" alt="余额面板" /> | <img src="screenshots/voice-zh.png" width="240" alt="语音设置" /> | <img src="screenshots/about-zh.png" width="240" alt="关于" /> |
 
+- **托管路径验证（2026-12-23）**：Debian 12 容器（非 NixOS Linux x64）完成真实下载→启动→MP3 合成端到端验证（CPU 后端），见 [breeze-managed-validation.md](breeze-managed-validation.md)。
+
 ### 关于与开发者模式
 
 - **关于**：设置页第三个标签显示版本、作者、仓库、许可、DSH 兼容范围、配置文件与开发者模式状态；版本号可连续点击 7 次（Android 式，2 秒内）解锁隐藏的「开发者」标签。

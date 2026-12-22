@@ -111,6 +111,8 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 |---|---|---|
 | <img src="screenshots/panel-zh.png" width="240" alt="残高 panel" /> | <img src="screenshots/voice-zh.png" width="240" alt="音声設定" /> | <img src="screenshots/about-zh.png" width="240" alt="概要" /> |
 
+- **托管経路 検証（2026-12-23）**：Debian 12 container（非 NixOS Linux x64）実 download→起動→MP3 合成 検証（CPU backend）。[breeze-managed-validation.md](breeze-managed-validation.md) 参照。
+
 ### 概要 與 開発者 mode
 
 - **概要**：設定 第 3 標籤 版・作者・repo・license・DSH 互換範囲・設定 file・開発者 mode 状態 表示。版本号 7 回連続 click（2 秒内、Android 式）隠 開発者 標籤 解放。

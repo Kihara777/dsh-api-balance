@@ -111,6 +111,8 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 |---|---|---|
 | <img src="screenshots/panel-ja.png" width="240" alt="残高パネル" /> | <img src="screenshots/voice-ja.png" width="240" alt="音声設定" /> | <img src="screenshots/about-ja.png" width="240" alt="概要" /> |
 
+- **托管経路の検証（2026-12-23）**：Debian 12 コンテナ（非 NixOS Linux x64）で実ダウンロード→起動→MP3 合成を検証（CPU バックエンド）。[breeze-managed-validation.md](breeze-managed-validation.md) を参照。
+
 ### 概要と開発者モード
 
 - **概要**：設定の 3 番目のタブにバージョン・作者・リポジトリ・ライセンス・DSH 互換範囲・設定ファイル・開発者モード状態を表示。バージョン番号を 7 回連続タップ（2 秒以内、Android 風）すると隠し「開発者」タブが解放される。

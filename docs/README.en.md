@@ -111,6 +111,8 @@ Speech needs a local Breeze-TTS-2 service (compatible `/v1/audio/speech`):
 |---|---|---|
 | <img src="screenshots/panel-en.png" width="240" alt="Balance panel" /> | <img src="screenshots/voice-en.png" width="240" alt="Voice settings" /> | <img src="screenshots/about-en.png" width="240" alt="About" /> |
 
+- **Managed-path validation (2026-12-23)**: end-to-end download → start → MP3 synthesis verified in a Debian 12 container (non-NixOS Linux x64, CPU backend); see [breeze-managed-validation.md](breeze-managed-validation.md).
+
 ### About and developer mode
 
 - **About**: the third Settings tab shows version, author, repository, license, DSH compatibility range, config file and developer-mode status. Tap the version 7 times (Android-style, within 2 seconds) to unlock the hidden Developer tab.
