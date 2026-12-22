@@ -4,6 +4,18 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2026-12-22T23:25:00+09:00
+
+**概要**：使用量リング 0.3.0-rc.4 リリース準備（DSH メタデータ/アイコン、ドキュメント整合、AGENTS 導入ガイド）
+
+- 版を DSH `0.3.0-rc.4` に整合、`engines.dsh ^0.3.0-rc.4`；`locale/en.json` / `zh.json` / `ja.json`（タイトル「使用量リング」）とピーク/オフピークのグラデーション使用量リングアイコン `icon.svg` + `assets/icon-180.png` を追加；exports/files に locale、icon、docs、assets を追加
+- 四言語 README/docs：「npm 未提供」の注記を削除し、導入を npm / GitHub ソース / NixKits の三経路に更新、アーカイブ済み音声パック/TTS の旧節を削除、現行音声と文案数（315）を反映；`AGENTS.md` エージェント導入ガイドを追加
+- `test/release-metadata.test.mjs` を追加；`npm test` 85 項全通過；`npm pack --dry-run` 303.4 kB（21 ファイル）
+
+| コミット | 説明 |
+|------|------|
+| `87fbc87` | chore(release): 使用量リング 0.3.0-rc.4 リリース準備 |
+
 ## 2026-12-22T21:12:00+09:00
 
 **概要**：0.1.76——英日の内側音色タブ名を変更し、外側音声タブとの重複を回避

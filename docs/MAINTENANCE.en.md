@@ -4,6 +4,18 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T23:25:00+09:00
+
+**Summary**: Usage ring 0.3.0-rc.4 release prep (DSH metadata/icon, docs alignment, AGENTS deploy guide)
+
+- Version aligned to DSH `0.3.0-rc.4`, `engines.dsh ^0.3.0-rc.4`; added `locale/en.json` / `zh.json` / `ja.json` (title "Usage ring") and a peak/off-peak gradient usage-ring icon `icon.svg` + `assets/icon-180.png`; exports/files now include locale, icon, docs, assets
+- Four-language README/docs: removed the "npm unavailable" note, install routes are npm / GitHub source / NixKits, deleted archived voice-pack/TTS sections, updated current voice and string count (315); added `AGENTS.md` agent deployment guide
+- Added `test/release-metadata.test.mjs`; `npm test` 85 pass; `npm pack --dry-run` 303.4 kB (21 files)
+
+| Commit | Description |
+|------|------|
+| `87fbc87` | chore(release): Usage ring 0.3.0-rc.4 release prep |
+
 ## 2026-12-22T21:12:00+09:00
 
 **Summary**: 0.1.76 — rename inner voice tab in English/Japanese to avoid duplicate label with outer Voice tab

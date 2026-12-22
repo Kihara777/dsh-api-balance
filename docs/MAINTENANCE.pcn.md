@@ -4,6 +4,18 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-22T23:25:00+09:00
+
+**摘要**：用量環 0.3.0-rc.4 發布準備（DSH 元数据/図標、docs 整合、AGENTS 導入指南）
+
+- 版 DSH `0.3.0-rc.4` 整合、`engines.dsh ^0.3.0-rc.4`；追加 `locale/en.json` / `zh.json` / `ja.json`（標題「用量環」）與峰/谷 gradient 用量環図標 `icon.svg` + `assets/icon-180.png`；exports/files locale、icon、docs、assets 追加
+- 四語 README/docs：「npm 未提供」注記 削除、導入 npm / GitHub 源码 / NixKits 三経路 変更、帰档済 音声 pack/TTS 旧節 削除、現行音声 與 文案数（315）反映；`AGENTS.md` 智能体導入指南 追加
+- `test/release-metadata.test.mjs` 追加；`npm test` 85 項全過；`npm pack --dry-run` 303.4 kB（21 file）
+
+| 提交 | 説明 |
+|------|------|
+| `87fbc87` | chore(release): 用量環 0.3.0-rc.4 發布準備 |
+
 ## 2026-12-22T21:12:00+09:00
 
 **摘要**：0.1.76——英日 内側音色標籤 改名、外層音声標籤 重複 回避
