@@ -38,6 +38,7 @@ test('语音设置里有默认/自定义模型与克隆音色 UI', () => {
   assert.ok(client.includes('modelMode: "variant"'), 'UI 没有提交官方量化分支')
   assert.ok(!client.includes('customModelPath'), 'UI 仍保留自选模型路径输入')
   assert.ok(!client.includes('voice.modelPathPlaceholder'), 'UI 仍引用模型路径占位文案')
+  assert.ok(client.includes('model.mode === "variant"') && client.includes('model.activeVariantId'), '当前模型标签必须显示激活的量化分支')
 })
 
 test('朗读按 DSH 0.3 的 turn-tail/response 语义取全文，并修好 autoRead', () => {
