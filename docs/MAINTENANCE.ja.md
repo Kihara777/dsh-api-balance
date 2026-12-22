@@ -4,6 +4,17 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2026-12-22T14:13:35+09:00
+
+**概要**：fix(server): query ルートに requestBody を宣言し、DSH 0.3 で残高/用量照会を復旧
+
+- DSH 0.3 の exact Fetch ルートは `requestBody` が必須；未宣言だと `requestBodyMode` が undefined を返し、HTTP ブリッジがリクエストボディをバッファせず `request.json()` が失敗、残高照会は常に 400 でクライアントは「前回のリクエストは失敗しました」と表示してステータスタブへ切り替える
+- `requestBody: "buffered"` を追加；`test/query-route.test.mjs` を新設
+
+| コミット | 説明 |
+|------|------|
+| `2f16e82` | fix(server): /api/api-balance/query ルートで requestBody: buffered を宣言 |
+
 ## 2026-12-21T17:54:54+09:00
 
 **概要**：fix(client): 疑問ダイアログのスクロールを停止済み設定行として残し、イベント一覧から横スワイプを Pager に渡す

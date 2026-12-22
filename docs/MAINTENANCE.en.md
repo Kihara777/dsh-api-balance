@@ -4,6 +4,17 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T14:13:35+09:00
+
+**Summary**: fix(server): declare requestBody on the query route, restoring balance/usage under DSH 0.3
+
+- DSH 0.3 exact Fetch routes require `requestBody`; without it `requestBodyMode` returns undefined, the HTTP bridge does not buffer the body, `request.json()` fails, balance queries always return 400, and the client shows "the last request failed" and switches to the status tab
+- Added `requestBody: "buffered"`; new `test/query-route.test.mjs`
+
+| Commit | Description |
+|------|------|
+| `2f16e82` | fix(server): /api/api-balance/query route declares requestBody: buffered |
+
 ## 2026-12-21T17:54:54+09:00
 
 **Summary**: fix(client): keep question-dialog scrolling as a disabled setting row; hand horizontal gestures to Pager from the events list

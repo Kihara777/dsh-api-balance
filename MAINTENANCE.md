@@ -4,6 +4,17 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-22T14:13:35+09:00
+
+**摘要**：fix(server): query 路由声明 requestBody，恢复 DSH 0.3 下的余额/用量查询
+
+- DSH 0.3 的 exact Fetch 路由要求 `requestBody`；缺失时 `requestBodyMode` 返回 undefined，HTTP 桥不缓冲请求体，`request.json()` 失败，余额查询固定 400，客户端显示「上一次请求失败」并切到状态页
+- 补 `requestBody: "buffered"`；新增 `test/query-route.test.mjs`
+
+| 提交 | 说明 |
+|------|------|
+| `2f16e82` | fix(server): /api/api-balance/query 路由声明 requestBody: buffered |
+
 ## 2026-12-21T17:54:54+09:00
 
 **摘要**：fix(client): 疑问窗口滚动保留为停用设置行；事件列表交出横向手势

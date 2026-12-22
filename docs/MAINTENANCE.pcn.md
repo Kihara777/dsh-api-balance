@@ -4,6 +4,17 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-22T14:13:35+09:00
+
+**摘要**：fix(server): query 路 宣言 requestBody、DSH 0.3 下 残高/用量 照会 復旧
+
+- DSH 0.3 exact Fetch 路 要求 `requestBody`；未宣言時 `requestBodyMode` undefined 返却、HTTP 橋 請求体 不缓冲、`request.json()` 失敗、残高照会 固定 400、客户端「前回 request 失敗」表示 状態頁 切替
+- `requestBody: "buffered"` 追加；`test/query-route.test.mjs` 新設
+
+| 提交 | 説明 |
+|------|------|
+| `2f16e82` | fix(server): /api/api-balance/query 路 requestBody: buffered 宣言 |
+
 ## 2026-12-21T17:54:54+09:00
 
 **摘要**：fix(client): 疑問 window scroll 停用設定行 保持；事件一覧 横向手勢 Pager 返却
