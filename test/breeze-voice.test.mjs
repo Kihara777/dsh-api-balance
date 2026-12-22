@@ -10,6 +10,10 @@ test('Breeze 模型/克隆音色端点齐备且不再截断 2000 字', () => {
   assert.ok(server.includes('const VOICE_CLONE_ROUTE = "/api/api-balance/voice-clone"'))
   assert.ok(server.includes('"ref_audio"'))
   assert.ok(server.includes('"ref_text"'))
+  assert.ok(server.includes('BREEZE_MODEL_CATALOG'))
+  assert.ok(server.includes('downloadAndSwitchVoiceModel'))
+  assert.ok(server.includes('https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp/resolve/main/'))
+  assert.ok(server.includes('sha256-'))
   assert.ok(!server.includes('input: text.slice(0, 2000)'), '仍在 2000 字处静默截断朗读文本')
   assert.ok(server.includes('requestBody: "buffered"'), 'DSH 0.3 query 路由前门仍缺 requestBody')
 })
@@ -19,7 +23,8 @@ test('语音设置里有默认/自定义模型与克隆音色 UI', () => {
   assert.ok(client.includes('react.createElement(BreezeVoiceSection, { t })'))
   for (const key of [
     'voice.modelDefaultOption',
-    'voice.modelCustomOption',
+    'voice.modelDownloading',
+    'voice.modelWorking',
     'voice.useDefaultVoice',
     'voice.useSavedClone',
     'voice.cloneSave',
@@ -28,6 +33,9 @@ test('语音设置里有默认/自定义模型与克隆音色 UI', () => {
     const count = (client.match(new RegExp(`"${key}":`, 'g')) ?? []).length
     assert.equal(count, 3, `${key} 应在 zh/en/ja 各有一条`)
   }
+  assert.ok(client.includes('modelMode: "variant"'), 'UI 没有提交官方量化分支')
+  assert.ok(!client.includes('customModelPath'), 'UI 仍保留自选模型路径输入')
+  assert.ok(!client.includes('voice.modelPathPlaceholder'), 'UI 仍引用模型路径占位文案')
 })
 
 test('朗读按 DSH 0.3 的 turn-tail/response 语义取全文，并修好 autoRead', () => {

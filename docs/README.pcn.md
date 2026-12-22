@@ -85,7 +85,7 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 
 #### Breeze model 與 clone 音色（2026-12-22）
 
-- **model**：「使用 default（NixOS 宣言）」従 `services.dsh-voice.breeze.model`；「自訂 model path」`.gguf` path 受付（NixOS `extraModelVersions` で複数量子化版 予装可能、dropdown 選択用；又 `.gguf` を `~/.local/share/breeze-tts/models/` 置可）。切替時 状態 file 書、user 級 `breeze-tts` 再起動、全音声出口 影響；失敗時 切替前 model 自動 rollback。
+- **model**：「使用 default（NixOS 宣言）」従 `services.dsh-voice.breeze.model`；其余 選択肢 Breeze-TTS-2 公式 repo 量化 variant（`f16` / `q8_0` / `q8_0-dd2` / `q8_0-dd4` / `q6_k` / `q4_k` / `q4_k-dd2`）、公式 download URL 與 sha256 内蔵、user path 入力不要、variant 選択のみ。初回選択時 `~/.local/share/breeze-tts/models/` へ download・検証、状態 file 書、user 級 `breeze-tts` 再起動（UI download 進捗/再起動中 表示）；失敗時 切替前 model rollback、半端 file 残 不。
 - **音色**：「使用 default 音色（NixOS）」従 `services.dsh-voice.voiceId`（default `g41`、`DSH_VOICE_ID` 経由 插件 渡）；「自訂 clone 音色」参照 WAV 與逐字文本 upload、保存即時有効。参照音声/文本 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）のみ保存、Nix store 不入；model 切替 克隆音色 削除不、随意 default 戻可。
 
 > **自訂 TTS proxy 的 SSRF 防護**：host proxy 僅 `http(s)` target 受付、loopback / private / link-local / 予約 address（DNS 解決結果含）拒否——`localhost`、`10.x`、`192.168.x`、`169.254.169.254`（cloud metadata）、`*.internal` 等一律 400。転送可能 自訂 request header 内容 negotiation 系（`content-type` / `accept` / `accept-language` / `user-agent`）限定。

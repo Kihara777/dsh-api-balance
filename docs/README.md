@@ -85,7 +85,7 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 
 #### Breeze 模型与克隆音色（2026-12-22）
 
-- **模型**：「使用默认（NixOS 声明）」沿用 `services.dsh-voice.breeze.model`；「自定义模型路径」接受 `.gguf` 路径（NixOS 可用 `extraModelVersions` 预装若干量化档供下拉选择，也可把 `.gguf` 放进 `~/.local/share/breeze-tts/models/`）。切换模型会写状态文件并重启 user 级 `breeze-tts`，影响所有语音出口；失败会自动回滚到切换前的模型。
+- **模型**：「使用默认（NixOS 声明）」沿用 `services.dsh-voice.breeze.model`；其余选项是 Breeze-TTS-2 官方仓库的量化分支（`f16` / `q8_0` / `q8_0-dd2` / `q8_0-dd4` / `q6_k` / `q4_k` / `q4_k-dd2`），官方下载地址与 sha256 已内置，用户只选分支、不填路径。首次选择会下载并校验到 `~/.local/share/breeze-tts/models/`，随后写状态文件并重启 user 级 `breeze-tts`（界面显示下载进度/重启中）；失败会回滚到切换前的模型，且不留下半截文件。
 - **音色**：「使用默认音色（NixOS）」沿用 `services.dsh-voice.voiceId`（默认 `g41`，经 `DSH_VOICE_ID` 传给插件）；「自定义克隆音色」上传参考音频（WAV）与逐字文本，保存后立即生效。参考音频/文本只保存在 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600），不进 Nix store；切换模型不会删除克隆音色，随时可切回默认。
 
 > **自定义 TTS 代理的 SSRF 防护**：host 代理仅接受 `http(s)` 目标，并拒绝回环 / 私有 / 链路本地 / 保留地址（含域名解析结果）——`localhost`、`10.x`、`192.168.x`、`169.254.169.254`（云元数据）、`*.internal` 等一律 400。可转发的自定义请求头限于内容协商类（`content-type` / `accept` / `accept-language` / `user-agent`）。
