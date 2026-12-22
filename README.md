@@ -47,6 +47,15 @@ NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.
 
 详见[完整文档](docs/README.md#安装)；智能体部署指南见 [`AGENTS.md`](AGENTS.md)。
 
+### 语音（可选）
+
+语音播报需要本地 Breeze-TTS-2 服务：
+
+- **NixOS**：由 NixKits 的 `services.dsh-voice` 提供（当前正式部署方式）。
+- **其他 Linux x64**：安装插件后，在「⚙ 设置 → 语音 → 模型」点「下载并启用本地 Breeze（同意权重许可）」。插件会下载并校验官方 v0.1.7 运行时（约 72 MB）与 `q8_0` 模型（约 3.6 GB），在 `~/.local/share/breeze-tts` 下以子进程方式启动，只监听回环地址；可随时启动 / 停用 / 重启 / 切换模型。
+- **许可**：模型权重适用 BreezeBlue Research and Non-Commercial License（非商用），插件不打包权重；参考音频请自备并取得相关方同意。
+- **其他平台**：macOS / ARM 没有上游预编译；Windows 可手动运行上游 Breeze 并设置 `DSH_VOICE_ENDPOINT`。没有 Breeze 时用量、余额与状态页照常工作，朗读可在设置里开启浏览器语音回落。
+
 ## 功能
 
 - **余额 / 用量面板**：webui 用量圆环弹出面板内的「用量 / 余额 / 状态」三页切换
@@ -55,8 +64,8 @@ NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.
 - **用量明细**：当日 / 当月 / 30 日消耗（金额 + token + 分模型明细）与图表
 - **服务状态页**：代理 `status.deepseek.com`（该站无公开 JSON API 且无 CORS 头，故走服务端桥）。主视图是各组件可用性 + 30 天条带，可折叠「对话服务」下的子项；副屏是历史事件（可刷新、滑到底自动续、到底有提示）。**接口失败时自动落到这一页**并说明原因
 - **平台令牌自动获取**：默认从本机浏览器登录态自动扫描，手动连接为回退
-- **语音播报**：Breeze-TTS 本地合成；设置页分「模型 / 音色 / 朗读 / 排查」四个子标签，支持官方量化模型切换与自定义克隆音色（参考 WAV + 逐字文本），峰谷计费自动提示；模型切换会重启 `breeze-tts` 服务
-- **多语言**：中文 / English / 日本語（315 条文案，三语逐键对齐）
+- **语音播报**：Breeze-TTS 本地合成；设置页分「模型 / 音色 / 朗读 / 排查」四个子标签，支持官方量化模型切换与自定义克隆音色（参考 WAV + 逐字文本），峰谷计费自动提示；NixOS 使用 NixKits `services.dsh-voice`，非 NixOS 的 Linux x64 可由插件下载并托管 Breeze 运行时，模型切换会重启对应服务
+- **多语言**：中文 / English / 日本語（354 条文案，三语逐键对齐）
 - **界面增强**：峰时红色标识、面板按内容自适应宽度、回车换行开关、右上「…」菜单切换全屏等
 
 ## 开发

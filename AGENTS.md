@@ -68,7 +68,11 @@ dsh plugin --profile web add 'github:Kihara777/dsh-api-balance#<40位commit>'
 
 - **API Key**：默认从 DSH credentials 的 `DEEPSEEK_API_KEY` 读取（回退进程环境变量）。可用 `apiKeyEnv` 改名。
 - **平台令牌**：默认自动扫描本机 Chromium 系浏览器登录态（可关 `browserScan = false`）；扫描不到时通过面板手动连接。令牌落盘 `$DSH_HOME/api-balance-token`（0600）。
-- **语音（可选）**：本地 Breeze-TTS 由 NixKits `services.dsh-voice` 提供；插件读 `DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_MODEL_STATE` 等环境。模型分支下载/切换会写状态并重启 user 级 `breeze-tts`；克隆音色存 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）。
+- **语音（可选，外部服务模式）**：NixOS 上 Breeze-TTS 由 NixKits `services.dsh-voice` 提供；插件读 `DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_MODEL_STATE` 等环境。模型分支下载/切换会写状态并重启 user 级 `breeze-tts`；克隆音色存 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）。NixKits 的 `g41` 是私有保存音色，不随插件分发；未设 `DSH_VOICE_ID` 时插件省略 `voice` 走 Breeze voice design。
+- **语音（插件托管模式，非 NixOS Linux x64）**：没有 `DSH_VOICE_ENDPOINT` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` 时，设置页「模型」显示「本地 Breeze（插件托管）」。点「下载并启用本地 Breeze（同意权重许可）」后，插件下载官方 v0.1.7 linux-x64-vulkan 运行时（约 72 MB，sha256 校验）到 `~/.local/share/breeze-tts/runtime/0.1.7/`，下载 `q8_0` 模型（约 3.6 GB，sha256 与断点续传）到 `~/.local/share/breeze-tts/models/`，以子进程启动 `breeze-server` 并只绑定 `127.0.0.1`（默认 8605，被占则自动找空闲端口）。配置存 `$DSH_HOME/api-balance-breeze.json`（0600）；日志 `$DSH_HOME/api-balance-breeze.log`；凭据/克隆音色仍在 DSH_HOME。设置页可启动 / 停用 / 重启、切换模型（直接重启子进程，不依赖 systemd）。DSH 退出时通过 effect 清理停掉子进程；异常残留用 pid 文件 + `/proc/<pid>/exe` 校验后接管或清理。
+- **托管模式前置与边界**：仅 `linux/x64`；要求 glibc ≥ 2.35、AVX2 CPU；Vulkan loader（`libvulkan1`）或让 Breeze 回落 CPU（很慢）。NixOS 检测到后拒绝托管（提示用 NixKits `services.dsh-voice` 或外部端点）；macOS / ARM 无上游预编译；Windows 有上游 x64 zip 但暂未自动托管，可手动运行并设置 `DSH_VOICE_ENDPOINT`。模型权重适用 **BreezeBlue Research and Non-Commercial License**（非商用，代码 Apache 2.0、MP3 LGPL 2.0）：插件/仓库不打包、不重分发权重，只从官方 GitHub/HuggingFace 源下载并校验。Breeze 服务无鉴权，只能绑回环，不要对外暴露。
+- **无 Breeze 时**：核心面板不受影响；设置页显示语音服务不可用，可点托管安装或启用「Breeze 连不上时回落浏览器语音」（回落语言跟随界面语言）。`DSH_VOICE_INSTRUCTION` 可设置 voice design 的声线描述。
+- **高级/测试**：`DSH_BREEZE_DATA_DIR` 覆盖数据目录（默认 `~/.local/share/breeze-tts`）；`DSH_BREEZE_BINARY` 指向自带 `breeze-server` 跳过运行时下载（NixOS 上若只测试托管流程可用它指向 `pkgs.breeze-tts` 的 wrapper，但正式 NixOS 仍用 `services.dsh-voice`）。
 - **浏览器偏好**：自动播报、自动朗读、朗读速度、回落浏览器语音等是 localStorage 项，不走 `nixkits.dsh.settings`；需要声明式设置的只有上面的 host 配置。
 
 ## 验收清单

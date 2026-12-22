@@ -83,8 +83,20 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 
 #### Breeze model 與 clone 音色（2026-12-22）
 
-- **model**：「使用 default（NixOS 宣言）」従 `services.dsh-voice.breeze.model`；其余 選択肢 Breeze-TTS-2 公式 repo 量化 variant（`f16` / `q8_0` / `q8_0-dd2` / `q8_0-dd4` / `q6_k` / `q4_k` / `q4_k-dd2`）、公式 download URL 與 sha256 内蔵、user path 入力不要、variant 選択のみ。初回選択時 `~/.local/share/breeze-tts/models/` へ download・検証、状態 file 書、user 級 `breeze-tts` 再起動（UI download 進捗/再起動中 表示）；失敗時 切替前 model rollback、半端 file 残 不。
-- **音色**：「使用 default 音色（NixOS）」従 `services.dsh-voice.voiceId`（default `g41`、`DSH_VOICE_ID` 経由 插件 渡）；「自訂 clone 音色」参照 WAV 與逐字文本 upload、保存即時有効。参照音声/文本 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）のみ保存、Nix store 不入；model 切替 克隆音色 削除不、随意 default 戻可。
+- **model**：default 現在 deploy 既定 model（NixOS `services.dsh-voice.breeze.model`、plugin 托管 `q8_0`）；其余 選択肢 Breeze-TTS-2 公式 repo 量化 variant（`f16` / `q8_0` / `q8_0-dd2` / `q8_0-dd4` / `q6_k` / `q4_k` / `q4_k-dd2`）、公式 download URL 與 sha256 内蔵、user path 入力不要、variant 選択のみ。初回選択時 `~/.local/share/breeze-tts/models/` へ download・検証（resume 対応）；外部 service mode 状態 file 書・user 級 `breeze-tts` 再起動、plugin 托管 mode 托管子 process 直接 再起動（UI download 進捗/再起動中 表示）；失敗時 切替前 model rollback、半端 file 残 不。
+- **音色**：`DSH_VOICE_ID` 未設定時 既定 省略 request `voice`、Breeze voice design 使用（上流説明 毎回 少々 変化；`DSH_VOICE_INSTRUCTION` 声線描述 指定 可）；NixOS `DSH_VOICE_ID=g41` 私有 保存音色、plugin 同梱 不；非 NixOS user 自己 保存音色 id 設定 可。**自訂 clone 音色** 参照 WAV 與逐字文本 upload、保存即時有効（跨 request 安定）。参照音声/文本 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）のみ保存、model 切替 克隆音色 削除不。
+
+#### Breeze service 與 plugin 托管（2026-12-22）
+
+音声能力 本地 Breeze-TTS-2 service（互換 `/v1/audio/speech`）必要：
+
+- **NixOS**：NixKits `services.dsh-voice` 提供；`DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` 指向 它。
+- **非 NixOS Linux x64**：外部環境変数 無時、設定 → 音声 → model 頁「本地 Breeze（plugin 托管）」表示。「本地 Breeze download・有効化（license 同意）」click 後、plugin 公式 v0.1.7 `linux-x64-vulkan` runtime（約 72 MB）與 `q8_0` model（約 3.6 GB）`~/.local/share/breeze-tts/` へ download・検証、`breeze-server` 子 process 起動、`127.0.0.1` のみ bind（既定 8605、使用中 空 port 自動選択）；起動 / 無効化 / 再起動 / model 切替 提供；DSH 終了時 effect 清理 子 process 停止。前提：glibc ≥ 2.35、AVX2 対応 x86_64 CPU、Vulkan loader（`libvulkan1`、GPU 無時 CPU fallback、非常 遅）。
+- **托管 非対応**：NixOS（`services.dsh-voice` 或 外部 `DSH_VOICE_ENDPOINT` 使用）；macOS / ARM 上流 prebuilt 無；Windows 上流 x64 zip 有、自動托管 未対応、`breeze-server` 手動起動 + `DSH_VOICE_ENDPOINT` 設定 可（model 切替 無効）。
+- **license**：runtime source Apache 2.0（MP3 encoder LGPL 2.0）；model 重み **BreezeBlue Research and Non-Commercial License**（非商用）。plugin/repo 重み 同梱・再配布 不、公式 GitHub / HuggingFace 自 download・sha256 検証のみ。参照音声 同意 利用者責任。
+- **security**：Breeze service 認証 無、loopback のみ bind、network 公開 不。log `$DSH_HOME/api-balance-breeze.log`（0600）、config `$DSH_HOME/api-balance-breeze.json`（0600）。
+- **Breeze 無時**：用量・余額・状態 通常動作；音声 service 状態 接続不可 表示、設定 管理 Breeze install 可、或「朗読」子標籤「Breeze 不到時 browser 音声 fallback」有効化（fallback 語言 UI 語言 追従）。既定 fallback 無効、朗読 click 時 失敗通知 表示。
+- **上級**：`DSH_BREEZE_DATA_DIR` data dir 上書き；`DSH_BREEZE_BINARY` local `breeze-server` 指定 時 runtime download 省略 可（test/上級 deploy 向）。
 
 ## 導入
 
