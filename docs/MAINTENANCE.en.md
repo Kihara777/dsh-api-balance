@@ -4,6 +4,16 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T21:05:00+09:00
+
+**Summary**: 0.1.75 — fix serverErrorText top-level code and tr shadowed by table row variable
+
+- Live test caught two issues: clone error responses carry top-level code but serverErrorText only read reason/details; textOf table row callback parameter tr shadowed the module translator, so the outer catch returned raw textContent. Both fixed with regression assertions; npm test 84 pass
+
+| Commit | Description |
+|------|------|
+| `f7d0e17` | fix(i18n): read top-level code; avoid tr shadowing in table row callback |
+
 ## 2026-12-22T20:55:00+09:00
 
 **Summary**: 0.1.74 — client hardcoded strings cleaned + server errors mapped in three languages

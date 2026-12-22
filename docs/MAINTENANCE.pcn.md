@@ -4,6 +4,16 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-22T21:05:00+09:00
+
+**摘要**：0.1.75——serverErrorText 頂層 code 與 tr 遮蔽 修復
+
+- 真機検証 2 件 発見：clone error 応答 top-level code 有、serverErrorText reason/details のみ 読；textOf 表格行 callback 引数 tr が module 翻訳関数 遮蔽、外側 catch 原始 textContent 返却。修復 + 回帰 assertion 追加；npm test 84 項全過
+
+| 提交 | 説明 |
+|------|------|
+| `f7d0e17` | fix(i18n): 頂層 code 読取・tr 遮蔽回避 |
+
 ## 2026-12-22T20:55:00+09:00
 
 **摘要**：0.1.74——client 硬编码 整理 + server error 三言語 mapping

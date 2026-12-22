@@ -4,6 +4,16 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-22T21:05:00+09:00
+
+**摘要**：0.1.75——修 serverErrorText 顶层 code 与 tr 被表格行变量遮蔽
+
+- 真机验证抓到两处：clone 错误响应带顶层 code 而 serverErrorText 只读 reason/details；textOf 表格行回调参数名 tr 遮蔽模块翻译函数导致前缀 catch 退回原始 textContent。均已修并加回归断言；npm test 84 项全过
+
+| 提交 | 说明 |
+|------|------|
+| `f7d0e17` | fix(i18n): serverErrorText 读顶层 code；表格行回调不再遮蔽翻译函数 tr |
+
 ## 2026-12-22T20:55:00+09:00
 
 **摘要**：0.1.74——客户端硬编码清理 + 服务端错误三语映射
