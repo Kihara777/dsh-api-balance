@@ -4,6 +4,18 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T06:55:00+09:00
+
+**Summary**: About author set to 狐莉和小爪 + accessibility statement; trilingual screenshots refreshed
+
+- Author (`package.json.author`, About page, LICENSE) is now `狐莉和小爪`; About gains an Accessibility statement section with goals and non-audit note; README and four-language docs gain an accessibility statement section; NixKits plugin docs and index author synced.
+- Recaptured `about-zh/en/ja.png` (mocked author & debug data); `npm test` 95 pass.
+
+| Commit | Description |
+|------|------|
+| `bb7f077` | feat(about): author 狐莉和小爪 + accessibility statement |
+| `6e4cf5d` | docs: refresh About screenshots with author & accessibility statement |
+
 ## 2026-12-23T06:30:00+09:00
 
 **Summary**: simplify About page and refresh trilingual screenshots

@@ -4,6 +4,18 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T06:55:00+09:00
+
+**摘要**：概要 作者 狐莉和小爪 変更、無障礙声明 追加、三語 screenshot 更新
+
+- 作者（`package.json.author`、概要頁、LICENSE）`狐莉和小爪` 変更；概要「無障礙声明」節 追加（目標 與 未監査 注記）；README 與 四語 docs 無障礙声明 章 追加；NixKits plugin docs 與 索引 作者 同期。
+- `about-zh/en/ja.png` 再撮影（mock 作者・debug data）；`npm test` 95 項全過。
+
+| 提交 | 説明 |
+|------|------|
+| `bb7f077` | feat(about): 作者 狐莉和小爪 変更、無障礙声明 追加 |
+| `6e4cf5d` | docs: 作者 與 無障礙声明 含 概要 screenshot 更新 |
+
 ## 2026-12-23T06:30:00+09:00
 
 **摘要**：概要頁 簡素化 與 三語 screenshot 更新
