@@ -28,6 +28,7 @@
 | 项 | 说明 |
 |---|---|
 | 从浏览器 Local Storage 读取平台令牌 | 「平台令牌」默认从**本机浏览器登录态自动扫描**取得，**默认开启且可在设置中关闭**；仅读取令牌，不采集浏览器内其他数据，令牌以 `0600` 落盘 |
+| 语音排查上报（`/tts-debug`） | 默认只把结构诊断（类名、长度、路由、错误）写宿主日志，`speakText.head/tail`、DOM 文本预览等正文先脱敏为 `[redacted len=N]`；仅在显式设置 `API_BALANCE_TTS_DEBUG_FULL=1` 时才记录完整 payload |
 | 令牌扫描的 6 小时节流 | `config.browserScanIntervalMs` 默认 6 小时；节流窗口内不重扫，但会回传上一次扫描报告 |
 | 余额 / 用量查询需访问外部 API | `/user/balance` 与用量统计以插件配置的令牌请求 DeepSeek 官方接口——这是该插件的**核心功能**，非数据外泄 |
 | 端点走 DSH 的 `/api` 通道 | 本插件的 HTTP 端点由 **DSH 宿主**提供认证与 Host authority（`trustedHosts`）边界；插件不自建认证层 |
