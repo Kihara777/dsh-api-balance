@@ -4,6 +4,17 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T00:15:00+09:00
+
+**摘要**：管理下 Breeze 子 process 起動失敗 即時 上報
+
+- `breeze-runtime.js` `spawnError` 追加、`waitHealthy` 先頭 確認；実行不可/不存在 binary 120 秒 health 待 不、即 `managedStartFailed` 失敗；回帰 test 追加。
+- 検証：`npm test` 89 項全過；bad binary 起動 <300ms 失敗。
+
+| 提交 | 説明 |
+|------|------|
+| `00b7b61` | fix(breeze): 管理子 process 起動失敗 即時化 |
+
 ## 2026-12-22T23:58:00+09:00
 
 **摘要**：本地 Breeze runtime 插件托管（Linux x64）與 無 service fallback 改善

@@ -4,6 +4,17 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T00:15:00+09:00
+
+**Summary**: fail fast when the managed Breeze child cannot start
+
+- `breeze-runtime.js` records `spawnError` and checks it first in `waitHealthy`; a non-executable/missing binary now fails immediately with `managedStartFailed` instead of waiting for the 120 s health timeout; regression test added.
+- Verification: `npm test` 89 pass; bad-binary start fails in <300 ms.
+
+| Commit | Description |
+|------|------|
+| `00b7b61` | fix(breeze): fail fast on managed child start error |
+
 ## 2026-12-22T23:58:00+09:00
 
 **Summary**: plugin-managed local Breeze runtime (Linux x64) and no-service fallback polish
