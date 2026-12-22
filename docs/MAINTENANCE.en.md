@@ -4,6 +4,20 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T08:56:00+09:00
+
+**Summary**: Interface settings split into Available/Deprecated tabs, buttons fixed height with overflow ellipsis, Developer "Debug" tab renamed to Voice
+
+- The Interface settings tab gains inner tabs Available / Deprecated: five working settings stay under Available; the bottom stats bar and whole-page question scroll move to Deprecated and keep their "Disabled" explanations.
+- Panel buttons use a fixed 24px height (box-sizing, 18px line-height, 2px vertical padding, white-space nowrap, overflow hidden, text-overflow ellipsis) so long translations or narrow panels cannot stretch them.
+- The developer inner tab "Debug" is renamed "Voice" (日本語: 診断→音声) to match the settings tab name.
+- Verification: in a live DSH session (Japanese UI) the Interface inner tabs read 利用可能 / 非推奨 and the Deprecated view contains only the two legacy settings; all 11 buttons in the panel measure exactly 24px high (non24=0); after unlocking developer mode the inner tabs read 音声 / 界面; `npm test` 104 pass (3 new); WCAG audit 95 states 0 violations / 0 target-size failures with updated report.
+
+| Commit | Description |
+|------|------|
+| `6d27468` | feat(ui): Interface settings Available/Deprecated tabs, fixed-height folding buttons, Developer Debug→Voice |
+| this entry | docs(MAINTENANCE): record UI tab/button changes and WCAG report refresh |
+
 ## 2026-12-23T08:30:00+09:00
 
 **Summary**: fix disappearing read-aloud button after DSH 0.3 assistant action bar change

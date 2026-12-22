@@ -4,6 +4,20 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T08:56:00+09:00
+
+**摘要**：Interface 設定 可用/棄用 分割、button 固定高 與 overflow 折返、Developer「診断」→「音声」改称
+
+- Interface 設定 内 tab「利用可能 / 非推奨」追加：利用可 5 項目 残、下部 stats bar 與 質問 dialog 全頁 scroll ～ 非推奨 移動、停止中 説明 保留。
+- Panel button 24px 固定高 統一（box-sizing、line-height 18、上下 2px padding、white-space nowrap、overflow hidden、text-overflow ellipsis）、長訳文 與 狭 panel 対策。
+- Developer mode 内 tab「診断」→「音声」改称（English: Debug→Voice）、設定「音声」tab 同名。
+- 検証：実 DSH session（日本語 UI）Interface 内 tab「利用可能 / 非推奨」、非推奨 view 旧設定 2 項目 のみ；panel 内 11 button 実測高 全部 24px（non24=0）；Developer mode 解除後 内 tab「音声 / 界面」；`npm test` 104 項全過（3 項追加）；WCAG 監査 95 状態 0 違反 / 0 target size 失敗、報告 更新済。
+
+| 提交 | 説明 |
+|------|------|
+| `6d27468` | feat(ui): Interface 設定 利用可能/非推奨 tab、固定高 button、Developer 診断→音声 |
+| 本条 | docs(MAINTENANCE): UI tab/button 変更 與 WCAG 報告 更新 記録 |
+
 ## 2026-12-23T08:30:00+09:00
 
 **摘要**：DSH 0.3 assistant 操作 bar 構造変更 起因 朗読 button 消失 修正
