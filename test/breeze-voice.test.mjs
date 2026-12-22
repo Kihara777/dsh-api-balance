@@ -12,6 +12,8 @@ test('Breeze 模型/克隆音色端点齐备且不再截断 2000 字', () => {
   assert.ok(server.includes('"ref_text"'))
   assert.ok(server.includes('BREEZE_MODEL_CATALOG'))
   assert.ok(server.includes('downloadAndSwitchVoiceModel'))
+  assert.ok(server.includes('createReadStream'), '下载不支持断点续传')
+  assert.ok(server.includes('bytes=${partSize}-'), '下载未发送 Range 续传')
   assert.ok(server.includes('https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp/resolve/main/'))
   assert.ok(server.includes('sha256-'))
   assert.ok(!server.includes('input: text.slice(0, 2000)'), '仍在 2000 字处静默截断朗读文本')
