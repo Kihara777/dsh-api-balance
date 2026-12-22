@@ -1,5 +1,7 @@
 # 使用量リング（dsh-api-balance）
 
+<img src="../assets/icon-180.png" alt="用量环图标" width="96" height="96" align="right" />
+
 [中文](README.md) | [English](README.en.md) | 日本語 | [偽中国語](README.pcn.md)
 
 [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
@@ -74,12 +76,11 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 
 ### 音声放送
 
-使用量チャートの「日別 / 月別」切替ボタンをクリックすると、対応するビューの使用量を朗読する。内容は：入力（キャッシュ未ヒット）、キャッシュヒット、出力、金額（通貨）——公式使用量ページの分項基準と一致。朗読言語は DSH 界面言語（zh / en / ja）に追従し、ローカル Breeze を使用する（到達不能時は設定に従いブラウザ音声へフォールバック可能）。「⚙ 設定 → 音声」タブはさらに 4 つのサブタブに分かれます：
+使用量チャートの「日別 / 月別」切替ボタンをクリックすると、対応するビューの使用量を朗読する。内容は：入力（キャッシュ未ヒット）、キャッシュヒット、出力、金額（通貨）——公式使用量ページの分項基準と一致。朗読言語は DSH 界面言語（zh / en / ja）に追従し、ローカル Breeze を使用する（到達不能時は設定に従いブラウザ音声へフォールバック可能）。「⚙ 設定 → 音声」タブは 3 つのサブタブに分かれます（旧「診断」は開発者メニューへ移転）：
 
-- **モデル**：音声サービスの状態 + Breeze モデル選択と量子化バリアント切替（下記）
+- **モデル**：音声サービスの状態 + Breeze モデル選択と量子化バリアント切替（下記；切替はプラグイン管理モードのみ）
 - **音声**：デフォルト音声 / 保存済みクローン音声 / WAV と逐字テキストをアップロードしてクローン保存（下記）
 - **朗読**：自動読み上げ、ターン終了時の自動朗読、朗読速度、Breeze 不到時のブラウザ音声フォールバック
-- **診断**：朗読ボタン注入の一時停止、デバッグ情報エクスポート（DOM / コンソールエラー / プラグイン状態）
 
 > 旧 TTS バックエンド選択、ブラウザ音色選択、音声パックライブラリと作成器は `LEGACY_VOICE_UI = false` でアーカイブされ、設定画面には表示されません。音声は Breeze 単一経路に統一し、関連 API と保存データは残しています。
 
@@ -93,7 +94,7 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 音声にはローカル Breeze-TTS-2 サービス（互換 `/v1/audio/speech`）が必要です：
 
 - **NixOS**：NixKits の `services.dsh-voice` が提供。`DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` がそれを指す。
-- **設定ファイル（互換層）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`、`DSH_API_BALANCE_CONFIG` で上書き可能、権限 600 推奨）に Breeze 接続の既定値 `source`（NixOS 宣言設定は `"nixos"`）と `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}` を書く。優先順位：環境変数 > 設定ファイル > 組み込み既定。NixKits `services.dsh-voice` はこのファイルを宣言的に生成し（env 互換も維持）、通常の Linux ユーザーは同じスキーマを手書きできる。
+- **設定ファイル（互換層）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`、`DSH_API_BALANCE_CONFIG` で上書き可能、権限 600 推奨）に Breeze 接続の既定値 `source`（NixOS 宣言設定は `"nixos"`）、`devMode`（`false` で開発者モードを強制無効化）と `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}` を書く。優先順位：環境変数 > 設定ファイル > 組み込み既定。NixKits `services.dsh-voice` はこのファイルを宣言的に生成し（env 互換も維持）、通常の Linux ユーザーは同じスキーマを手書きできる。
 - **モード**：Breeze のインストール / 起動停止 / モデル切替を表示するのはプラグイン管理（組み込み）モードだけ。外部サービス（NixOS または設定ファイル / 環境変数の endpoint）では音声サービス状態・朗読・クローン音色だけを表示し、モデル切替は出さない（モデル既定は設定ファイル / NixOS が決める）。組み込みを無効化し外部サービスを設定すればフレーバーを切り替えられる。
 - **エージェント向けプロンプト**：非 Linux または非 NixOS で、組み込み Breeze が無効かつ NixOS 宣言設定でない場合、設定の「モデル」タブにコピー可能なエージェント向けプロンプトを表示する。外部 Breeze のインストール / 接続と設定ファイル作成（スキーマ・検証・ライセンス注意を含む）を案内する。
 - **その他の Linux x64**：上記環境変数がない場合、設定 → 音声 → モデルに「ローカル Breeze（プラグイン管理）」が表示される。「ローカル Breeze をダウンロードして有効化（ライセンス同意）」を押すと、公式 v0.1.7 `linux-x64-vulkan` ランタイム（約 72 MB）と `q8_0` モデル（約 3.6 GB）を `~/.local/share/breeze-tts/` へダウンロード・検証し、`breeze-server` を子プロセスとして `127.0.0.1` のみにバインドして起動（既定 8605、使用中なら空きポートを自動選択）。起動 / 無効化 / 再起動 / モデル切替を提供し、DSH 終了時は effect 清理で子プロセスを止める。必要条件：glibc ≥ 2.35、AVX2 対応 x86_64 CPU、Vulkan loader（`libvulkan1`、GPU なしでは CPU にフォールバックするが非常に遅い）。
@@ -102,6 +103,19 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 - **セキュリティ**：Breeze サービスに認証はない。ループバックのみにバインドし、ネットワークへ公開しないこと。ログは `$DSH_HOME/api-balance-breeze.log`（0600）、設定は `$DSH_HOME/api-balance-breeze.json`（0600）。
 - **Breeze がない場合**：使用量・残高・状態は通常どおり動作。音声サービス状態は接続不可を表示し、設定から管理 Breeze をインストール可能。または「朗読」で「Breeze 不到時のブラウザ音声フォールバック」を有効にする（フォールバック言語は UI 言語に追従）。既定はフォールバック無効で、朗読を押すと失敗通知が出る。
 - **上級者向け**：`DSH_BREEZE_DATA_DIR` でデータディレクトリを上書き；`DSH_BREEZE_BINARY` でローカルの `breeze-server` を指定しランタイムダウンロードを省略可能（テスト/上級デプロイ向け）。
+
+### 界面截图（日本語）
+
+| 残高パネル | 音声設定 | 概要 |
+|---|---|---|
+| <img src="screenshots/panel-ja.png" width="240" alt="残高パネル" /> | <img src="screenshots/voice-ja.png" width="240" alt="音声設定" /> | <img src="screenshots/about-ja.png" width="240" alt="概要" /> |
+
+### 概要と開発者モード
+
+- **概要**：設定の 3 番目のタブにパッケージ名・バージョン・作者・説明・ホームページ・リポジトリ・ライセンス・DSH 互換範囲・設定ファイル・開発者モード状態を表示。バージョン番号を 7 回連続タップ（2 秒以内、Android 風）すると隠し「開発者」タブが解放される。
+- **開発者メニュー**：内側タブ「診断」（旧音声診断：朗読ボタン注入の一時停止、DOM / コンソール / プラグイン状態のデバッグ情報エクスポート、開発者オプションのリセット）と「界面」（ピーク / オフピーク強制、残高 / 使用量の有効・無効強制とデバッグ数値、界面デバッグ情報と HUD、ボタン切替；マスク済みブラウザ ログイン スキャン状態：件数・パス ラベル・所要時間・階層のみで、トークン値は含まない）。
+- **ボタン表示**：いずれかの開発者オプションが有効なとき、設定ボタンの文字が「⚙ 設定」から「開発者モード」に変わります。オプションはこのブラウザの localStorage のみに保存されます。
+- **強制無効**：設定ファイルに `"devMode": false`（NixKits `services.dsh-voice.devMode = false` が宣言的に書き込み）または `DSH_API_BALANCE_DEV_MODE=0` を設定すると、開発者タブは非表示・オプションは無効になり、バージョン連打時は強制無効の旨だけ表示されます。
 
 ## インストール
 

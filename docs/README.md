@@ -1,5 +1,7 @@
 # 用量环（dsh-api-balance）
 
+<img src="../assets/icon-180.png" alt="用量环图标" width="96" height="96" align="right" />
+
 中文 | [English](README.en.md) | [日本語](README.ja.md) | [偽中国語](README.pcn.md)
 
 [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
@@ -74,12 +76,11 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 
 ### 语音播报
 
-点击用量图表「按日 / 按月」切换按钮即播报对应视图的语音用量，内容为：入（缓存未命中输入）、缓存命中、出、金额（币种）——与官方用量页的分项口径一致；播报语言跟随 DSH 界面语言（zh / en / ja），统一走本地 Breeze（不可达时可选择回落浏览器语音）。「⚙ 设置 → 语音」内部再分四个子标签：
+点击用量图表「按日 / 按月」切换按钮即播报对应视图的语音用量，内容为：入（缓存未命中输入）、缓存命中、出、金额（币种）——与官方用量页的分项口径一致；播报语言跟随 DSH 界面语言（zh / en / ja），统一走本地 Breeze（不可达时可选择回落浏览器语音）。「⚙ 设置 → 语音」内部再分三个子标签（原「排查」已迁入开发者菜单）：
 
-- **模型**：语音服务状态 + Breeze 模型选择与量化分支切换（见下）
+- **模型**：语音服务状态 + Breeze 模型选择与量化分支切换（见下；仅插件内置托管模式提供切换）
 - **音色**：默认音色 / 已保存的克隆音色 / 上传 WAV 与逐字文本保存克隆（见下）
 - **朗读**：自动播报开关、每轮结束自动朗读、朗读速度、Breeze 不可达时回落浏览器语音
-- **排查**：暂停朗读按钮注入、导出调试信息（DOM / 控制台报错 / 插件状态）
 
 > 旧的 TTS 后端选择、浏览器音色选择、语音包库与制作器入口当前由 `LEGACY_VOICE_UI = false` 归档，不在设置页显示；语音统一走 Breeze 单链路，相关接口与数据代码保留。
 
@@ -93,7 +94,7 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 语音能力需要一个本地 Breeze-TTS-2 服务（提供兼容的 `/v1/audio/speech`）：
 
 - **NixOS**：由 NixKits 的 `services.dsh-voice` 提供；环境变量 `DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` 指向它。
-- **配置文件（兼容层）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`，`DSH_API_BALANCE_CONFIG` 可覆盖，权限建议 600）保存 Breeze 连接默认值：`source`（NixOS 声明式为 `"nixos"`）与 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。优先级：环境变量 > 配置文件 > 内置默认。NixKits `services.dsh-voice` 会声明式生成该文件（同时保留 env 兼容）；普通 Linux 用户可手写同一份。
+- **配置文件（兼容层）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`，`DSH_API_BALANCE_CONFIG` 可覆盖，权限建议 600）保存 Breeze 连接默认值：`source`（NixOS 声明式为 `"nixos"`）、`devMode`（`false` 强制禁用开发者模式）与 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。优先级：环境变量 > 配置文件 > 内置默认。NixKits `services.dsh-voice` 会声明式生成该文件（同时保留 env 兼容）；普通 Linux 用户可手写同一份。
 - **模式与配置**：只有插件内置托管模式显示 Breeze 安装 / 启停 / 模型切换；外部服务（NixOS 或配置文件 / 环境变量指向）只显示语音服务状态、朗读与克隆音色，不提供模型切换（模型默认由配置文件 / NixOS 决定）。停用内置并配置外部服务即可切换风味。
 - **智能体提示词**：非 Linux 或非 NixOS、未启用内置 Breeze 且不是 NixOS 声明式配置时，设置页「模型」显示可复制的智能体提示词，指导编码智能体安装 / 连接外部 Breeze 并写入配置文件（含 schema、校验与许可提醒）。
 - **非 NixOS Linux x64**：没有这些外部环境变量时，设置页「模型」显示「本地 Breeze（插件托管）」。点「下载并启用本地 Breeze（同意权重许可）」后，插件下载并校验官方 v0.1.7 `linux-x64-vulkan` 运行时（约 72 MB）与 `q8_0` 模型（约 3.6 GB）到 `~/.local/share/breeze-tts/`，以子进程运行 `breeze-server`，只绑定 `127.0.0.1`（默认 8605，被占则自动找空闲端口），并提供启动 / 停用 / 重启与模型切换；DSH 退出时通过 effect 清理停止子进程。前置：glibc ≥ 2.35、支持 AVX2 的 x86_64 CPU、Vulkan loader（`libvulkan1`，无 GPU 时可回落 CPU，但很慢）。
@@ -102,6 +103,19 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 - **安全**：Breeze 服务无鉴权，只监听回环；不要把它暴露到网络。运行日志写入 `$DSH_HOME/api-balance-breeze.log`（0600），配置 `$DSH_HOME/api-balance-breeze.json`（0600）。
 - **没有 Breeze 时**：用量、余额、状态页照常工作；语音服务状态显示「连不上」，设置里可安装托管 Breeze，或到「朗读」子标签打开「Breeze 连不上时回落浏览器语音」（回落语言跟随界面语言）；默认回落关闭，点朗读会弹失败提示。
 - **高级**：`DSH_BREEZE_DATA_DIR` 覆盖数据目录；`DSH_BREEZE_BINARY` 指向自带 `breeze-server` 可跳过运行时下载（测试/高级部署）。
+
+### 界面截图（中文）
+
+| 余额面板 | 语音设置 | 关于 |
+|---|---|---|
+| <img src="screenshots/panel-zh.png" width="240" alt="余额面板" /> | <img src="screenshots/voice-zh.png" width="240" alt="语音设置" /> | <img src="screenshots/about-zh.png" width="240" alt="关于" /> |
+
+### 关于与开发者模式
+
+- **关于**：设置页第三个标签显示包名、版本、作者、简介、主页、仓库、许可、DSH 兼容范围、配置文件与开发者模式状态；版本号可连续点击 7 次（Android 式，2 秒内）解锁隐藏的「开发者」标签。
+- **开发者菜单**：内分「排查」（原语音排查：暂停朗读按钮注入、导出 DOM / 控制台 / 插件状态调试信息、重置开发者选项）与「界面」（强制高峰 / 低谷计费、强制余额 / 用量有效或失效并显示调试数字、界面调试信息与 HUD、按钮开关；以及脱敏的浏览器登录扫描状态：计数、路径标签、耗时与分层，不含任何令牌值）。
+- **按钮文字**：任何开发者选项启用时，设置按钮从「⚙ 设置」显示为「开发者模式」；选项仅存于本浏览器 localStorage。
+- **强制禁用**：配置文件写 `"devMode": false`（NixKits `services.dsh-voice.devMode = false` 会声明式写入）或设 `DSH_API_BALANCE_DEV_MODE=0`；此时开发者标签隐藏、选项不生效，连续点击版本号只提示已被强制禁用。
 
 ## 安装
 

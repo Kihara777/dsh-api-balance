@@ -1,5 +1,7 @@
 # 用量環（dsh-api-balance）
 
+<img src="../assets/icon-180.png" alt="用量环图标" width="96" height="96" align="right" />
+
 [中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | 偽中国語
 
 [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
@@ -74,12 +76,11 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 
 ### 音声放送
 
-使用量 chart「日別 / 月別」切替按鈕 click 時対応視図使用量朗読。内容：入（未命中輸入）、缓存命中、出、金額（幣種）——官方使用量頁分項基準一致。朗読語言 DSH 界面語言（zh / en / ja）追従、本地 Breeze 使用（不到時 設定従 browser 音声 fallback 可）。「⚙ 設定 → 音声」標籤 内部 再分 4 子標籤：
+使用量 chart「日別 / 月別」切替按鈕 click 時対応視図使用量朗読。内容：入（未命中輸入）、缓存命中、出、金額（幣種）——官方使用量頁分項基準一致。朗読語言 DSH 界面語言（zh / en / ja）追従、本地 Breeze 使用（不到時 設定従 browser 音声 fallback 可）。「⚙ 設定 → 音声」標籤 内部 3 子標籤 再分（旧「診断」開発者 menu 移転）：
 
-- **model**：音声 service 状態 + Breeze model 選択 與 量化 variant 切替（下記）
+- **model**：音声 service 状態 + Breeze model 選択 與 量化 variant 切替（下記；切替 只 plugin 托管 mode）
 - **音声**：default 音声 / 保存済 clone 音声 / WAV 與 逐字 text upload 克隆保存（下記）
 - **朗読**：自動放送、turn 終了時 自動朗読、朗読速度、Breeze 不到時 browser 音声 fallback
-- **診断**：朗読 button 注入 一時停止、debug 情報 export（DOM / console error / plugin 状態）
 
 > 旧 TTS backend 選択、browser 音色選択、音声 pack library 與 作成器 入口 現在 `LEGACY_VOICE_UI = false` 帰档、設定頁 非表示；音声 Breeze 単一経路 統一、関連 API 與 保存 data 残存。
 
@@ -93,7 +94,7 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 音声能力 本地 Breeze-TTS-2 service（互換 `/v1/audio/speech`）必要：
 
 - **NixOS**：NixKits `services.dsh-voice` 提供；`DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` 指向 它。
-- **設定 file（互換層）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`、`DSH_API_BALANCE_CONFIG` 上書き可、権限 600 推奨）Breeze 接続既定値：`source`（NixOS 宣言設定 `"nixos"`）與 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。優先順位：環境変数 > 設定 file > 内置既定。NixKits `services.dsh-voice` 宣言的 此 file 生成（env 互換 維持）、通常 Linux user 同 schema 手写 可。
+- **設定 file（互換層）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`、`DSH_API_BALANCE_CONFIG` 上書き可、権限 600 推奨）Breeze 接続既定値：`source`（NixOS 宣言設定 `"nixos"`）、`devMode`（`false` 開発者 mode 強制無効）與 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。優先順位：環境変数 > 設定 file > 内置既定。NixKits `services.dsh-voice` 宣言的 此 file 生成（env 互換 維持）、通常 Linux user 同 schema 手写 可。
 - **mode 與 設定**：Breeze install / 起動停止 / model 切替 表示 只 plugin 内置托管 mode。外部 service（NixOS 或 設定 file / 環境変数 endpoint）只 音声 service 状態・朗読・clone 音色 表示、model 切替 非表示（model 既定 設定 file / NixOS 決定）。内置 無効化 + 外部 service 設定 実 風味 切替 可。
 - **agent 向 prompt**：非 Linux 或 非 NixOS、内置 Breeze 無効 且 NixOS 宣言設定 非時、設定「model」頁 copy 可能 agent 向 prompt 表示。外部 Breeze install / 接続 與 設定 file 作成（schema・検証・license 注意 含）案内。
 - **非 NixOS Linux x64**：外部環境変数 無時、設定 → 音声 → model 頁「本地 Breeze（plugin 托管）」表示。「本地 Breeze download・有効化（license 同意）」click 後、plugin 公式 v0.1.7 `linux-x64-vulkan` runtime（約 72 MB）與 `q8_0` model（約 3.6 GB）`~/.local/share/breeze-tts/` へ download・検証、`breeze-server` 子 process 起動、`127.0.0.1` のみ bind（既定 8605、使用中 空 port 自動選択）；起動 / 無効化 / 再起動 / model 切替 提供；DSH 終了時 effect 清理 子 process 停止。前提：glibc ≥ 2.35、AVX2 対応 x86_64 CPU、Vulkan loader（`libvulkan1`、GPU 無時 CPU fallback、非常 遅）。
@@ -102,6 +103,19 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 - **security**：Breeze service 認証 無、loopback のみ bind、network 公開 不。log `$DSH_HOME/api-balance-breeze.log`（0600）、config `$DSH_HOME/api-balance-breeze.json`（0600）。
 - **Breeze 無時**：用量・余額・状態 通常動作；音声 service 状態 接続不可 表示、設定 管理 Breeze install 可、或「朗読」子標籤「Breeze 不到時 browser 音声 fallback」有効化（fallback 語言 UI 語言 追従）。既定 fallback 無効、朗読 click 時 失敗通知 表示。
 - **上級**：`DSH_BREEZE_DATA_DIR` data dir 上書き；`DSH_BREEZE_BINARY` local `breeze-server` 指定 時 runtime download 省略 可（test/上級 deploy 向）。
+
+### 界面截图（偽中国語）
+
+| 残高 panel | 音声設定 | 概要 |
+|---|---|---|
+| <img src="screenshots/panel-zh.png" width="240" alt="残高 panel" /> | <img src="screenshots/voice-zh.png" width="240" alt="音声設定" /> | <img src="screenshots/about-zh.png" width="240" alt="概要" /> |
+
+### 概要 與 開発者 mode
+
+- **概要**：設定 第 3 標籤 包名・版・作者・説明・homepage・repo・license・DSH 互換範囲・設定 file・開発者 mode 状態 表示。版本号 7 回連続 click（2 秒内、Android 式）隠 開発者 標籤 解放。
+- **開発者 menu**：内側標籤「診断」（旧音声診断：朗読 button 注入 一時停止、DOM / console / plugin 状態 debug 情報 export、開発者 option reset）與「界面」（ピーク / オフピーク 強制、残高 / 使用量 有効・無効 強制 與 debug 数値、界面 debug 情報 與 HUD、button 切替；脱敏 browser login scan 状態：件数・path label・所要時間・階層 のみ、token 値 含 不）。
+- **button 表示**：何れ 開発者 option 有効時、設定 button 文字「⚙ 設定」→「開発者モード」変更。option 此 browser localStorage 只 保存。
+- **強制無効**：設定 file `"devMode": false`（NixKits `services.dsh-voice.devMode = false` 宣言的 書込）或 `DSH_API_BALANCE_DEV_MODE=0` 設定時、開発者 標籤 非表示・option 無効、版本号 連打 時 強制無効 旨 只 表示。
 
 ## 導入
 

@@ -1,5 +1,7 @@
 # Usage ring (dsh-api-balance)
 
+<img src="../assets/icon-180.png" alt="用量环图标" width="96" height="96" align="right" />
+
 [中文](README.md) | English | [日本語](README.ja.md) | [偽中国語](README.pcn.md)
 
 [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
@@ -74,12 +76,11 @@ DeepSeek's current peak/off-peak rule (official pricing footnote): **peak = Mon�
 
 ### Voice broadcast
 
-Clicking the usage chart's 「Daily / Monthly」 toggle reads out the matching view's usage, covering: in (uncached input), cache hit, out, and cost (currency) — matching the official usage page's itemization; narration language follows the DSH UI language (zh / en / ja) through local Breeze (with optional browser-voice fallback when unreachable). The 「⚙ Settings → Voice」 tab is split into four sub-tabs:
+Clicking the usage chart's 「Daily / Monthly」 toggle reads out the matching view's usage, covering: in (uncached input), cache hit, out, and cost (currency) — matching the official usage page's itemization; narration language follows the DSH UI language (zh / en / ja) through local Breeze (with optional browser-voice fallback when unreachable). The 「⚙ Settings → Voice」 tab is split into three sub-tabs (the former Diagnostics tab moved into the developer menu):
 
-- **Model**: voice service status + Breeze model selection and quantization variant switching (below)
+- **Model**: voice service status + Breeze model selection and quantization variant switching (below; switching is offered only in plugin-managed mode)
 - **Voice**: default voice / saved cloned voice / upload a WAV plus verbatim text to save a clone (below)
 - **Playback**: auto-broadcast, auto-read at turn end, speaking rate, browser-voice fallback when Breeze is unreachable
-- **Diagnostics**: pause read-aloud button injection, export debug info (DOM / console errors / plugin state)
 
 > The old TTS backend picker, browser voice selector, voice-pack library and creator are archived behind `LEGACY_VOICE_UI = false` and are not shown in settings; speech now uses the Breeze-only path. The related APIs and stored data remain.
 
@@ -93,7 +94,7 @@ Clicking the usage chart's 「Daily / Monthly」 toggle reads out the matching v
 Speech needs a local Breeze-TTS-2 service (compatible `/v1/audio/speech`):
 
 - **NixOS**: provided by NixKits `services.dsh-voice`; env vars `DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` point at it.
-- **Config file (compatibility layer)**: `~/.config/dsh-api-balance/config.json` (`XDG_CONFIG_HOME`; overridable via `DSH_API_BALANCE_CONFIG`; mode 600 recommended) holds Breeze defaults: `source` (NixOS declarative writes `"nixos"`) and `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`. Precedence: environment variables > config file > built-in defaults. NixKits `services.dsh-voice` generates this file declaratively (while keeping env compatibility); ordinary Linux users can hand-write the same schema.
+- **Config file (compatibility layer)**: `~/.config/dsh-api-balance/config.json` (`XDG_CONFIG_HOME`; overridable via `DSH_API_BALANCE_CONFIG`; mode 600 recommended) holds Breeze defaults: `source` (NixOS declarative writes `"nixos"`), `devMode` (`false` force-disables developer mode) and `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`. Precedence: environment variables > config file > built-in defaults. NixKits `services.dsh-voice` generates this file declaratively (while keeping env compatibility); ordinary Linux users can hand-write the same schema.
 - **Modes**: only plugin-managed Breeze exposes install / start-stop / model switching; external services (NixOS or config-file / env endpoint) show only voice service status, playback and cloned voice, with no model switching (the model default comes from the config file / NixOS). Disable the managed runtime and configure an external service to switch flavors.
 - **Agent prompt**: on non-Linux or non-NixOS, when plugin-managed Breeze is not enabled and this is not a NixOS declarative configuration, the Model tab shows a copyable agent prompt that walks a coding agent through installing/connecting external Breeze and writing the config file (schema, verification and license notes included).
 - **Other Linux x64**: when none of those env vars are set, Settings → Voice → Model shows "Local Breeze (plugin-managed)". Click "Download and enable local Breeze (accept license)"; the plugin downloads and verifies the official v0.1.7 `linux-x64-vulkan` runtime (~72 MB) and `q8_0` model (~3.6 GB) into `~/.local/share/breeze-tts/`, runs `breeze-server` as a child process bound to `127.0.0.1` only (default 8605, automatic free port if taken), and offers start / disable / restart and model switching. The child is stopped via effect cleanup when DSH exits. Requirements: glibc ≥ 2.35, x86_64 CPU with AVX2, Vulkan loader (`libvulkan1`; Breeze falls back to CPU without a GPU, but slowly).
@@ -102,6 +103,19 @@ Speech needs a local Breeze-TTS-2 service (compatible `/v1/audio/speech`):
 - **Security**: the Breeze service has no authentication; bind loopback only and do not expose it to the network. Runtime logs go to `$DSH_HOME/api-balance-breeze.log` (0600), config to `$DSH_HOME/api-balance-breeze.json` (0600).
 - **Without Breeze**: usage, balance and status still work; the voice service status shows unreachable, Settings offers managed Breeze installation, or enable "browser-voice fallback when Breeze is unreachable" under Playback (fallback language follows the UI language). Fallback is off by default; clicking read shows a failure toast.
 - **Advanced**: `DSH_BREEZE_DATA_DIR` overrides the data dir; `DSH_BREEZE_BINARY` points at a local `breeze-server` to skip the runtime download (testing/advanced deployments).
+
+### 界面截图（English）
+
+| Balance panel | Voice settings | About |
+|---|---|---|
+| <img src="screenshots/panel-en.png" width="240" alt="Balance panel" /> | <img src="screenshots/voice-en.png" width="240" alt="Voice settings" /> | <img src="screenshots/about-en.png" width="240" alt="About" /> |
+
+### About and developer mode
+
+- **About**: the third Settings tab shows package name, version, author, description, homepage, repository, license, DSH compatibility range, config file and developer-mode status. Tap the version 7 times (Android-style, within 2 seconds) to unlock the hidden Developer tab.
+- **Developer menu**: inner tabs Debug (the former voice Diagnostics: pause read-aloud button injection, export DOM / console / plugin-state debug info, reset developer options) and UI (force peak / off-peak pricing, force balance / usage valid or invalid with debug numbers, UI debug info and HUD toggle; redacted browser login scan status with counts, path labels, timings and tiers — never token values).
+- **Button label**: when any developer option is active, the settings button text changes from 「⚙ Settings」 to 「Developer mode」; options live only in this browser's localStorage.
+- **Force disable**: write `"devMode": false` in the config file (NixKits `services.dsh-voice.devMode = false` writes it declaratively) or set `DSH_API_BALANCE_DEV_MODE=0`; the Developer tab is hidden, options have no effect, and tapping the version only reports that developer mode is force-disabled.
 
 ## Install
 

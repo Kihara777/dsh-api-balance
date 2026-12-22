@@ -72,8 +72,9 @@ dsh plugin --profile web add 'github:Kihara777/dsh-api-balance#<40位commit>'
 - **语音（插件托管模式，非 NixOS Linux x64）**：没有 `DSH_VOICE_ENDPOINT` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` 时，设置页「模型」显示「本地 Breeze（插件托管）」。点「下载并启用本地 Breeze（同意权重许可）」后，插件下载官方 v0.1.7 linux-x64-vulkan 运行时（约 72 MB，sha256 校验）到 `~/.local/share/breeze-tts/runtime/0.1.7/`，下载 `q8_0` 模型（约 3.6 GB，sha256 与断点续传）到 `~/.local/share/breeze-tts/models/`，以子进程启动 `breeze-server` 并只绑定 `127.0.0.1`（默认 8605，被占则自动找空闲端口）。配置存 `$DSH_HOME/api-balance-breeze.json`（0600）；日志 `$DSH_HOME/api-balance-breeze.log`；凭据/克隆音色仍在 DSH_HOME。设置页可启动 / 停用 / 重启、切换模型（直接重启子进程，不依赖 systemd）。DSH 退出时通过 effect 清理停掉子进程；异常残留用 pid 文件 + `/proc/<pid>/exe` 校验后接管或清理。
 - **托管模式前置与边界**：仅 `linux/x64`；要求 glibc ≥ 2.35、AVX2 CPU；Vulkan loader（`libvulkan1`）或让 Breeze 回落 CPU（很慢）。NixOS 检测到后拒绝托管（提示用 NixKits `services.dsh-voice` 或外部端点）；macOS / ARM 无上游预编译；Windows 有上游 x64 zip 但暂未自动托管，可手动运行并设置 `DSH_VOICE_ENDPOINT`。模型权重适用 **BreezeBlue Research and Non-Commercial License**（非商用，代码 Apache 2.0、MP3 LGPL 2.0）：插件/仓库不打包、不重分发权重，只从官方 GitHub/HuggingFace 源下载并校验。Breeze 服务无鉴权，只能绑回环，不要对外暴露。
 - **无 Breeze 时**：核心面板不受影响；设置页显示语音服务不可用，可点托管安装或启用「Breeze 连不上时回落浏览器语音」（回落语言跟随界面语言）。`DSH_VOICE_INSTRUCTION` 可设置 voice design 的声线描述。
-- **用户配置文件（兼容层）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`，`DSH_API_BALANCE_CONFIG` 可覆盖；权限建议 600）。字段：`source`（NixOS 声明式写 `"nixos"`）、`voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。优先级：环境变量 > 配置文件 > 内置默认。NixKits `services.dsh-voice` 通过 dsh `preStart` 声明式生成该文件并保留 env 注入；普通 Linux 用户可手写同一 schema。
+- **用户配置文件（兼容层）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`，`DSH_API_BALANCE_CONFIG` 可覆盖；权限建议 600）。字段：`source`（NixOS 声明式写 `"nixos"`）、`devMode`（`false` 强制禁用开发者模式）、`voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。优先级：环境变量 > 配置文件 > 内置默认。NixKits `services.dsh-voice` 通过 dsh `preStart` 声明式生成该文件并保留 env 注入；普通 Linux 用户可手写同一 schema。`devMode` 也可由 `DSH_API_BALANCE_DEV_MODE=0` 禁用；只能关不能强开。
 - **外部 vs 自托管**：只有插件内置托管（managed）模式显示 Breeze 安装/启停/模型切换；NixOS 或配置文件/环境变量指向的外部服务只显示语音服务状态、朗读与克隆音色，模型默认由配置/NixOS 决定（`/voice-config` 的 modelMode API 保留兼容，但 UI 不暴露）。非 Linux 或非 NixOS、未启用内置且 `source != "nixos"` 时，设置页显示可复制的智能体配置提示词（`voice.agentPrompt*`），指导外部 Breeze 安装与写配置文件。
+- **关于与开发者模式**：设置页外层标签为界面 / 语音 / 关于（+ 解锁后的「开发者」）。「关于」显示版本/作者/许可/链接/配置文件/开发者状态；连续点击版本号 7 次（2 秒内，Android 式）解锁开发者标签。开发者菜单内层：排查（原语音「排查」迁入：暂停注入探针、导出 DOM/控制台/插件状态调试信息、重置开发者选项）与界面（强制峰谷计费、强制余额/用量有效或失效并显示调试数字、界面调试信息与 HUD 开关、脱敏浏览器登录扫描报告）。任一开发者选项启用时设置按钮文字变为「开发者模式」；选项存 `localStorage["dsh-api-balance-developer"]`。`/api/api-balance/debug` 返回版本、配置来源与脱敏扫描报告（仅计数/路径标签/耗时/分层，绝不返回令牌值）。
 - **高级/测试**：`DSH_BREEZE_DATA_DIR` 覆盖数据目录（默认 `~/.local/share/breeze-tts`）；`DSH_BREEZE_BINARY` 指向自带 `breeze-server` 跳过运行时下载（NixOS 上若只测试托管流程可用它指向 `pkgs.breeze-tts` 的 wrapper，但正式 NixOS 仍用 `services.dsh-voice`）。
 - **浏览器偏好**：自动播报、自动朗读、朗读速度、回落浏览器语音等是 localStorage 项，不走 `nixkits.dsh.settings`；需要声明式设置的只有上面的 host 配置。
 
@@ -83,14 +84,16 @@ dsh plugin --profile web add 'github:Kihara777/dsh-api-balance#<40位commit>'
 
 ```bash
 node --check lib/index.js && node --check lib/client.js
-npm test                       # 84 项，node:test
+npm test                       # 94 项，node:test
 npm pack --dry-run             # 确认 locale/icon/docs/assets 都在包里
 ```
 
 部署后：
 
 - 打开 WebUI → 用量圆环弹出面板能看到「用量 / 余额 / 状态」；
-- ⚙ 设置 → 语音能看到「模型 / 音色 / 朗读 / 排查」四个子标签；
+- ⚙ 设置 → 语音能看到「模型 / 音色 / 朗读」三个子标签（排查在开发者标签里）；
+- 设置 → 关于显示版本/作者/许可，连点版本号 7 次解锁「开发者」标签；任一开发者选项启用时设置按钮显示「开发者模式」；
+- 配置文件 `devMode: false`（或 `DSH_API_BALANCE_DEV_MODE=0`）时开发者标签隐藏，连点版本号只提示被强制禁用；
 - 浏览器控制台无 pageerror；
 - 认证后 `GET /api/api-balance/voice-config` 返回 `ok: true`；
 - 插件管理器显示标题「用量环」、图标与三语描述。
