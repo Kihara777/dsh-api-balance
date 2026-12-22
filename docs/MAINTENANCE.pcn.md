@@ -4,6 +4,17 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-22T18:04:24+09:00
+
+**摘要**：feat(voice): model 選択 公式量化 variant 预设、按需 download 検証
+
+- 自訂 path 入力 削除：dropdown Breeze-TTS-2 公式 7 量化 variant 表示、URL/大小/sha256 内蔵；初回選択時 `~/.local/share/breeze-tts/models/` へ 後台 download、検証後 状態 file 書 breeze-tts 再起動、失敗時 rollback 與 `.part` 削除
+- `GET /voice-config` install 進捗 返、設定頁 download 率/再起動中 表示；四語 docs 同期；12 test suite 全過
+
+| 提交 | 説明 |
+|------|------|
+| `19cdad8` | feat(voice): 公式量化 variant 预设選択、按需 download 検証 |
+
 ## 2026-12-22T17:33:06+09:00
 
 **摘要**：feat(voice): Breeze 自訂 model/克隆音色、長文朗読 不完全 修復

@@ -4,6 +4,17 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T18:04:24+09:00
+
+**Summary**: feat(voice): preset official quantization variants with on-demand verified downloads
+
+- Removed custom path input: the dropdown lists Breeze-TTS-2's seven official quantization variants with built-in URLs/sizes/sha256. First selection downloads in the background to `~/.local/share/breeze-tts/models/`, verifies, writes state and restarts breeze-tts; failures roll back and remove the `.part` file
+- `GET /voice-config` reports install progress; settings show download percentage/restarting; docs updated in four languages; all 12 test suites pass
+
+| Commit | Description |
+|------|------|
+| `19cdad8` | feat(voice): official quantization variants with on-demand verified downloads |
+
 ## 2026-12-22T17:33:06+09:00
 
 **Summary**: feat(voice): custom Breeze model/cloned voice and complete long-reply playback
