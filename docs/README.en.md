@@ -83,6 +83,11 @@ Clicking the usage chart's 「Daily / Monthly」 toggle broadcasts the matching 
 - voice-pack library management (import multiple zips, switch the active pack by clicking rows, multi-select removal; each pack expands into an 「audition」 view to play all of its supported audio one by one; stored under `$DSH_HOME/api-balance-voicepack/`, shared by all devices)
 - a creator inside the 「Voice pack management」 sub-menu (browser recording or audio-file import, with a visual recording float window and sample texts; cross-language recording; package & download / compile & apply)
 
+#### Breeze model and cloned voice (2026-12-22)
+
+- **Model**: "Use default (NixOS declaration)" follows `services.dsh-voice.breeze.model`. "Custom model path" accepts a `.gguf` path (NixOS can preinstall quantization variants through `extraModelVersions` for the dropdown, or you can drop `.gguf` files into `~/.local/share/breeze-tts/models/`). Switching writes a state file and restarts the user-level `breeze-tts` service, affecting every speech consumer; failures roll back to the previous model.
+- **Voice**: "Use default voice (NixOS)" follows `services.dsh-voice.voiceId` (default `g41`, passed via `DSH_VOICE_ID`). "Custom clone voice" accepts a reference WAV and its exact transcript and activates immediately on save. Reference audio/text are stored only in `$DSH_HOME/api-balance-voice-clone.{wav,txt}` (0600), never in the Nix store; switching models keeps the clone voice, and you can switch back to the default at any time.
+
 > **SSRF protection for the custom TTS proxy**: the host proxy accepts only `http(s)` targets and rejects loopback / private / link-local / reserved addresses (including DNS resolution results) — `localhost`, `10.x`, `192.168.x`, `169.254.169.254` (cloud metadata), `*.internal` and the like all return 400. Forwardable custom request headers are limited to content-negotiation ones (`content-type` / `accept` / `accept-language` / `user-agent`).
 
 #### Voice pack format guide

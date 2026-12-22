@@ -83,6 +83,11 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 - 音声 pack library 管理（複数 zip import、行 click 使用 pack 切替、複数選択一括削除；各 pack 展開「音声試聴」——該 pack 対応全音声一条毎試聴可；`$DSH_HOME/api-balance-voicepack/` 保存全 device 共有）
 - 「音声 pack 管理」次級 menu 内作成器（瀏覽器録音或音声 file import、録音中可視化浮窗與 sample text 表示、言語跨録音可能、打包 download / compile 適用）
 
+#### Breeze model 與 clone 音色（2026-12-22）
+
+- **model**：「使用 default（NixOS 宣言）」従 `services.dsh-voice.breeze.model`；「自訂 model path」`.gguf` path 受付（NixOS `extraModelVersions` で複数量子化版 予装可能、dropdown 選択用；又 `.gguf` を `~/.local/share/breeze-tts/models/` 置可）。切替時 状態 file 書、user 級 `breeze-tts` 再起動、全音声出口 影響；失敗時 切替前 model 自動 rollback。
+- **音色**：「使用 default 音色（NixOS）」従 `services.dsh-voice.voiceId`（default `g41`、`DSH_VOICE_ID` 経由 插件 渡）；「自訂 clone 音色」参照 WAV 與逐字文本 upload、保存即時有効。参照音声/文本 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）のみ保存、Nix store 不入；model 切替 克隆音色 削除不、随意 default 戻可。
+
 > **自訂 TTS proxy 的 SSRF 防護**：host proxy 僅 `http(s)` target 受付、loopback / private / link-local / 予約 address（DNS 解決結果含）拒否——`localhost`、`10.x`、`192.168.x`、`169.254.169.254`（cloud metadata）、`*.internal` 等一律 400。転送可能 自訂 request header 内容 negotiation 系（`content-type` / `accept` / `accept-language` / `user-agent`）限定。
 
 #### 音声 pack 形式指南
