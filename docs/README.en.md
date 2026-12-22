@@ -13,7 +13,7 @@ API usage balance plugin (DeepSeek Harness) — adds a 「Usage / Balance」 tab
 |------|-----|
 | Type | DSH Host + Client plugin |
 | Package name | `@kihara777/dsh-api-balance` |
-| Version | `0.1.72` |
+| Version | `0.1.73` |
 | License | MITNC-1.0 |
 | Data sources | DeepSeek official `GET /user/balance` (API-key auth) + the platform console usage API (platform session token auth) |
 
@@ -75,10 +75,12 @@ DeepSeek's current peak/off-peak rule (official pricing footnote): **peak = Mon�
 
 ### Voice broadcast
 
-Clicking the usage chart's 「Daily / Monthly」 toggle broadcasts the matching view's voice usage (pack segments + TTS numbers), covering: in (uncached input), cache hit, out, and cost (currency) — matching the official usage page's itemization; broadcast language and voice follow the DSH UI language (zh / en). The 「⚙ Settings → Voice」 tab currently provides:
+Clicking the usage chart's 「Daily / Monthly」 toggle broadcasts the matching view's voice usage (pack segments + TTS numbers), covering: in (uncached input), cache hit, out, and cost (currency) — matching the official usage page's itemization; broadcast language and voice follow the DSH UI language (zh / en). The 「⚙ Settings → Voice」 tab is split into four sub-tabs:
 
-- speech on/off, auto-read at turn end, speaking rate, browser-voice fallback when Breeze is unreachable, diagnostics and service status
-- Breeze model and cloned voice (below)
+- **Model**: voice service status + Breeze model selection and quantization variant switching (below)
+- **Voice**: default voice / saved cloned voice / upload a WAV plus verbatim text to save a clone (below)
+- **Playback**: auto-broadcast, auto-read at turn end, speaking rate, browser-voice fallback when Breeze is unreachable
+- **Diagnostics**: pause read-aloud button injection, export debug info (DOM / console errors / plugin state)
 
 > The old TTS backend picker, browser voice selector, voice-pack library and creator are archived behind `LEGACY_VOICE_UI = false` and are not shown in settings; speech now uses the Breeze-only path. The related APIs and stored data remain.
 

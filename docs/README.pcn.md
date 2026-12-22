@@ -13,7 +13,7 @@ API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按
 |------|-----|
 | 類型 | DSH Host + Client 插件 |
 | package 名 | `@kihara777/dsh-api-balance` |
-| 版 | `0.1.72` |
+| 版 | `0.1.73` |
 | 許可 | MITNC-1.0 |
 | 數據來源 | DeepSeek 公式 `GET /user/balance`（API 鍵認証）+ platform 制御台用量 API（platform 会話 token 認証） |
 
@@ -75,10 +75,12 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 
 ### 音声放送
 
-使用量 chart「日別 / 月別」切替按鈕 click 時対応視図音声使用量放送（pack segment + TTS 數字連結）。内容：入（未命中輸入）、缓存命中、出、金額（幣種）——官方使用量頁分項基準一致。放送語言與音色 DSH 界面語言（zh / en）追従。「⚙ 設定 → 音声」標籤 現状 提供：
+使用量 chart「日別 / 月別」切替按鈕 click 時対応視図音声使用量放送（pack segment + TTS 數字連結）。内容：入（未命中輸入）、缓存命中、出、金額（幣種）——官方使用量頁分項基準一致。放送語言與音色 DSH 界面語言（zh / en）追従。「⚙ 設定 → 音声」標籤 内部 再分 4 子標籤：
 
-- 音声放送 switch、turn 終了時 自動朗読、朗読速度、Breeze 不到時 browser 音声 fallback、診断 区 與 service 状態
-- Breeze model 與 clone 音色（下記）
+- **model**：音声 service 状態 + Breeze model 選択 與 量化 variant 切替（下記）
+- **音声**：default 音声 / 保存済 clone 音声 / WAV 與 逐字 text upload 克隆保存（下記）
+- **朗読**：自動放送、turn 終了時 自動朗読、朗読速度、Breeze 不到時 browser 音声 fallback
+- **診断**：朗読 button 注入 一時停止、debug 情報 export（DOM / console error / plugin 状態）
 
 > 旧 TTS backend 選択、browser 音色選択、音声 pack library 與 作成器 入口 現在 `LEGACY_VOICE_UI = false` 帰档、設定頁 非表示；音声 Breeze 単一経路 統一、関連 API 與 保存 data 残存。
 
