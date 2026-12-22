@@ -4,6 +4,18 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-22T18:55:00+09:00
+
+**摘要**：監査 P1 修復 + 0.1.71 版/依存/test/docs 整合
+
+- `/tts` IPv4-mapped IPv6 遮断 與 重定向 禁止；browser scan 拡 userToken 精确候補 のみ 外送、true 検証 のみ 保存；tts-debug 会話本文 既定 mask；zip 解凍 上限 付；失敗理由 成功時 消去；接続 実際 可動 手動 paste flow 変更
+- 版 0.1.71、`dsh-credentials` host 0.3.0-rc.4 整合；`npm test` 與 GitHub Actions 追加；四語 docs 現行音声 UI/帰档旧入口 同期；80 test 全過
+
+| 提交 | 説明 |
+|------|------|
+| `06b09c9` | fix(audit): SSRF/候補外送/debug log/zip 上限/失敗理由 |
+| `d9e2360` | chore: 0.1.71 / 依存 0.3.0-rc.4 / npm test + CI；docs |
+
 ## 2026-12-22T18:20:00+09:00
 
 **摘要**：fix(voice): 公式 model .part download 中断再開 対応

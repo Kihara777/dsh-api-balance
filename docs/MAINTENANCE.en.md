@@ -4,6 +4,18 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T18:55:00+09:00
+
+**Summary**: audit P1 fixes + 0.1.71 version/dependency/test/docs alignment
+
+- `/tts` blocks IPv4-mapped IPv6 (hex/expanded) and redirects; browser scan sends only exact userToken candidates and accepts only true verification; tts-debug redacts conversation text by default; zip inflate is size-limited; failure reason clears on success; platform connect uses a working manual-paste flow
+- Version 0.1.71, `dsh-credentials` aligned with host 0.3.0-rc.4; adds `npm test` and GitHub Actions; four-language docs match current voice UI/archived legacy; 80 tests pass
+
+| Commit | Description |
+|------|------|
+| `06b09c9` | fix(audit): SSRF, candidate exfiltration, debug logging, zip limits, failure reason |
+| `d9e2360` | chore: version 0.1.71 / dependency 0.3.0-rc.4 / npm test + CI; docs |
+
 ## 2026-12-22T18:20:00+09:00
 
 **Summary**: fix(voice): resume .part downloads for official models
