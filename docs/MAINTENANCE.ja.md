@@ -4,6 +4,19 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2026-12-22T17:33:06+09:00
+
+**概要**：feat(voice): Breeze のカスタムモデル/クローン音声と長文読み上げの完全化
+
+- `/voice-config`（デフォルト/カスタム .gguf モデル、デフォルト/クローン音声）と `/voice-clone`（WAV + 逐字テキスト）を追加。モデル切替は状態ファイルを書いて user 級 breeze-tts を再起動し、失敗時は自動ロールバック。クローン素材は `$DSH_HOME`（0600）のみに保存
+- 読み上げは DSH 0.3 の `turn-tail` / `data-chat-group-part="response"` から現在 turn の全レスポンスを取得し、500/180/400 字と 2000 字の打ち切りを撤去。autoRead のオブジェクト誤用と未定義 `toSpeak` を修正
+- 陳腐化したテスト 3 件を修正し `test/breeze-voice.test.mjs` を追加。12 スイートすべて通過
+
+| コミット | 説明 |
+|------|------|
+| `62bdf88` | feat(voice): Breeze のカスタムモデル/クローン音声と長文読み上げの完全化 |
+| `4ce297c` | docs: Breeze モデル切替とクローン音声を記録（四語） |
+
 ## 2026-12-22T14:13:35+09:00
 
 **概要**：fix(server): query ルートに requestBody を宣言し、DSH 0.3 で残高/用量照会を復旧

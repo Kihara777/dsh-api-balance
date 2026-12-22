@@ -4,6 +4,19 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T17:33:06+09:00
+
+**Summary**: feat(voice): custom Breeze model/cloned voice and complete long-reply playback
+
+- Added `/voice-config` (default/custom .gguf model, default/cloned voice) and `/voice-clone` (WAV + exact transcript); model switches write a state file and restart user-level breeze-tts with automatic rollback; clone assets stay under `$DSH_HOME` (0600)
+- Read-aloud now reads every response row of the current turn via DSH 0.3 `turn-tail` / `data-chat-group-part="response"`, removing the 500/180/400-char and 2000-char caps; fixed autoRead object misuse and undefined `toSpeak`
+- Fixed 3 stale tests and added `test/breeze-voice.test.mjs`; all 12 suites pass
+
+| Commit | Description |
+|------|------|
+| `62bdf88` | feat(voice): custom Breeze model/cloned voice and complete long-reply playback |
+| `4ce297c` | docs: record Breeze model switching and cloned voice (four languages) |
+
 ## 2026-12-22T14:13:35+09:00
 
 **Summary**: fix(server): declare requestBody on the query route, restoring balance/usage under DSH 0.3

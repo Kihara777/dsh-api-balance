@@ -4,6 +4,19 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-22T17:33:06+09:00
+
+**摘要**：feat(voice): 自定义 Breeze 模型/克隆音色，并修复长回复朗读不完整
+
+- 新增 `/voice-config`（默认/自定义 .gguf 模型、默认/克隆音色）与 `/voice-clone`（WAV+逐字文本），模型切换通过状态文件重启 user 级 breeze-tts，失败自动回滚；克隆素材只存 `$DSH_HOME`（0600）
+- 朗读改按 DSH 0.3 `turn-tail` / `data-chat-group-part="response"` 取当前 turn 全部回复，移除 500/180/400 字与 2000 字截断；修复 autoRead 传错对象与未定义 `toSpeak`
+- 修复 3 个过期测试并新增 `test/breeze-voice.test.mjs`；12 套测试全过
+
+| 提交 | 说明 |
+|------|------|
+| `62bdf88` | feat(voice): 自定义 Breeze 模型/克隆音色，并修复长回复朗读不完整 |
+| `4ce297c` | docs: 记录 Breeze 模型切换与克隆音色（四语） |
+
 ## 2026-12-22T14:13:35+09:00
 
 **摘要**：fix(server): query 路由声明 requestBody，恢复 DSH 0.3 下的余额/用量查询
