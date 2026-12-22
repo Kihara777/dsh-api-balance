@@ -4,6 +4,17 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T20:10:00+09:00
+
+**Summary**: 0.1.72 — remaining hardcoded Chinese in visible voice settings moved to i18n
+
+- Auto-read/rate/fallback/diagnostics/export now use t("voice.*"); added 20 keys per language; zero non-comment CJK lines in visible voice settings; npm test 80 pass
+
+| Commit | Description |
+|------|------|
+| `7e69a84` | i18n(voice): visible voice settings moved to i18n |
+| `09caa4b` | release: 0.1.72 (voice settings i18n) |
+
 ## 2026-12-22T19:12:00+09:00
 
 **Summary**: fix(ui): current model label shows the active official quantization variant
