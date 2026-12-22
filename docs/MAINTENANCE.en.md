@@ -4,6 +4,20 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T04:05:00+09:00
+
+**Summary**: prepare next version 0.3.0-rc.4.1 (peerDependencies, unreachable-Breeze hint)
+
+- Moved `@deepseek-ai/dsh-credentials` from `dependencies` to `peerDependencies ^0.3.0-rc.4` + `devDependencies 0.3.0-rc.4` (official DSH shared-instance convention); lock now records engines `^0.3.0-rc.4`; release-metadata test asserts peer/dev/files.
+- When read-aloud gets `breeze-unreachable`, the toast now gives an actionable hint (install local Breeze or enable browser fallback); added `speech.breezeUnreachableHint` in all three languages (355 keys).
+- Bumped version to `0.3.0-rc.4.1` (fix release for current DSH 0.3.0-rc.4); README/AGENTS/four-language docs versions, install commands and release branch/tag references synced.
+- Verification: `npm test` 89 pass; local tarball installed via pnpm in an isolated DSH_HOME, `--dump-config` shows the plugin layer (pnpm still reports a missing peer, which DSH supplies at runtime in profiles — expected); `npm pack` 22 files, 327.1 kB.
+- Pending: npm/GitHub Release not published yet (needs decision + 2FA); after publishing, update NixKits stable wrapper to npm 0.3.0-rc.4.1.
+
+| Commit | Description |
+|------|------|
+| `ab4b2c9` | fix(release): prepare next version 0.3.0-rc.4.1 |
+
 ## 2026-12-23T00:15:00+09:00
 
 **Summary**: fail fast when the managed Breeze child cannot start

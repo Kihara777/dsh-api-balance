@@ -4,6 +4,20 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T04:05:00+09:00
+
+**摘要**：次版 0.3.0-rc.4.1 準備（peerDependencies、Breeze 不到 hint）
+
+- `@deepseek-ai/dsh-credentials` `dependencies` → `peerDependencies ^0.3.0-rc.4` + `devDependencies 0.3.0-rc.4` 移行（DSH 公式 共有 instance 規約）；lock engines `^0.3.0-rc.4` 同期；release-metadata test peer/dev/files 検査。
+- 朗読 `breeze-unreachable` 時 toast 操作可能 hint 変更（本地 Breeze install 或 browser fallback 有効化）；三語 `speech.breezeUnreachableHint` 追加（355 key）。
+- 版 `0.3.0-rc.4.1`（現行 DSH 0.3.0-rc.4 向 修正版）更新；README/AGENTS/四語 docs 版・install command・release 分岐/tag 参照 同期。
+- 検証：`npm test` 89 項全過；隔離 DSH_HOME ローカル tarball pnpm 導入成功、`--dump-config` plugin layer 確認（pnpm peer 欠如 警告、DSH profile 宿主提供 想定内）；`npm pack` 22 file 327.1 kB。
+- 未了：npm/GitHub Release 未発行（判断後 2FA 実施）；発行後 NixKits 安定版 wrapper npm 0.3.0-rc.4.1 更新。
+
+| 提交 | 説明 |
+|------|------|
+| `ab4b2c9` | fix(release): 次版 0.3.0-rc.4.1 準備 |
+
 ## 2026-12-23T00:15:00+09:00
 
 **摘要**：管理下 Breeze 子 process 起動失敗 即時 上報

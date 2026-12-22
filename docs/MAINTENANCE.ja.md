@@ -4,6 +4,20 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2026-12-23T04:05:00+09:00
+
+**概要**：次バージョン 0.3.0-rc.4.1 の準備（peerDependencies、Breeze 不到ヒント）
+
+- `@deepseek-ai/dsh-credentials` を `dependencies` から `peerDependencies ^0.3.0-rc.4` + `devDependencies 0.3.0-rc.4` へ移行（DSH 公式の共有インスタンス規約）；lock の engines を `^0.3.0-rc.4` に同期；release-metadata test が peer/dev/files を検査。
+- 朗読が `breeze-unreachable` のとき、トーストを操作可能なヒントに変更（ローカル Breeze をインストールするかブラウザフォールバックを有効化）；三言語に `speech.breezeUnreachableHint` を追加（355 キー）。
+- バージョンを `0.3.0-rc.4.1`（現行 DSH 0.3.0-rc.4 向け修正版）へ更新；README/AGENTS/四言語 docs の版・インストールコマンド・release 分岐/tag 参照を同期。
+- 検証：`npm test` 89 項全通過；隔離 DSH_HOME でローカル tarball を pnpm 導入成功、`--dump-config` にプラグイン層を確認（pnpm は peer 欠如を警告するが DSH profile では宿主が提供するため想定内）；`npm pack` 22 ファイル 327.1 kB。
+- 未了：npm/GitHub Release は未発行（判断後に 2FA で実施）；発行後 NixKits 安定版ラッパーを npm 0.3.0-rc.4.1 に更新。
+
+| コミット | 説明 |
+|------|------|
+| `ab4b2c9` | fix(release): 次バージョン 0.3.0-rc.4.1 の準備 |
+
 ## 2026-12-23T00:15:00+09:00
 
 **概要**：管理下 Breeze 子プロセスの起動失敗を即時報告
