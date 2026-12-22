@@ -4,6 +4,18 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T06:30:00+09:00
+
+**摘要**：概要頁 簡素化 與 三語 screenshot 更新
+
+- 概要頁 重複「用量環 概要」標題・package 名・説明・homepage（repo 同一）削除；license `MITNC-1.0` 表示；保留 版（連打可）・作者・repo・license・DSH 互換・設定 file・開発者 状態・更新 button。
+- 四語 docs/README/AGENTS 同期；headless `about-zh/en/ja.png` 再撮影（mock data・単色背景）；`npm test` 94 項全過。
+
+| 提交 | 説明 |
+|------|------|
+| `73a1216` | fix(settings): 概要頁 簡素化（重複 title/package/説明/homepage 削除） |
+| `d1c7dd9` | docs: 簡素化後 概要 screenshot 更新 |
+
 ## 2026-12-23T05:45:00+09:00
 
 **摘要**：概要 標籤、Android 式 開発者 mode、界面 debug、文書 icon 與 三語 screenshot

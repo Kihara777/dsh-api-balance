@@ -4,6 +4,18 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T06:30:00+09:00
+
+**Summary**: simplify About page and refresh trilingual screenshots
+
+- About page drops the duplicate “About Usage ring” heading, package name, description and Homepage (same repo as Repository); license now shows `MITNC-1.0`; keeps version (tappable), author, repository, license, DSH compatibility, config file, developer status and Refresh.
+- Four-language docs/README/AGENTS synced; headless recaptured `about-zh/en/ja.png` (mocked data, solid background); `npm test` 94 pass.
+
+| Commit | Description |
+|------|------|
+| `73a1216` | fix(settings): simplify About page (remove duplicate title/package/description/homepage) |
+| `d1c7dd9` | docs: refresh simplified About screenshots |
+
 ## 2026-12-23T05:45:00+09:00
 
 **Summary**: About tab, Android-style developer mode, UI debugging, docs icon and trilingual screenshots
