@@ -4,6 +4,21 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-23T05:45:00+09:00
+
+**摘要**：About 标签、Android 式开发者模式、界面调试与文档图标/三语截图
+
+- 设置页新增「关于」标签：包名、版本、作者、简介、主页、仓库、许可、DSH 兼容、配置文件、开发者模式状态；连续点击版本号 7 次（2 秒内）解锁隐藏的「开发者」标签（Android 式）。
+- 语音「排查」子标签迁入开发者菜单：排查（暂停注入探针、导出调试信息、重置开发者选项）+ 界面（强制高峰/低谷计费、强制余额/用量有效或失效并显示调试数字、界面调试信息与 HUD、脱敏浏览器登录扫描报告）。任一开发者选项启用时设置按钮显示「开发者模式」。
+- 强制禁用：配置文件 `devMode: false`（NixKits `services.dsh-voice.devMode = false` 声明式写入）或 `DSH_API_BALANCE_DEV_MODE=0`；禁用时开发者标签隐藏、连击版本号只提示。新增 `/api/api-balance/debug`（版本/配置/脱敏扫描报告，不含令牌）。
+- 文档：README 与四语文档顶部展示插件图标；新增 zh/en/ja 界面截图（panel/voice/about，共 9 张，headless 实测），README/AGENTS/四语文档补 About/开发者模式与配置 schema；文案 421 条。
+- 测试：新增 `test/about-developer.test.mjs`；`npm test` 94 项全过；真机 headless 验证 About、7 连击、强制峰谷/有效失效/调试数字/HUD、按钮标签、配置强制禁用与提示；`/debug` 探针验证版本、devMode 强制禁用与脱敏；`npm pack` 31 文件 1.2 MB。
+
+| 提交 | 说明 |
+|------|------|
+| `99d17b9` | feat(settings): About 标签、Android 式开发者模式与界面调试 |
+| `f27a718` | docs: 插件图标、三语界面截图与 About/开发者模式说明 |
+
 ## 2026-12-23T04:52:00+09:00
 
 **摘要**：README/四语文档顶部添加 Awesome DSH Plugin 与 npm 版本徽章

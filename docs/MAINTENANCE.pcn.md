@@ -4,6 +4,21 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T05:45:00+09:00
+
+**摘要**：概要 標籤、Android 式 開発者 mode、界面 debug、文書 icon 與 三語 screenshot
+
+- 設定 追加「概要」標籤（package、版、作者、説明、homepage、repo、license、DSH 互換、設定 file、開発者 状態）。版本号 2 秒内 7 回 click、隠 開発者 標籤 解放。
+- 音声「診断」子標籤 開発者 menu 移転：診断（注入探針 一時停止、debug 情報 export、開発者 option reset）與 界面（ピーク/オフピーク 強制、残高/使用量 有効・無効 強制 與 debug 数値、界面 debug 情報 與 HUD、脱敏 browser login scan report）。何れ 開発者 option 有効時、設定 button「開発者モード」表示。
+- 強制無効：設定 `devMode: false`（NixKits `services.dsh-voice.devMode = false`）或 `DSH_API_BALANCE_DEV_MODE=0`；無効時 開発者 標籤 非表示、版本号 連打 只 無効 旨 表示。追加 `/api/api-balance/debug`（版/設定/脱敏 scan、token 不含）。
+- 文書：README 與 四語 docs 上部 plugin icon 表示、zh/en/ja 界面 screenshot（panel/voice/about、計 9 枚、headless 実測）追加。README/AGENTS/docs 概要/開発者 mode 與 設定 schema 追記。辞書 421 key。
+- 検証：新規 `test/about-developer.test.mjs`；`npm test` 94 項全過；headless 概要・7 連打・強制 peak/有効無効/debug 数値/HUD・button 表示・設定強制無効 與 hint 確認；debug 探針 版・devMode 強制無効・脱敏 確認；`npm pack` 31 file 1.2 MB。
+
+| 提交 | 説明 |
+|------|------|
+| `99d17b9` | feat(settings): 概要 標籤、Android 式 開発者 mode 與 界面 debug |
+| `f27a718` | docs: plugin icon、三語 screenshot、概要/開発者 mode 文書 |
+
 ## 2026-12-23T04:52:00+09:00
 
 **摘要**：README・四語 docs 上部 Awesome DSH Plugin 與 npm 版 badge 追加

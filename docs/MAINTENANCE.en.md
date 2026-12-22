@@ -4,6 +4,21 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T05:45:00+09:00
+
+**Summary**: About tab, Android-style developer mode, UI debugging, docs icon and trilingual screenshots
+
+- Settings gains an About tab (package, version, author, description, homepage, repository, license, DSH compatibility, config file, developer status). Tap the version 7 times within 2 seconds to unlock the hidden Developer tab.
+- The voice Diagnostics sub-tab moved into the Developer menu: Debug (pause-injection probe, export debug info, reset developer options) and UI (force peak/off-peak pricing; force balance/usage valid/invalid with debug numbers; UI debug info and HUD; redacted browser login scan report). The settings button reads “Developer mode” whenever any developer option is active.
+- Force disable via config `devMode: false` (NixKits `services.dsh-voice.devMode = false`) or `DSH_API_BALANCE_DEV_MODE=0`; Developer tab hides and version taps only show the disabled hint. Added `/api/api-balance/debug` (version/config/redacted scan report, never tokens).
+- Docs: README + four-language docs show the plugin icon and zh/en/ja screenshots (panel/voice/about, 9 images, captured live with headless); README/AGENTS/docs document About/developer mode and config schema; 421 dictionary keys.
+- Tests: new `test/about-developer.test.mjs`; `npm test` 94 pass; headless verification of About, 7 taps, forced peak/valid-invalid/debug numbers/HUD, button label, forced disable + hint; debug probe verified version, devMode force-disable and redaction; `npm pack` 31 files, 1.2 MB.
+
+| Commit | Description |
+|------|------|
+| `99d17b9` | feat(settings): About tab, Android-style developer mode and UI debugging |
+| `f27a718` | docs: plugin icon, trilingual screenshots and About/developer mode docs |
+
 ## 2026-12-23T04:52:00+09:00
 
 **Summary**: add Awesome DSH Plugin and npm version badges to README and four-language docs
