@@ -112,7 +112,7 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 
 ### 概要 與 開発者 mode
 
-- **概要**：設定 第 3 標籤 包名・版・作者・説明・homepage・repo・license・DSH 互換範囲・設定 file・開発者 mode 状態 表示。版本号 7 回連続 click（2 秒内、Android 式）隠 開発者 標籤 解放。
+- **概要**：設定 第 3 標籤 版・作者・repo・license・DSH 互換範囲・設定 file・開発者 mode 状態 表示。版本号 7 回連続 click（2 秒内、Android 式）隠 開発者 標籤 解放。
 - **開発者 menu**：内側標籤「診断」（旧音声診断：朗読 button 注入 一時停止、DOM / console / plugin 状態 debug 情報 export、開発者 option reset）與「界面」（ピーク / オフピーク 強制、残高 / 使用量 有効・無効 強制 與 debug 数値、界面 debug 情報 與 HUD、button 切替；脱敏 browser login scan 状態：件数・path label・所要時間・階層 のみ、token 値 含 不）。
 - **button 表示**：何れ 開発者 option 有効時、設定 button 文字「⚙ 設定」→「開発者モード」変更。option 此 browser localStorage 只 保存。
 - **強制無効**：設定 file `"devMode": false`（NixKits `services.dsh-voice.devMode = false` 宣言的 書込）或 `DSH_API_BALANCE_DEV_MODE=0` 設定時、開発者 標籤 非表示・option 無効、版本号 連打 時 強制無効 旨 只 表示。
