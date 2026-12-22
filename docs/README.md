@@ -83,7 +83,7 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 
 #### Breeze 模型与克隆音色（2026-12-22）
 
-- **模型**：默认选项使用当前部署的默认模型（NixOS 为 `services.dsh-voice.breeze.model`；插件托管为 `q8_0`）；其余选项是 Breeze-TTS-2 官方仓库的量化分支（`f16` / `q8_0` / `q8_0-dd2` / `q8_0-dd4` / `q6_k` / `q4_k` / `q4_k-dd2`），官方下载地址与 sha256 已内置，用户只选分支、不填路径。首次选择会下载并校验到 `~/.local/share/breeze-tts/models/`（支持断点续传）；外部服务模式写状态文件并重启 user 级 `breeze-tts`，插件托管模式直接重启托管的子进程（界面显示下载进度/重启中）；失败回滚到切换前的模型，不留下半截文件。
+- **模型**：默认选项使用当前部署的默认模型（NixOS 为 `services.dsh-voice.breeze.model`；插件托管为 `q8_0`）；其余选项是 Breeze-TTS-2 官方仓库的量化分支（`f16` / `q8_0` / `q8_0-dd2` / `q8_0-dd4` / `q6_k` / `q4_k` / `q4_k-dd2`），官方下载地址与 sha256 已内置，用户只选分支、不填路径。模型切换界面只在插件内置托管模式下提供：首次选择会下载并校验到 `~/.local/share/breeze-tts/models/`（支持断点续传）并重启托管的子进程（界面显示下载进度/重启中），失败回滚到切换前的模型且不留下半截文件；外部服务模式下模型由配置文件/NixOS 决定（见下）。
 - **音色**：未设置 `DSH_VOICE_ID` 时默认省略请求里的 `voice`，由 Breeze 做 voice design（上游说明每次会略有变化；可用 `DSH_VOICE_INSTRUCTION` 指定声线描述）；NixOS 的 `DSH_VOICE_ID=g41` 是私有保存音色，不随插件分发；非 NixOS 用户可设置自己的保存音色名。**自定义克隆音色**上传参考 WAV 与逐字文本，保存后立即生效（跨请求稳定）。参考音频/文本只保存在 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）；切换模型不会删除克隆音色。
 
 #### Breeze 服务与托管（2026-12-22）
@@ -91,6 +91,9 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 语音能力需要一个本地 Breeze-TTS-2 服务（提供兼容的 `/v1/audio/speech`）：
 
 - **NixOS**：由 NixKits 的 `services.dsh-voice` 提供；环境变量 `DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` 指向它。
+- **配置文件（兼容层）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`，`DSH_API_BALANCE_CONFIG` 可覆盖，权限建议 600）保存 Breeze 连接默认值：`source`（NixOS 声明式为 `"nixos"`）与 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。优先级：环境变量 > 配置文件 > 内置默认。NixKits `services.dsh-voice` 会声明式生成该文件（同时保留 env 兼容）；普通 Linux 用户可手写同一份。
+- **模式与配置**：只有插件内置托管模式显示 Breeze 安装 / 启停 / 模型切换；外部服务（NixOS 或配置文件 / 环境变量指向）只显示语音服务状态、朗读与克隆音色，不提供模型切换（模型默认由配置文件 / NixOS 决定）。停用内置并配置外部服务即可切换风味。
+- **智能体提示词**：非 Linux 或非 NixOS、未启用内置 Breeze 且不是 NixOS 声明式配置时，设置页「模型」显示可复制的智能体提示词，指导编码智能体安装 / 连接外部 Breeze 并写入配置文件（含 schema、校验与许可提醒）。
 - **非 NixOS Linux x64**：没有这些外部环境变量时，设置页「模型」显示「本地 Breeze（插件托管）」。点「下载并启用本地 Breeze（同意权重许可）」后，插件下载并校验官方 v0.1.7 `linux-x64-vulkan` 运行时（约 72 MB）与 `q8_0` 模型（约 3.6 GB）到 `~/.local/share/breeze-tts/`，以子进程运行 `breeze-server`，只绑定 `127.0.0.1`（默认 8605，被占则自动找空闲端口），并提供启动 / 停用 / 重启与模型切换；DSH 退出时通过 effect 清理停止子进程。前置：glibc ≥ 2.35、支持 AVX2 的 x86_64 CPU、Vulkan loader（`libvulkan1`，无 GPU 时可回落 CPU，但很慢）。
 - **不支持托管**：NixOS（请用 `services.dsh-voice` 或设置外部 `DSH_VOICE_ENDPOINT`）；macOS / ARM 无上游预编译；Windows 有上游 x64 zip，但当前未自动托管，可手动运行 `breeze-server` 并设置 `DSH_VOICE_ENDPOINT`（模型切换不可用）。
 - **许可**：运行时源码 Apache 2.0（MP3 编码器 LGPL 2.0）；模型权重是 **BreezeBlue Research and Non-Commercial License**（非商用）。插件/仓库不打包、不重分发权重，只从官方 GitHub / HuggingFace 地址下载并校验 sha256；参考音频需自行确认同意。

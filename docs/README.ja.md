@@ -83,7 +83,7 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 
 #### Breeze モデルとクローン音声（2026-12-22）
 
-- **モデル**：デフォルトは現在のデプロイの既定モデル（NixOS は `services.dsh-voice.breeze.model`、プラグイン管理は `q8_0`）。その他の選択肢は Breeze-TTS-2 公式リポジトリの量子化バリアント（`f16` / `q8_0` / `q8_0-dd2` / `q8_0-dd4` / `q6_k` / `q4_k` / `q4_k-dd2`）で、公式ダウンロード URL と sha256 を内蔵しているため、ユーザーはパスを入力せずバリアントを選ぶだけ。初回選択時は `~/.local/share/breeze-tts/models/` へダウンロード・検証し（レジューム対応）、外部サービスモードは状態ファイルを書いて user 級 `breeze-tts` を再起動、プラグイン管理モードは管理下の子プロセスを再起動する（UI は進捗/再起動中を表示）。失敗時は切り替え前のモデルに戻り、中途半端なファイルも残さない。
+- **モデル**：デフォルトは現在のデプロイの既定モデル（NixOS は `services.dsh-voice.breeze.model`、プラグイン管理は `q8_0`）。その他の選択肢は Breeze-TTS-2 公式リポジトリの量子化バリアント（`f16` / `q8_0` / `q8_0-dd2` / `q8_0-dd4` / `q6_k` / `q4_k` / `q4_k-dd2`）で、公式ダウンロード URL と sha256 を内蔵しているため、ユーザーはパスを入力せずバリアントを選ぶだけ。モデル切替 UI はプラグイン管理（組み込み）モードだけで提供する：初回選択時は `~/.local/share/breeze-tts/models/` へダウンロード・検証し（レジューム対応）、管理下の子プロセスを再起動する（UI は進捗/再起動中を表示）。失敗時は切り替え前のモデルに戻り、中途半端なファイルも残さない。外部サービスモードではモデルは設定ファイル / NixOS が決める（下記）。
 - **声**：`DSH_VOICE_ID` 未設定時はリクエストの `voice` を省略し、Breeze の voice design を使う（上流の説明では呼び出しごとに少し変化する。`DSH_VOICE_INSTRUCTION` で声の説明を指定可能）。NixOS の `DSH_VOICE_ID=g41` は非公開の保存音色で、プラグインには同梱されない。非 NixOS ユーザーは自分の保存音色 ID を設定できる。**カスタムクローン音声**は参照 WAV と逐字テキストをアップロードし、保存すると即有効（リクエスト間で安定）。参照音声/テキストは `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）のみに保存し、モデル切替でもクローン音声は消えない。
 
 #### Breeze サービスとプラグイン管理（2026-12-22）
@@ -91,6 +91,9 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 音声にはローカル Breeze-TTS-2 サービス（互換 `/v1/audio/speech`）が必要です：
 
 - **NixOS**：NixKits の `services.dsh-voice` が提供。`DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` がそれを指す。
+- **設定ファイル（互換層）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`、`DSH_API_BALANCE_CONFIG` で上書き可能、権限 600 推奨）に Breeze 接続の既定値 `source`（NixOS 宣言設定は `"nixos"`）と `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}` を書く。優先順位：環境変数 > 設定ファイル > 組み込み既定。NixKits `services.dsh-voice` はこのファイルを宣言的に生成し（env 互換も維持）、通常の Linux ユーザーは同じスキーマを手書きできる。
+- **モード**：Breeze のインストール / 起動停止 / モデル切替を表示するのはプラグイン管理（組み込み）モードだけ。外部サービス（NixOS または設定ファイル / 環境変数の endpoint）では音声サービス状態・朗読・クローン音色だけを表示し、モデル切替は出さない（モデル既定は設定ファイル / NixOS が決める）。組み込みを無効化し外部サービスを設定すればフレーバーを切り替えられる。
+- **エージェント向けプロンプト**：非 Linux または非 NixOS で、組み込み Breeze が無効かつ NixOS 宣言設定でない場合、設定の「モデル」タブにコピー可能なエージェント向けプロンプトを表示する。外部 Breeze のインストール / 接続と設定ファイル作成（スキーマ・検証・ライセンス注意を含む）を案内する。
 - **その他の Linux x64**：上記環境変数がない場合、設定 → 音声 → モデルに「ローカル Breeze（プラグイン管理）」が表示される。「ローカル Breeze をダウンロードして有効化（ライセンス同意）」を押すと、公式 v0.1.7 `linux-x64-vulkan` ランタイム（約 72 MB）と `q8_0` モデル（約 3.6 GB）を `~/.local/share/breeze-tts/` へダウンロード・検証し、`breeze-server` を子プロセスとして `127.0.0.1` のみにバインドして起動（既定 8605、使用中なら空きポートを自動選択）。起動 / 無効化 / 再起動 / モデル切替を提供し、DSH 終了時は effect 清理で子プロセスを止める。必要条件：glibc ≥ 2.35、AVX2 対応 x86_64 CPU、Vulkan loader（`libvulkan1`、GPU なしでは CPU にフォールバックするが非常に遅い）。
 - **非対応**：NixOS（`services.dsh-voice` または外部 `DSH_VOICE_ENDPOINT` を使用）；macOS / ARM は上流にプリビルドなし；Windows は上流 x64 zip があるが自動管理は未対応。手動で `breeze-server` を起動し `DSH_VOICE_ENDPOINT` を設定（モデル切替は無効）。
 - **ライセンス**：ランタイムのソースは Apache 2.0（MP3 エンコーダは LGPL 2.0）；モデル重みは **BreezeBlue Research and Non-Commercial License**（非商用）。プラグイン/リポジトリは重みを同梱・再配布せず、公式 GitHub / HuggingFace からダウンロードして sha256 を検証する。参照音声の同意は利用者責任。
