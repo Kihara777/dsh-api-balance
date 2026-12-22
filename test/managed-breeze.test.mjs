@@ -107,3 +107,34 @@ test('托管 Breeze：服务端动作、voice design、客户端文案与无同�
   assert.ok(client.includes('managedAction: action'))
   assert.ok(!client.includes('utter.lang = "zh-CN";'), '浏览器回落语言不应硬编码')
 })
+
+test('托管 Breeze：无法执行的运行时应快速失败，而不是等健康超时', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'breeze-badbin-'))
+  const bad = join(root, 'bad-breeze-server')
+  writeFileSync(bad, 'not executable\n', { mode: 0o644 })
+  const dshHome = join(root, 'dsh')
+  mkdirSync(dshHome, { recursive: true })
+  const manager = createBreezeRuntime({
+    dataDir: join(root, 'data'),
+    dshHome,
+    binaryOverride: bad,
+    modelPathFor: () => bad,
+    checkEnvironment: false,
+    autoRestart: false,
+    healthTimeoutMs: 5000,
+    platform: 'linux',
+    arch: 'x64',
+    nixos: false,
+  })
+  try {
+    manager.writeConfig({ enabled: true, model: 'default', port: 18606 })
+    const started = Date.now()
+    await assert.rejects(manager.start(), (error) => error.code === 'managedStartFailed')
+    assert.ok(Date.now() - started < 2000, '启动失败应立即上报，不应等 5 秒健康超时')
+    assert.equal(manager.status().state, 'error')
+    assert.equal(manager.status().errorCode, 'managedStartFailed')
+  } finally {
+    try { await manager.stop({ disable: false }) } catch { /* ignore */ }
+    rmSync(root, { recursive: true, force: true })
+  }
+})
