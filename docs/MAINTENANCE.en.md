@@ -4,6 +4,16 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T19:12:00+09:00
+
+**Summary**: fix(ui): current model label shows the active official quantization variant
+
+- Live click test on q4_k-dd2 switched the server but the settings page still said "Default"; activeModelLabel now handles variant mode and shows activeVariantId/activeLabel; npm test 80 pass
+
+| Commit | Description |
+|------|------|
+| `6c1a9d6` | fix(ui): current model label shows the active official quantization variant |
+
 ## 2026-12-22T18:55:00+09:00
 
 **Summary**: audit P1 fixes + 0.1.71 version/dependency/test/docs alignment

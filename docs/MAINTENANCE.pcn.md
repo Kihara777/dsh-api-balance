@@ -4,6 +4,16 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-22T19:12:00+09:00
+
+**摘要**：fix(ui): 現在 model label 有効 公式量化 variant 表示
+
+- 実画面 q4_k-dd2 選択後 server 切替済 設定頁 仍「default」表示；activeModelLabel 補 variant 分岐、activeVariantId/activeLabel 表示；npm test 80 項全過
+
+| 提交 | 説明 |
+|------|------|
+| `6c1a9d6` | fix(ui): 現在 model label 有効 公式量化 variant 表示 |
+
 ## 2026-12-22T18:55:00+09:00
 
 **摘要**：監査 P1 修復 + 0.1.71 版/依存/test/docs 整合
