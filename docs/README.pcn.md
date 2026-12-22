@@ -13,7 +13,7 @@ API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按
 |------|-----|
 | 類型 | DSH Host + Client 插件 |
 | package 名 | `@kihara777/dsh-api-balance` |
-| 版 | `0.1.74` |
+| 版 | `0.1.75` |
 | 許可 | MITNC-1.0 |
 | 數據來源 | DeepSeek 公式 `GET /user/balance`（API 鍵認証）+ platform 制御台用量 API（platform 会話 token 認証） |
 
