@@ -4,6 +4,17 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T18:20:00+09:00
+
+**Summary**: fix(voice): resume .part downloads for official models
+
+- Observed DSH restarts leave a `.part` during download; keep the prefix, hash it, and continue via HTTP Range; delete `.part` only when complete but checksum-invalid
+- Criteria: `node test/breeze-voice.test.mjs` passes; resume verification recorded post-deploy
+
+| Commit | Description |
+|------|------|
+| `5801f08` | fix(voice): resume .part downloads for official models |
+
 ## 2026-12-22T18:04:24+09:00
 
 **Summary**: feat(voice): preset official quantization variants with on-demand verified downloads

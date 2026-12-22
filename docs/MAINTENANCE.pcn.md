@@ -4,6 +4,17 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-22T18:20:00+09:00
+
+**摘要**：fix(voice): 公式 model .part download 中断再開 対応
+
+- DSH 再起動 .part 残留 実測；先頭 保持 sha256 計算、HTTP Range 残 bytes 続得；完全 検証失敗 .part のみ削除
+- 判据：`node test/breeze-voice.test.mjs` 過；再開実測 配備後 記録
+
+| 提交 | 説明 |
+|------|------|
+| `5801f08` | fix(voice): 公式 model .part download 中断再開 対応 |
+
 ## 2026-12-22T18:04:24+09:00
 
 **摘要**：feat(voice): model 選択 公式量化 variant 预设、按需 download 検証
