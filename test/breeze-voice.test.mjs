@@ -31,6 +31,12 @@ test('语音设置里有默认/自定义模型与克隆音色 UI', () => {
     'voice.useSavedClone',
     'voice.cloneSave',
     'voice.cloneRemove',
+    'voice.autoReadLabel',
+    'voice.autoReadHint',
+    'voice.speedLabel',
+    'voice.fallbackLabel',
+    'voice.diagnosticsLabel',
+    'voice.exportDebug',
   ]) {
     const count = (client.match(new RegExp(`"${key}":`, 'g')) ?? []).length
     assert.equal(count, 3, `${key} 应在 zh/en/ja 各有一条`)
