@@ -4,6 +4,16 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-22T21:12:00+09:00
+
+**Summary**: 0.1.76 — rename inner voice tab in English/Japanese to avoid duplicate label with outer Voice tab
+
+- Live Japanese UI had both outer and inner tab labeled 音声; en Voice -> Voice/Clone, ja 音声 -> 音色 (matches panel title); npm test 84 pass
+
+| Commit | Description |
+|------|------|
+| `906da18` | fix(i18n): rename inner voice tab to avoid duplicate label |
+
 ## 2026-12-22T21:05:00+09:00
 
 **Summary**: 0.1.75 — fix serverErrorText top-level code and tr shadowed by table row variable
