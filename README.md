@@ -80,11 +80,11 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 - **插件内置托管（非 NixOS Linux x64）**：安装插件后，在「⚙ 设置 → 语音 → 模型」点「下载并启用本地 Breeze（同意权重许可）」。插件会下载并校验官方 v0.1.7 运行时（约 72 MB）与 `q8_0` 模型（约 3.6 GB），在 `~/.local/share/breeze-tts` 下以子进程方式启动，只监听回环地址；可随时启动 / 停用 / 重启 / 切换模型。
 - **配置文件（通用）**：`~/.config/dsh-api-balance/config.json`（遵循 `XDG_CONFIG_HOME`，`DSH_API_BALANCE_CONFIG` 可覆盖）保存 Breeze 连接默认值，字段为 `source`（可选）、`devMode`（`false` 强制禁用开发者模式）与 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。优先级：环境变量 > 配置文件 > 内置默认。NixKits 声明式生成的也是这份文件，非 NixOS 可手写同一份。
 - **模式**：插件内置 Breeze 才显示完整 Breeze 配置（安装 / 启停 / 模型切换）；配置文件 / 环境变量指向的外部服务只显示语音服务状态、朗读与克隆音色，模型默认由配置决定。切换风味 = 启用内置 Breeze，或停用它并配置外部服务。
-- **智能体提示词**：未启用内置 Breeze 且不是 NixKits 声明式生成配置时，设置页「模型」提供可复制的智能体提示词，让编码智能体帮忙安装/连接外部 Breeze 并写好配置文件。
+- **智能体提示词**：未启用内置 Breeze 且不是 NixKits 声明式生成配置时，设置页「模型」提供可复制的智能体提示词，让编码智能体帮忙安装/连接外部 Breeze 并写好配置文件；三语全文也可直接复制自 [docs/AGENT_PROMPT.md](docs/AGENT_PROMPT.md)。
 - **许可**：模型权重适用 BreezeBlue Research and Non-Commercial License（非商用），插件不打包权重；参考音频请自备并取得相关方同意。
 - **其他平台**：macOS / ARM 没有上游预编译；Windows 可手动运行上游 Breeze 并设置 `DSH_VOICE_ENDPOINT`。没有 Breeze 时用量、余额与状态页照常工作，朗读可在设置里开启浏览器语音回落。
 
-- **托管路径验证（2026-12-23）**：在 Debian 12 容器（非 NixOS Linux x64）完成真实下载→启动→MP3 合成的端到端验证（CPU 后端）；记录见 [docs/breeze-managed-validation.md](docs/breeze-managed-validation.md)。
+- **托管路径验证（2026-12-23）**：在 Debian 12 容器（非 NixOS Linux x64）完成真实下载→启动→MP3 合成的端到端验证（CPU 回退后端）；并在 Debian sid 容器（Mesa 26.3.2，透传 `/dev/dri` + `/dev/kfd`）补验 **Vulkan0** 后端（首块 143 ms、MP3 合成 200/18480 字节）；记录见 [docs/breeze-managed-validation.md](docs/breeze-managed-validation.md)。
 
 ## 功能
 

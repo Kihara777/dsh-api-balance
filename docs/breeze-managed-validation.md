@@ -1,8 +1,8 @@
 # 插件托管 Breeze 运行时 — 非 NixOS Linux x64 验证记录
 
 - **日期**：2026-12-23（JST）
-- **目的**：验证 `lib/breeze-runtime.js` 的托管路径（下载运行时 → 校验 → 启动 → 健康检查 → MP3 合成 → 停止）在非 NixOS Linux x64 环境可用，作为 0.3.0-rc.4.1 及后续 0.3.0-rc.4.2 修订的发布前验证。
-- **结论**：**通过（CPU 后端）**
+- **目的**：验证 `lib/breeze-runtime.js` 的托管路径（下载运行时 → 校验 → 启动 → 健康检查 → MP3 合成 → 停止）在非 NixOS Linux x64 环境可用，作为 0.3.0-rc.4.1 及后续 0.3.0-rc.4.2 修订的发布前验证；并补验 GPU/Vulkan 后端。
+- **结论**：**通过（Debian 12 CPU 回退后端；Debian sid Vulkan 后端另见下节）**
 
 ## 环境
 
@@ -48,9 +48,38 @@ disposed
 VALIDATION PASS
 ```
 
+
+
+## GPU/Vulkan 后端补验（2026-12-23，Debian sid 容器）
+
+| 项 | 值 |
+|---|---|
+| 容器镜像 | `debian:sid-slim`（Debian GNU/Linux forky/sid，glibc 2.44-6） |
+| Mesa / Vulkan | `mesa-vulkan-drivers` 26.3.2-2（`radeon_icd.json`）；`libvulkan1` 1.4.363.0-1 |
+| 设备透传 | Docker `--network host --device /dev/dri/renderD128 --device /dev/dri/card1 --device /dev/kfd`（宿主 AMD Radeon 8060S / Strix Halo） |
+| 运行时 | 容器内从官方 GitHub release 下载 v0.1.7 `linux-x64-vulkan` tarball：72,505,162 bytes，解压出官方 `breeze-server` |
+| 模型 | 只读挂载宿主 q8_0：3,568,844,480 bytes；`nix hash file` = `sha256-oCvMS2mwYBAycn+AQMSUIUmxtzqg9pAi/lqqao8O+Hk=`，与 `BREEZE_MODEL_CATALOG` 的 q8_0 一致（本次未在容器内重新下载） |
+
+结果：
+
+```
+vulkaninfo: deviceName = AMD Radeon 8060S Graphics (RADV STRIX_HALO), apiVersion = 1.4.363, driverName = radv
+health: {"status":"ok","sample_rate":24000,"ws_port":18612}
+backend: Vulkan0, sample rate: 24000
+POST /v1/audio/speech -> 200 audio/mpeg, 18480 bytes, magic fffb64c4
+first audio 143 ms
+```
+
+- **结论**：GPU/Vulkan 后端在非 NixOS 容器中**通过**（官方 v0.1.7 二进制 + q8_0 模型，启动、健康检查、MP3 合成、停止/释放均成功；`VK_ICD_FILENAMES`/`VK_DRIVER_FILES` 指向 `/usr/share/vulkan/icd.d/radeon_icd.json`）。
+- **踩过的坑**：
+  - Debian 12 bookworm 的旧 Mesa（radv）不认 Strix Halo：`amdgpu: unknown (family_id, chip_external_rev): (150, 193)` → `failed to initialize winsys (VK_ERROR_INITIALIZATION_FAILED)`，Breeze 回落到 CPU（CPU 路径仍可合成）。需要较新的 Mesa（本次为 26.3.2）。
+  - 把宿主 Nix 版 Mesa 26.3.2 挂进 bookworm 容器也失败：其 `libvulkan_radeon.so` 需要更新的 glibc（`GLIBC_ABI_GNU2_TLS` 缺失）。
+  - 除了 `/dev/dri/renderD128`/`card1`，AMD 还需要透传 `/dev/kfd`。
+- **范围限制**：本次 GPU 补验直接运行官方 v0.1.7 `breeze-server` 二进制并完成真实 HTTP 合成，未在 sid 容器里重跑 `lib/breeze-runtime.js` 控制器或完整 DSH 设置页；控制器层的下载/校验/启停已在 Debian 12 CPU 验证中覆盖。模型未在容器内重新下载（宿主缓存文件已按上述 SRI 哈希核对）。
+
 ## 未覆盖 / 限制
 
-- 容器内 `lastBackend` 为 **CPU**；宿主机 GPU 未在该容器中启用 Vulkan 设备，因此 **GPU/Vulkan 加速路径**未验证（CPU 回退路径已验证）。
+- Debian 12 容器内 `lastBackend` 为 **CPU**（bookworm 的旧 Mesa 不支持该 GPU）；GPU/Vulkan 已在 Debian sid 容器另行补验通过（见上节），但完整插件 UI 与 `breeze-runtime.js` 控制器在 sid 中的组合尚未重跑。
 - 验证在 `createBreezeRuntime()` 控制器层直接进行（真实下载、真实二进制、真实 HTTP 健康检查与合成），没有在容器内启动完整 DSH Web GUI/插件设置页。
 - 模型文件由容器内 `curl` 从插件目录中的同一 URL 下载并校验 sha256；插件 UI 的模型切换/下载状态机由 `test/managed-breeze.test.mjs` 的假 server 测试覆盖，未在本容器中走 UI 点击。
 - 运行时下载地址与 sha256 固定为 `BREEZE_RUNTIME_VERSION = 0.1.7`；上游发布新版本后需重做此验证。

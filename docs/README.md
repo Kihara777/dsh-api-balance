@@ -100,7 +100,7 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 - **外部 Breeze 服务（任意系统）**：在配置文件里写 `voice.endpoint` 等字段，或用环境变量 `DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` 指向它。NixKits 的 `services.dsh-voice` 在 NixOS 上生成同一份配置文件（Breeze 服务也由它管理）；任何系统都可以按同样 schema 手写配置。
 - **配置文件（通用）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`，`DSH_API_BALANCE_CONFIG` 可覆盖，权限建议 600）保存 Breeze 连接默认值：`source`（可选；NixKits 声明式为 `"nixos"`）、`devMode`（`false` 强制禁用开发者模式）与 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。优先级：环境变量 > 配置文件 > 内置默认。NixKits 声明式生成的是同一份文件，非 NixOS 可手写同一份。
 - **模式与配置**：只有插件内置托管模式显示 Breeze 安装 / 启停 / 模型切换；配置文件 / 环境变量指向的外部服务只显示语音服务状态、朗读与克隆音色，不提供模型切换（模型默认由配置决定）。NixKits 的 NixOS 声明式配置与非 NixOS 手写配置走同一条路径。停用内置并配置外部服务即可切换风味。
-- **智能体提示词**：未启用内置 Breeze 且不是 NixKits 声明式生成配置时（所有平台一致），设置页「模型」显示可复制的智能体提示词，指导编码智能体安装 / 连接外部 Breeze 并写入配置文件（含 schema、校验与许可提醒）。
+- **智能体提示词**：未启用内置 Breeze 且不是 NixKits 声明式生成配置时（所有平台一致），设置页「模型」显示可复制的智能体提示词，指导编码智能体安装 / 连接外部 Breeze 并写入配置文件（含 schema、校验与许可提醒）；三语全文见 [AGENT_PROMPT.md](AGENT_PROMPT.md)。
 - **插件内置托管（非 NixOS Linux x64）**：没有这些外部配置时，设置页「模型」显示「本地 Breeze（插件托管）」。点「下载并启用本地 Breeze（同意权重许可）」后，插件下载并校验官方 v0.1.7 `linux-x64-vulkan` 运行时（约 72 MB）与 `q8_0` 模型（约 3.6 GB）到 `~/.local/share/breeze-tts/`，以子进程运行 `breeze-server`，只绑定 `127.0.0.1`（默认 8605，被占则自动找空闲端口），并提供启动 / 停用 / 重启与模型切换；DSH 退出时通过 effect 清理停止子进程。前置：glibc ≥ 2.35、支持 AVX2 的 x86_64 CPU、Vulkan loader（`libvulkan1`，无 GPU 时可回落 CPU，但很慢）。
 - **内置托管不适用**：NixOS（由配置文件 / 外部服务接管，NixKits `services.dsh-voice` 生成的配置走同一路径；非 NixOS 可按同一 schema 手写）；macOS / ARM 无上游预编译；Windows 有上游 x64 zip，但当前未自动托管，可手动运行 `breeze-server` 并设置 `DSH_VOICE_ENDPOINT`（模型切换不可用）。
 - **许可**：运行时源码 Apache 2.0（MP3 编码器 LGPL 2.0）；模型权重是 **BreezeBlue Research and Non-Commercial License**（非商用）。插件/仓库不打包、不重分发权重，只从官方 GitHub / HuggingFace 地址下载并校验 sha256；参考音频需自行确认同意。
@@ -122,7 +122,7 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 
 ![关于](screenshots/about-zh.png)
 
-- **托管路径验证（2026-12-23）**：Debian 12 容器（非 NixOS Linux x64）完成真实下载→启动→MP3 合成端到端验证（CPU 后端），见 [breeze-managed-validation.md](breeze-managed-validation.md)。
+- **托管路径验证（2026-12-23）**：Debian 12 容器（非 NixOS Linux x64）完成真实下载→启动→MP3 合成端到端验证（CPU 回退后端）；Debian sid 容器（Mesa 26.3.2，透传 `/dev/dri` + `/dev/kfd`）补验 Vulkan0 后端（首块 143 ms、MP3 200/18480 字节），见 [breeze-managed-validation.md](breeze-managed-validation.md)。
 
 ### 关于与开发者模式
 

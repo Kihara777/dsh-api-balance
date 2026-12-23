@@ -100,7 +100,7 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 - **外部 Breeze service（任意 OS）**：設定 file `voice.endpoint` 等 書 或 環境変数 `DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` 指定。NixOS NixKits `services.dsh-voice` 同 設定 file 生成（Breeze service 管理）、任意 OS 同 schema 手写 可。
 - **設定 file（共通）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`、`DSH_API_BALANCE_CONFIG` 上書き可、権限 600 推奨）Breeze 接続既定値：`source`（任意；NixKits 宣言設定 `"nixos"`）、`devMode`（`false` 開発者 mode 強制無効）與 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。優先順位：環境変数 > 設定 file > 内置既定。NixKits 宣言設定 同 file 生成、非 NixOS 手写 可。
 - **mode 與 設定**：Breeze install / 起動停止 / model 切替 表示 只 plugin 内置托管 mode。設定 file / 環境変数 外部 service 只 音声 service 状態・朗読・clone 音色 表示、model 切替 非表示（model 既定 設定 決定）。NixKits NixOS 宣言設定 與 非 NixOS 手写設定 同経路。内置 無効化 + 外部 service 設定 実 風味 切替 可。
-- **agent 向 prompt**：内置 Breeze 無効 且 NixKits 宣言設定 生成 非時（全 OS 共通）、設定「model」頁 copy 可能 agent 向 prompt 表示。外部 Breeze install / 接続 與 設定 file 作成（schema・検証・license 注意 含）案内。
+- **agent 向 prompt**：内置 Breeze 無効 且 NixKits 宣言設定 生成 非時（全 OS 共通）、設定「model」頁 copy 可能 agent 向 prompt 表示。外部 Breeze install / 接続 與 設定 file 作成（schema・検証・license 注意 含）案内。三語言 全文 [AGENT_PROMPT.md](AGENT_PROMPT.md) 参照。
 - **その他 Linux x64（plugin 管理）**：外部設定 無時、設定 → 音声 → model 頁「本地 Breeze（plugin 托管）」表示。「本地 Breeze download・有効化（license 同意）」click 後、plugin 公式 v0.1.7 `linux-x64-vulkan` runtime（約 72 MB）與 `q8_0` model（約 3.6 GB）`~/.local/share/breeze-tts/` へ download・検証、`breeze-server` 子 process 起動、`127.0.0.1` のみ bind（既定 8605、使用中 空 port 自動選択）；起動 / 無効化 / 再起動 / model 切替 提供；DSH 終了時 effect 清理 子 process 停止。前提：glibc ≥ 2.35、AVX2 対応 x86_64 CPU、Vulkan loader（`libvulkan1`、GPU 無時 CPU fallback、非常 遅）。
 - **plugin 管理 利用不可**：NixOS（設定 file / 外部 service 使用；NixKits `services.dsh-voice` 同 設定 生成、非 NixOS 同 schema 手写 可）；macOS / ARM 上流 prebuilt 無；Windows 上流 x64 zip 有、自動托管 未対応、`breeze-server` 手動起動 + `DSH_VOICE_ENDPOINT` 設定 可（model 切替 無効）。
 - **license**：runtime source Apache 2.0（MP3 encoder LGPL 2.0）；model 重み **BreezeBlue Research and Non-Commercial License**（非商用）。plugin/repo 重み 同梱・再配布 不、公式 GitHub / HuggingFace 自 download・sha256 検証のみ。参照音声 同意 利用者責任。
@@ -122,7 +122,7 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 
 ![概要](screenshots/about-zh.png)
 
-- **托管経路 検証（2026-12-23）**：Debian 12 container（非 NixOS Linux x64）実 download→起動→MP3 合成 検証（CPU backend）。[breeze-managed-validation.md](breeze-managed-validation.md) 参照。
+- **托管経路 検証（2026-12-23）**：Debian 12 container（非 NixOS Linux x64）実 download→起動→MP3 合成 検証（CPU fallback backend）；Debian sid container（Mesa 26.3.2、`/dev/dri` + `/dev/kfd` 透過）Vulkan0 backend 補驗（初回音声 143 ms、MP3 200/18480 bytes）。[breeze-managed-validation.md](breeze-managed-validation.md) 参照。
 
 ### 概要 與 開発者 mode
 

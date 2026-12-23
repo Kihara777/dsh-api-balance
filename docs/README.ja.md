@@ -100,7 +100,7 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 - **外部 Breeze サービス（任意 OS）**：設定ファイルに `voice.endpoint` などを書くか、環境変数 `DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` で指定する。NixOS では NixKits の `services.dsh-voice` が同じ設定ファイルを生成する（Breeze サービスも管理）。どの OS でも同じスキーマを手書きできる。
 - **設定ファイル（共通）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`、`DSH_API_BALANCE_CONFIG` で上書き可能、権限 600 推奨）に Breeze 接続の既定値 `source`（任意；NixKits 宣言設定は `"nixos"`）、`devMode`（`false` で開発者モードを強制無効化）と `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}` を書く。優先順位：環境変数 > 設定ファイル > 組み込み既定。NixKits の宣言設定も同じファイルを生成し、非 NixOS も手書きできる。
 - **モード**：Breeze のインストール / 起動停止 / モデル切替を表示するのはプラグイン管理（組み込み）モードだけ。設定ファイル / 環境変数の外部サービスでは音声サービス状態・朗読・クローン音色だけを表示し、モデル切替は出さない（モデル既定は設定が決める）。NixKits の NixOS 宣言設定と非 NixOS の手書き設定は同じ経路。組み込みを無効化し外部サービスを設定すればフレーバーを切り替えられる。
-- **エージェント向けプロンプト**：組み込み Breeze が無効で、NixKits の宣言設定で生成された構成でない場合（全 OS 共通）、設定の「モデル」タブにコピー可能なエージェント向けプロンプトを表示する。外部 Breeze のインストール / 接続と設定ファイル作成（スキーマ・検証・ライセンス注意を含む）を案内する。
+- **エージェント向けプロンプト**：組み込み Breeze が無効で、NixKits の宣言設定で生成された構成でない場合（全 OS 共通）、設定の「モデル」タブにコピー可能なエージェント向けプロンプトを表示する。外部 Breeze のインストール / 接続と設定ファイル作成（スキーマ・検証・ライセンス注意を含む）を案内する。3 言語の全文は [AGENT_PROMPT.md](AGENT_PROMPT.md) にもある。
 - **その他の Linux x64（プラグイン管理）**：上記の外部設定がない場合、設定 → 音声 → モデルに「ローカル Breeze（プラグイン管理）」が表示される。「ローカル Breeze をダウンロードして有効化（ライセンス同意）」を押すと、公式 v0.1.7 `linux-x64-vulkan` ランタイム（約 72 MB）と `q8_0` モデル（約 3.6 GB）を `~/.local/share/breeze-tts/` へダウンロード・検証し、`breeze-server` を子プロセスとして `127.0.0.1` のみにバインドして起動（既定 8605、使用中なら空きポートを自動選択）。起動 / 無効化 / 再起動 / モデル切替を提供し、DSH 終了時は effect 清理で子プロセスを止める。必要条件：glibc ≥ 2.35、AVX2 対応 x86_64 CPU、Vulkan loader（`libvulkan1`、GPU なしでは CPU にフォールバックするが非常に遅い）。
 - **プラグイン管理は利用不可**：NixOS（設定ファイル / 外部サービスを使用。NixKits `services.dsh-voice` が同じ設定を生成し、非 NixOS も同じスキーマを手書きできる）；macOS / ARM は上流にプリビルドなし；Windows は上流 x64 zip があるが自動管理は未対応。手動で `breeze-server` を起動し `DSH_VOICE_ENDPOINT` を設定（モデル切替は無効）。
 - **ライセンス**：ランタイムのソースは Apache 2.0（MP3 エンコーダは LGPL 2.0）；モデル重みは **BreezeBlue Research and Non-Commercial License**（非商用）。プラグイン/リポジトリは重みを同梱・再配布せず、公式 GitHub / HuggingFace からダウンロードして sha256 を検証する。参照音声の同意は利用者責任。
@@ -122,7 +122,7 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 
 ![概要](screenshots/about-ja.png)
 
-- **托管経路の検証（2026-12-23）**：Debian 12 コンテナ（非 NixOS Linux x64）で実ダウンロード→起動→MP3 合成を検証（CPU バックエンド）。[breeze-managed-validation.md](breeze-managed-validation.md) を参照。
+- **托管経路の検証（2026-12-23）**：Debian 12 コンテナ（非 NixOS Linux x64）で実ダウンロード→起動→MP3 合成を検証（CPU フォールバック）；Debian sid コンテナ（Mesa 26.3.2、`/dev/dri` + `/dev/kfd` 透過）で Vulkan0 バックエンドも検証（初回音声 143 ms、MP3 200/18480 バイト）。[breeze-managed-validation.md](breeze-managed-validation.md) を参照。
 
 ### 概要と開発者モード
 
