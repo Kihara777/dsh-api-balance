@@ -4,6 +4,19 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T17:14:59+09:00
+
+**摘要**：切替 session 又 初回 poll 失敗時 用量環右側 残高文字 欠落 修正
+
+- 根因：session 切替 時 ApiBalanceMeter 再 mount、balance 為 null 開始（旧値 跨 instance 共有無）、右側 約 1–2 秒 只 百分比 表示；初回 mount poll 失敗時 旧実装 無音 return、15 分後 下次 poll 待機。
+- 修正：`lib/client.js` module-level 直近成功残高 cache（1 時間 TTL）state 初期化 使用、成功経路 `rememberBalance` 統一；mount poll 失敗 3s/10s/30s 短退避 再試行、unmount 時 timer 解除。
+- 判準：`npm test` 121 項 全通過（`test/balance-cache.test.mjs` 新設）；WCAG 監査 95 状態 0 違反 0 目標尺寸失敗（`scripts/wcag-audit.mjs` session 選択 未選択 session fallback 追加、報告更新）；実機確認：session 復帰 230ms 以内 `56% - ¥344.06` 表示；初回 query 500 模擬後 3015ms 再試行成功。
+
+| 提交 | 説明 |
+|------|------|
+| `e7a64c9` | fix(client): 残高 cache 與 初回 poll 再試行 切替 session 後 残高文字 保持 |
+| 本条 | docs(MAINTENANCE): 残高文字 cache 與 poll 再試行 記録 |
+
 ## 2026-12-23T13:35:00+09:00
 
 **摘要**：0.3.0-rc.4.3 公開（plugin index install、汎用 prompt、Vulkan 検証 収尾）

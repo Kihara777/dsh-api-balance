@@ -4,6 +4,19 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T17:14:59+09:00
+
+**Summary**: fix the missing balance text on the right of the usage ring after session switches or a failed first poll
+
+- Root cause: switching sessions remounts ApiBalanceMeter with balance starting at null (state is not shared across mounts), so the right side shows only the percentage for a second or two; when the first mount poll fails the old code returned silently and the text waited for the next 15-minute poll.
+- Fix: `lib/client.js` keeps a module-level cache of the last successful balance (1-hour TTL) for state initialisation and routes all success paths through `rememberBalance`; failed mount polls retry after 3s/10s/30s backoff, with the timer cleared on unmount.
+- Criteria: `npm test` 121 pass (new `test/balance-cache.test.mjs`); WCAG audit 95 states with 0 violations and 0 target-size failures (`scripts/wcag-audit.mjs` session selection now falls back to an unselected session; report refreshed); live check: switching back showed `56% - ¥344.06` within 230ms; a simulated 500 on the first query retried successfully after 3015ms.
+
+| Commit | Description |
+|------|------|
+| `e7a64c9` | fix(client): cache balance and retry the first poll so the balance text survives session switches |
+| this entry | docs(MAINTENANCE): record balance-text caching and poll retry |
+
 ## 2026-12-23T13:35:00+09:00
 
 **Summary**: release 0.3.0-rc.4.3 (plugin-index install docs, universal prompt, Vulkan validation wrap-up)
