@@ -4,6 +4,20 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2026-12-23T11:30:00+09:00
+
+**概要**：issue 2/3 の収尾——Breeze なし文言整理、汎用エージェントプロンプト、Vulkan コンテナ検証
+
+- issue 2：`apiErr.modelDisabled` 三言語から `DSH_VOICE_MODEL_STATE` の露出を除去；`test/no-breeze-copy.test.mjs` を追加（三言語で環境変数/NixOS 用語なし、失敗案内、ブラウザフォールバック言語、非同期 `voice-status`）；Breeze なし中国語 UI の実測で「连不上（unreachable）」表示・禁止語なし・pageerror なし。
+- issue 3 は汎用エージェントプロンプトに変更：`voice.agentPromptText` 三言語を拡充（既存サービス時は省略、コンテナ/WSL の Vulkan→CPU 回落を正直に報告、OS 別自動起動）；独立 [docs/AGENT_PROMPT.md](AGENT_PROMPT.md) を追加し `test/agent-prompt.test.mjs` で設定頁と逐字同期を検証、README と四言語 docs は案内のみ。
+- GPU/Vulkan：Debian sid コンテナ（glibc 2.44、Mesa 26.3.2、`/dev/dri` + `/dev/kfd` 透過）で公式 v0.1.7 バイナリ + q8_0 モデルの **Vulkan0** を検証（初回音声 143 ms、MP3 200/18480 bytes）；Debian 12 bookworm の旧 Mesa は Strix Halo 非対応（CPU 回落）、宿主 Mesa も glibc 不足で失敗；`docs/breeze-managed-validation.md` と README/四言語 docs を更新。
+- 検証：`npm test` 117 項全通過；WCAG 監査 95 状態 0 違反 / 0 ターゲットサイズ失敗、報告更新。
+
+| コミット | 説明 |
+|------|------|
+| `c7b325a` | fix(voice): 汎用エージェントプロンプト、Breeze なし文言整理、Vulkan 検証記録 |
+| 本エントリ | docs(MAINTENANCE): issue 2/3 収尾と Vulkan 検証を記録 |
+
 ## 2026-12-23T10:20:00+09:00
 
 **概要**：音声ステータスと文言を修正——「バックエンド未計測」削除、NixOS 表現の中立化、G41 音色を除去

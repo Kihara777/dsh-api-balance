@@ -4,6 +4,20 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T11:30:00+09:00
+
+**摘要**：issue 2/3 収尾——Breeze 無時文案 整理、汎用 agent prompt、Vulkan container 検証
+
+- issue 2：`apiErr.modelDisabled` 三語言 `DSH_VOICE_MODEL_STATE` 露出 除去；`test/no-breeze-copy.test.mjs` 追加（三語言 環境変数/NixOS 用語 無、失敗案内、browser fallback 語言、非同期 `voice-status`）；Breeze 無 中国語 UI 実測「连不上（unreachable）」表示・禁止語 無・pageerror 無。
+- issue 3 汎用 agent prompt 変更：`voice.agentPromptText` 三語言 拡充（既存 service 時 省略、container/WSL Vulkan→CPU 回落 如実 報告、OS 別 自動起動）；独立 [docs/AGENT_PROMPT.md](AGENT_PROMPT.md) 追加、`test/agent-prompt.test.mjs` 設定頁 逐字 同期 検証、README 與 四語言 docs 案内 のみ。
+- GPU/Vulkan：Debian sid container（glibc 2.44、Mesa 26.3.2、`/dev/dri` + `/dev/kfd` 透過）公式 v0.1.7 binary + q8_0 model の **Vulkan0** 検証（初回音声 143 ms、MP3 200/18480 bytes）；Debian 12 bookworm 旧 Mesa Strix Halo 非対応（CPU fallback）、宿主 Mesa 亦 glibc 不足 失敗；`docs/breeze-managed-validation.md` 與 README/四語言 docs 更新。
+- 検証：`npm test` 117 項全過；WCAG 監査 95 状態 0 違反 / 0 target size 失敗、報告 更新。
+
+| 提交 | 説明 |
+|------|------|
+| `c7b325a` | fix(voice): 汎用 agent prompt、Breeze 無時 文案 整理、Vulkan 検証 記録 |
+| 本条 | docs(MAINTENANCE): issue 2/3 収尾 與 Vulkan 検証 記録 |
+
 ## 2026-12-23T10:20:00+09:00
 
 **摘要**：修正 音声 status 與 文言——削除「后端没量到」、NixOS 表現 中立化、G41 声線 除去

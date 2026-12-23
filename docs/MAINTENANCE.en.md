@@ -4,6 +4,20 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T11:30:00+09:00
+
+**Summary**: issue 2/3 wrap-up — no-Breeze copy cleanup, universal agent prompt, Vulkan container validation
+
+- Issue 2: `apiErr.modelDisabled` in all three languages no longer exposes `DSH_VOICE_MODEL_STATE`; new `test/no-breeze-copy.test.mjs` covers no env/NixOS terms in all three languages, failure guidance, browser-fallback language, and async `voice-status`; live zh no-Breeze interception showed "连不上（unreachable）" with no banned terms or page errors.
+- Issue 3 deliverable changed to a universal agent prompt: `voice.agentPromptText` extended (skip when a service exists, report Vulkan→CPU fallback honestly, per-OS autostart); added standalone [docs/AGENT_PROMPT.md](AGENT_PROMPT.md) synced byte-for-byte with the settings prompts via `test/agent-prompt.test.mjs`; README and four-language docs only point to it.
+- GPU/Vulkan: Debian sid container (glibc 2.44, Mesa 26.3.2, `/dev/dri` + `/dev/kfd` passthrough) verified **Vulkan0** with official v0.1.7 binary + q8_0 model: first audio 143 ms, MP3 200/18480 bytes; Debian 12 bookworm's old Mesa does not support Strix Halo (fell back to CPU), and host Mesa in bookworm failed on glibc; `docs/breeze-managed-validation.md` and README/four docs updated.
+- Verification: `npm test` 117 pass; WCAG audit 95 states 0 violations / 0 target-size failures, report refreshed.
+
+| Commit | Description |
+|------|------|
+| `c7b325a` | fix(voice): universal agent prompt, no-Breeze copy cleanup, Vulkan validation record |
+| this entry | docs(MAINTENANCE): record issue 2/3 wrap-up and Vulkan validation |
+
 ## 2026-12-23T10:20:00+09:00
 
 **Summary**: fix voice status and copy — remove "backend not measured", neutralize NixOS wording, drop G41 voice

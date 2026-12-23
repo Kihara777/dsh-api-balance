@@ -4,6 +4,20 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-23T11:30:00+09:00
+
+**摘要**：issue 2/3 收尾——无 Breeze 文案清理、通用智能体提示词、Vulkan 容器验证
+
+- issue 2 收尾：`apiErr.modelDisabled` 三语去掉裸露的 `DSH_VOICE_MODEL_STATE`；新增 `test/no-breeze-copy.test.mjs` 覆盖三语无环境变量/NixOS 术语、朗读失败指引、浏览器回落语言与异步 `voice-status`；无 Breeze 中文界面拦截实测显示「连不上（unreachable）」且无违禁词、无 pageerror。
+- issue 3 的交付改为通用智能体提示词：设置页 `voice.agentPromptText` 三语扩充「已有服务可跳过」「容器/WSL Vulkan 回落如实报告」「Linux/Windows/macOS 自启动」；新增独立 [docs/AGENT_PROMPT.md](AGENT_PROMPT.md)（与设置页逐字同步，`test/agent-prompt.test.mjs` 校验），README 与四语文档只留指引。
+- GPU/Vulkan：Debian sid 容器（glibc 2.44、Mesa 26.3.2、透传 `/dev/dri` + `/dev/kfd`）用官方 v0.1.7 二进制 + q8_0 模型验证 **Vulkan0**：首块 143 ms、MP3 合成 200/18480 bytes；Debian 12 bookworm 的旧 Mesa 不支持 Strix Halo（回退 CPU），宿主 Mesa 挂入也因 glibc 过旧失败；`docs/breeze-managed-validation.md` 与 README/四语文档已更新。
+- 验证：`npm test` 117 项全过；WCAG 审计 95 状态 0 违规 / 0 目标尺寸失败，报告刷新。
+
+| 提交 | 说明 |
+|------|------|
+| `c7b325a` | fix(voice): 通用智能体提示词与无 Breeze 文案收尾，补 Vulkan 验证记录 |
+| 本条目 | docs(MAINTENANCE): 记录 issue 2/3 收尾与 Vulkan 验证 |
+
 ## 2026-12-23T10:20:00+09:00
 
 **摘要**：修正语音状态与描述——去掉「后端没量到」、NixOS 中性化、移除 G41 声线
