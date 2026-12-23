@@ -4,6 +4,18 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T13:35:00+09:00
+
+**摘要**：0.3.0-rc.4.3 公開（plugin index install、汎用 prompt、Vulkan 検証 収尾）
+
+- 変更：`91bd116` DSH plugin index install 文書 追加；`c7b325a` Breeze 無時 文案 整理、三語言 汎用 agent prompt 與 `docs/AGENT_PROMPT.md` 追加、Vulkan container 検証 記録；版 與 四語言 docs `0.3.0-rc.4.3` 同期。
+- 判据：`npm test` 117 項全過；WCAG 95 状態 0 違反；`npm pack` / `publish --dry-run` / 既定 install 通過；GPU Vulkan0（Debian sid container）與 CPU fallback（Debian 12 container）検証済；#2/#3 close 済。
+
+| 提交 | 説明 |
+|------|------|
+| `722148c` | chore(release): 0.3.0-rc.4.3 |
+| 本条 | docs(MAINTENANCE): 0.3.0-rc.4.3 公開 記録 |
+
 ## 2026-12-23T11:30:00+09:00
 
 **摘要**：issue 2/3 収尾——Breeze 無時文案 整理、汎用 agent prompt、Vulkan container 検証

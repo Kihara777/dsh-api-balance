@@ -4,6 +4,18 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-23T13:35:00+09:00
+
+**摘要**：发布 0.3.0-rc.4.3（插件索引安装、通用提示词、Vulkan 验证收尾）
+
+- 变更：`91bd116` 文档加入 DSH 插件索引安装；`c7b325a` 清理无 Breeze 文案、新增三语通用智能体提示词与 `docs/AGENT_PROMPT.md`、补 Vulkan 容器验证记录；版本与四语文档同步 `0.3.0-rc.4.3`。
+- 判据：`npm test` 117 项全过；WCAG 95 状态 0 违规；`npm pack` / `publish --dry-run` / 默认安装通过；GPU Vulkan0（Debian sid 容器）与 CPU 回退（Debian 12 容器）已验证；#2/#3 已关闭。
+
+| 提交 | 说明 |
+|------|------|
+| `722148c` | chore(release): 0.3.0-rc.4.3 |
+| 本条目 | docs(MAINTENANCE): 记录 0.3.0-rc.4.3 发布 |
+
 ## 2026-12-23T11:30:00+09:00
 
 **摘要**：issue 2/3 收尾——无 Breeze 文案清理、通用智能体提示词、Vulkan 容器验证

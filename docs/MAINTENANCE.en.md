@@ -4,6 +4,18 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T13:35:00+09:00
+
+**Summary**: release 0.3.0-rc.4.3 (plugin-index install docs, universal prompt, Vulkan validation wrap-up)
+
+- Changes: `91bd116` adds DSH plugin-index install docs; `c7b325a` cleans no-Breeze copy, adds the three-language universal agent prompt and `docs/AGENT_PROMPT.md`, and records Vulkan container validation; version and four-language docs synced to `0.3.0-rc.4.3`.
+- Criteria: `npm test` 117 pass; WCAG 95 states 0 violations; `npm pack` / `publish --dry-run` / default install pass; GPU Vulkan0 (Debian sid container) and CPU fallback (Debian 12 container) verified; #2/#3 closed.
+
+| Commit | Description |
+|------|------|
+| `722148c` | chore(release): 0.3.0-rc.4.3 |
+| this entry | docs(MAINTENANCE): record 0.3.0-rc.4.3 release |
+
 ## 2026-12-23T11:30:00+09:00
 
 **Summary**: issue 2/3 wrap-up — no-Breeze copy cleanup, universal agent prompt, Vulkan container validation
