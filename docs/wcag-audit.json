@@ -1,8 +1,8 @@
 {
   "standard": "WCAG 2.2 AA",
   "result": "pass",
-  "generatedAt": "2026-12-23T02:26:31.375Z",
-  "sourceHash": "d558f52326a832f53ec6f42b0e2269e42ee56ce271e11fed4f7b57b9eba8e8fc",
+  "generatedAt": "2026-12-23T08:10:17.644Z",
+  "sourceHash": "a7bd457dc37cac6a83787cb5a18edc1daf56d5b54392bd13c8302483ed612f60",
   "environment": {
     "node": "v24.22.1",
     "platform": "linux",
@@ -632,7 +632,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {
@@ -640,7 +640,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 2,
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {
@@ -664,7 +664,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {
@@ -720,7 +720,7 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {
@@ -752,7 +752,7 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {

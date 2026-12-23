@@ -132,7 +132,12 @@ async function ensureSession(page) {
   await sleep(600);
   await page.evaluate(() => {
     const els = [...document.querySelectorAll("button,a,[role=button],[role=treeitem]")].filter((x) => /dsh-api-balance|插件完善/.test((x.getAttribute("aria-label") || x.textContent || "").trim()));
-    if (els[0]) els[0].click();
+    // 标题会随会话内容变化；没有旧标题时选侧栏里**未选中**的已有会话
+    // （「新会话」也用 session: 前缀的 row key 且 aria-selected=true，不能选它）。
+    const target = els[0]
+      ?? document.querySelector('[role="treeitem"][data-row-key^="session:"][aria-selected="false"]')
+      ?? document.querySelector('[role="treeitem"][data-row-key^="session:"]');
+    target?.click();
   });
   await sleep(2000);
   await page.waitForSelector("[data-dsh-api-balance]", { timeout: 15000 });
