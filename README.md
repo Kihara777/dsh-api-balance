@@ -47,9 +47,9 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 
 需要可复现版本请走 npm 或 NixKits 锁定包；`main` 分支持续开发，不保证可复现。
 
-### 声明式安装（NixOS / NixKits）
+### 声明式安装（NixKits）
 
-NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.dsh` 模块声明式安装——
+可以通过 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.dsh` 模块声明式安装。NixKits 的 NixOS 模块只负责把插件与配置写进系统配置；任何系统也都可以用下面的 npm / GitHub 方式安装，语音配置仍是同一份 `config.json`。
 `pkgs.dsh-api-balance` 从 npm 包锁定（0.3.0-rc.4.2），`pkgs.dsh-api-balance-unstable` 从 GitHub `main` 构建：
 
 ```nix
@@ -69,13 +69,13 @@ NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.
 
 ### 语音（可选）
 
-语音播报需要本地 Breeze-TTS-2 服务：
+语音播报需要一个 Breeze-TTS-2 服务（兼容 `/v1/audio/speech`）。服务地址与音色由配置文件 / 环境变量指定，插件本身不依赖 NixOS：
 
-- **NixOS**：由 NixKits 的 `services.dsh-voice` 提供（当前正式部署方式）。
-- **其他 Linux x64**：安装插件后，在「⚙ 设置 → 语音 → 模型」点「下载并启用本地 Breeze（同意权重许可）」。插件会下载并校验官方 v0.1.7 运行时（约 72 MB）与 `q8_0` 模型（约 3.6 GB），在 `~/.local/share/breeze-tts` 下以子进程方式启动，只监听回环地址；可随时启动 / 停用 / 重启 / 切换模型。
-- **配置文件（兼容层）**：`~/.config/dsh-api-balance/config.json`（遵循 `XDG_CONFIG_HOME`，`DSH_API_BALANCE_CONFIG` 可覆盖）保存 Breeze 连接默认值，字段为 `source`、`devMode`（`false` 强制禁用开发者模式）与 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。NixKits 声明式生成同一份文件（`source: "nixos"`），普通 Linux 用户可手写；环境变量仍兼容且优先级高于文件。
-- **模式与配置**：插件内置 Breeze 才显示完整 Breeze 配置（安装 / 启停 / 模型切换）；NixOS 或配置文件指向的外部服务只显示语音服务状态、朗读与克隆音色，模型默认由配置文件 / NixOS 决定。切换风味 = 启用内置 Breeze，或停用它并配置外部服务。
-- **智能体提示词**：非 Linux 或非 NixOS、未启用内置 Breeze 且不是 NixOS 声明式配置时，设置页「模型」提供可复制的智能体提示词，让编码智能体帮忙安装/连接外部 Breeze 并写好配置文件。
+- **外部 Breeze 服务（任意系统）**：在 `~/.config/dsh-api-balance/config.json` 写 `voice.endpoint` 等字段，或用 `DSH_VOICE_ENDPOINT` 环境变量。NixKits 的 `services.dsh-voice` 在 NixOS 上生成同一份配置文件（Breeze 服务也由它管理）；任何系统都可以按同样 schema 手写配置，或让设置页的智能体提示词代劳。
+- **插件内置托管（非 NixOS Linux x64）**：安装插件后，在「⚙ 设置 → 语音 → 模型」点「下载并启用本地 Breeze（同意权重许可）」。插件会下载并校验官方 v0.1.7 运行时（约 72 MB）与 `q8_0` 模型（约 3.6 GB），在 `~/.local/share/breeze-tts` 下以子进程方式启动，只监听回环地址；可随时启动 / 停用 / 重启 / 切换模型。
+- **配置文件（通用）**：`~/.config/dsh-api-balance/config.json`（遵循 `XDG_CONFIG_HOME`，`DSH_API_BALANCE_CONFIG` 可覆盖）保存 Breeze 连接默认值，字段为 `source`（可选）、`devMode`（`false` 强制禁用开发者模式）与 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。优先级：环境变量 > 配置文件 > 内置默认。NixKits 声明式生成的也是这份文件，非 NixOS 可手写同一份。
+- **模式**：插件内置 Breeze 才显示完整 Breeze 配置（安装 / 启停 / 模型切换）；配置文件 / 环境变量指向的外部服务只显示语音服务状态、朗读与克隆音色，模型默认由配置决定。切换风味 = 启用内置 Breeze，或停用它并配置外部服务。
+- **智能体提示词**：未启用内置 Breeze 且不是 NixKits 声明式生成配置时，设置页「模型」提供可复制的智能体提示词，让编码智能体帮忙安装/连接外部 Breeze 并写好配置文件。
 - **许可**：模型权重适用 BreezeBlue Research and Non-Commercial License（非商用），插件不打包权重；参考音频请自备并取得相关方同意。
 - **其他平台**：macOS / ARM 没有上游预编译；Windows 可手动运行上游 Breeze 并设置 `DSH_VOICE_ENDPOINT`。没有 Breeze 时用量、余额与状态页照常工作，朗读可在设置里开启浏览器语音回落。
 
@@ -89,8 +89,8 @@ NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.
 - **用量明细**：当日 / 当月 / 30 日消耗（金额 + token + 分模型明细）与图表
 - **服务状态页**：代理 `status.deepseek.com`（该站无公开 JSON API 且无 CORS 头，故走服务端桥）。主视图是各组件可用性 + 30 天条带，可折叠「对话服务」下的子项；副屏是历史事件（可刷新、滑到底自动续、到底有提示）。**接口失败时自动落到这一页**并说明原因
 - **平台令牌自动获取**：默认从本机浏览器登录态自动扫描，手动连接为回退
-- **语音播报**：Breeze-TTS 本地合成；设置页分「模型 / 音色 / 朗读」三个子标签，支持官方量化模型切换与自定义克隆音色（参考 WAV + 逐字文本），峰谷计费自动提示；NixOS 使用 NixKits `services.dsh-voice`，非 NixOS 的 Linux x64 可由插件下载并托管 Breeze 运行时，模型切换会重启对应服务
-- **关于与开发者模式**：设置页新增「关于」标签（版本、作者、仓库、许可、DSH 兼容、配置文件、开发者状态）；连续点击版本号 7 次（Android 式）解锁隐藏的「开发者」标签。开发者菜单内分「排查」（原语音排查：暂停注入探针、导出调试信息）与「界面」（强制峰谷计费、强制余额 / 用量有效或失效并显示调试数字、界面调试信息与 HUD、脱敏的浏览器登录获取状态）。任一开发者选项启用时，设置按钮文字显示「开发者模式」。配置文件写 `"devMode": false`（或 NixKits `services.dsh-voice.devMode = false`、环境变量 `DSH_API_BALANCE_DEV_MODE=0`）可强制禁用；此时连点版本号只提示不可用。
+- **语音播报**：Breeze-TTS 本地合成；设置页分「模型 / 音色 / 朗读」三个子标签，支持官方量化模型切换与自定义克隆音色（参考 WAV + 逐字文本），峰谷计费自动提示；外部服务通过配置文件 / 环境变量指定（NixKits 的 NixOS 声明式配置会生成同一份配置文件并管理 Breeze）；非 NixOS Linux x64 也可由插件下载并托管 Breeze 运行时，模型切换会重启对应服务
+- **关于与开发者模式**：设置页新增「关于」标签（版本、作者、仓库、许可、DSH 兼容、配置文件、开发者状态）；连续点击版本号 7 次（Android 式）解锁隐藏的「开发者」标签。开发者菜单内分「语音」（原语音排查：暂停注入探针、导出调试信息）与「界面」（强制峰谷计费、强制余额 / 用量有效或失效并显示调试数字、界面调试信息与 HUD、脱敏的浏览器登录获取状态）。任一开发者选项启用时，设置按钮文字显示「开发者模式」。配置文件写 `"devMode": false`（或 NixKits `services.dsh-voice.devMode = false`、环境变量 `DSH_API_BALANCE_DEV_MODE=0`）可强制禁用；此时连点版本号只提示不可用。
 - **多语言**：中文 / English / 日本語（425 条文案，三语逐键对齐）
 - **界面增强**：峰时红色标识、面板按内容自适应宽度、回车换行开关、右上「…」菜单切换全屏等
 

@@ -3,7 +3,7 @@
 #
 # Registered as a bundle so the plugin reaches users who install it the DSH
 # way (`dsh plugin --profile web add ...`), not only those who mount it
-# declaratively through the NixOS module. The NixOS module writes its own row
+# declaratively through the NixKits module. The module writes its own row
 # into the profile's cordis.patch.yml instead; use one route or the other, not
 # both, since each registers the same `api-balance` entry id.
 #

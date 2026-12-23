@@ -37,6 +37,8 @@ API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按
 
 設定 独立 dialog 非：panel 右上「⚙ 設定」押時、**同一 panel 其場 拡張** 設定視図 化（幅 `min(520px, 94vw)` 迄、高度 内容 追従）。「戻」 元視図 與 尺寸 縮。panel 自身 表示/非表示 亦 220ms 非線形 transition（不透明度 + 右下 微拡大）、急速 開閉 現在値 続（再播放 不）。
 
+「界面」内「利用可能 / 非推奨」2 内標籤 分割：利用可能 現在有効 switch（Enter key、mobile keyboard 保護、右上 menu 全画面、sidebar つまみ、会話 jump）；非推奨 公式 UI 引継 旧設定（下部統計 bar、疑問 window 整頁 scroll）、置灰「停止中」説明 残。
+
 - **底部統計条**：**已停用** —— 官方界面 更良方案 採用：統計条 各指標 **click 可能 情報塊**、開即 完全指標 表示（模型用時、平均 TTFT、輸出速度、token、cache hit）。設定 該行 置灰 残置、何処行 了 知便；旧版 注入 style 自動 清掃。
 - **疑問 window 整頁 scroll**：**已停用** —— 官方界面 更良方案 採用：長題干 折畳、選択肢 圧迫 不、比 我等 整頁 scroll 更優雅；設定 内 置灰 一行 残置、何処行 了 知便。
 - **Enter key 動作**：Enter = 改行、Shift+Enter = 送信（預設有効；DSH 原生動作 Enter = 送信）。無効時原生動作復帰。会話入力欄限定作用、他入力欄不影響。
@@ -88,19 +90,19 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 
 #### Breeze model 與 clone 音色（2026-12-22）
 
-- **model**：default 現在 deploy 既定 model（NixOS `services.dsh-voice.breeze.model`、plugin 托管 `q8_0`）；其余 選択肢 Breeze-TTS-2 公式 repo 量化 variant（`f16` / `q8_0` / `q8_0-dd2` / `q8_0-dd4` / `q6_k` / `q4_k` / `q4_k-dd2`）、公式 download URL 與 sha256 内蔵、user path 入力不要、variant 選択のみ。model 切替 UI 只 plugin 内置托管 mode 提供：初回選択時 `~/.local/share/breeze-tts/models/` へ download・検証（resume 対応）、托管子 process 再起動（UI download 進捗/再起動中 表示）；失敗時 切替前 model rollback、半端 file 残 不。外部 service mode model 設定 file / NixOS 決定（下記）。
-- **音色**：`DSH_VOICE_ID` 未設定時 既定 省略 request `voice`、Breeze voice design 使用（上流説明 毎回 少々 変化；`DSH_VOICE_INSTRUCTION` 声線描述 指定 可）；NixOS `DSH_VOICE_ID=g41` 私有 保存音色、plugin 同梱 不；非 NixOS user 自己 保存音色 id 設定 可。**自訂 clone 音色** 参照 WAV 與逐字文本 upload、保存即時有効（跨 request 安定）。参照音声/文本 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）のみ保存、model 切替 克隆音色 削除不。
+- **model**：default 現在 deploy 既定 model（外部 service 設定 file / 環境変数、例：NixKits 生成 `DSH_VOICE_DEFAULT_MODEL`；plugin 托管 `q8_0`）；其余 選択肢 Breeze-TTS-2 公式 repo 量化 variant（`f16` / `q8_0` / `q8_0-dd2` / `q8_0-dd4` / `q6_k` / `q4_k` / `q4_k-dd2`）、公式 download URL 與 sha256 内蔵、user path 入力不要、variant 選択のみ。model 切替 UI 只 plugin 内置托管 mode 提供：初回選択時 `~/.local/share/breeze-tts/models/` へ download・検証（resume 対応）、托管子 process 再起動（UI download 進捗/再起動中 表示）；失敗時 切替前 model rollback、半端 file 残 不。外部 service mode model 設定 file / 環境変数 決定（下記）。
+- **音色**：音色 `DSH_VOICE_ID` 指定；未設定時 request `voice` 省略、Breeze voice design 使用（上流説明 毎回 少々 変化；`DSH_VOICE_INSTRUCTION` 声線描述 指定 可）。plugin 保存音色 同梱 不、自己 保存音色名 設定 可。**自訂 clone 音色** 参照 WAV 與逐字文本 upload、保存即時有効（跨 request 安定）。参照音声/文本 `$DSH_HOME/api-balance-voice-clone.{wav,txt}`（0600）のみ保存、model 切替 克隆音色 削除不。
 
 #### Breeze service 與 plugin 托管（2026-12-22）
 
-音声能力 本地 Breeze-TTS-2 service（互換 `/v1/audio/speech`）必要：
+音声能力 Breeze-TTS-2 service（互換 `/v1/audio/speech`）必要。plugin 自身 NixOS 依存 不、service endpoint 與 音色 設定 file / 環境変数 指定：
 
-- **NixOS**：NixKits `services.dsh-voice` 提供；`DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` 指向 它。
-- **設定 file（互換層）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`、`DSH_API_BALANCE_CONFIG` 上書き可、権限 600 推奨）Breeze 接続既定値：`source`（NixOS 宣言設定 `"nixos"`）、`devMode`（`false` 開発者 mode 強制無効）與 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。優先順位：環境変数 > 設定 file > 内置既定。NixKits `services.dsh-voice` 宣言的 此 file 生成（env 互換 維持）、通常 Linux user 同 schema 手写 可。
-- **mode 與 設定**：Breeze install / 起動停止 / model 切替 表示 只 plugin 内置托管 mode。外部 service（NixOS 或 設定 file / 環境変数 endpoint）只 音声 service 状態・朗読・clone 音色 表示、model 切替 非表示（model 既定 設定 file / NixOS 決定）。内置 無効化 + 外部 service 設定 実 風味 切替 可。
-- **agent 向 prompt**：非 Linux 或 非 NixOS、内置 Breeze 無効 且 NixOS 宣言設定 非時、設定「model」頁 copy 可能 agent 向 prompt 表示。外部 Breeze install / 接続 與 設定 file 作成（schema・検証・license 注意 含）案内。
-- **非 NixOS Linux x64**：外部環境変数 無時、設定 → 音声 → model 頁「本地 Breeze（plugin 托管）」表示。「本地 Breeze download・有効化（license 同意）」click 後、plugin 公式 v0.1.7 `linux-x64-vulkan` runtime（約 72 MB）與 `q8_0` model（約 3.6 GB）`~/.local/share/breeze-tts/` へ download・検証、`breeze-server` 子 process 起動、`127.0.0.1` のみ bind（既定 8605、使用中 空 port 自動選択）；起動 / 無効化 / 再起動 / model 切替 提供；DSH 終了時 effect 清理 子 process 停止。前提：glibc ≥ 2.35、AVX2 対応 x86_64 CPU、Vulkan loader（`libvulkan1`、GPU 無時 CPU fallback、非常 遅）。
-- **托管 非対応**：NixOS（`services.dsh-voice` 或 外部 `DSH_VOICE_ENDPOINT` 使用）；macOS / ARM 上流 prebuilt 無；Windows 上流 x64 zip 有、自動托管 未対応、`breeze-server` 手動起動 + `DSH_VOICE_ENDPOINT` 設定 可（model 切替 無効）。
+- **外部 Breeze service（任意 OS）**：設定 file `voice.endpoint` 等 書 或 環境変数 `DSH_VOICE_ENDPOINT` / `DSH_VOICE_ID` / `DSH_VOICE_SERVICE` / `DSH_VOICE_MODEL_STATE` / `DSH_VOICE_DEFAULT_MODEL` / `DSH_VOICE_MODEL_DIRS` 指定。NixOS NixKits `services.dsh-voice` 同 設定 file 生成（Breeze service 管理）、任意 OS 同 schema 手写 可。
+- **設定 file（共通）**：`~/.config/dsh-api-balance/config.json`（`XDG_CONFIG_HOME`、`DSH_API_BALANCE_CONFIG` 上書き可、権限 600 推奨）Breeze 接続既定値：`source`（任意；NixKits 宣言設定 `"nixos"`）、`devMode`（`false` 開発者 mode 強制無効）與 `voice.{endpoint,id,instruction,service,modelState,defaultModel,modelDirs}`。優先順位：環境変数 > 設定 file > 内置既定。NixKits 宣言設定 同 file 生成、非 NixOS 手写 可。
+- **mode 與 設定**：Breeze install / 起動停止 / model 切替 表示 只 plugin 内置托管 mode。設定 file / 環境変数 外部 service 只 音声 service 状態・朗読・clone 音色 表示、model 切替 非表示（model 既定 設定 決定）。NixKits NixOS 宣言設定 與 非 NixOS 手写設定 同経路。内置 無効化 + 外部 service 設定 実 風味 切替 可。
+- **agent 向 prompt**：内置 Breeze 無効 且 NixKits 宣言設定 生成 非時（全 OS 共通）、設定「model」頁 copy 可能 agent 向 prompt 表示。外部 Breeze install / 接続 與 設定 file 作成（schema・検証・license 注意 含）案内。
+- **その他 Linux x64（plugin 管理）**：外部設定 無時、設定 → 音声 → model 頁「本地 Breeze（plugin 托管）」表示。「本地 Breeze download・有効化（license 同意）」click 後、plugin 公式 v0.1.7 `linux-x64-vulkan` runtime（約 72 MB）與 `q8_0` model（約 3.6 GB）`~/.local/share/breeze-tts/` へ download・検証、`breeze-server` 子 process 起動、`127.0.0.1` のみ bind（既定 8605、使用中 空 port 自動選択）；起動 / 無効化 / 再起動 / model 切替 提供；DSH 終了時 effect 清理 子 process 停止。前提：glibc ≥ 2.35、AVX2 対応 x86_64 CPU、Vulkan loader（`libvulkan1`、GPU 無時 CPU fallback、非常 遅）。
+- **plugin 管理 利用不可**：NixOS（設定 file / 外部 service 使用；NixKits `services.dsh-voice` 同 設定 生成、非 NixOS 同 schema 手写 可）；macOS / ARM 上流 prebuilt 無；Windows 上流 x64 zip 有、自動托管 未対応、`breeze-server` 手動起動 + `DSH_VOICE_ENDPOINT` 設定 可（model 切替 無効）。
 - **license**：runtime source Apache 2.0（MP3 encoder LGPL 2.0）；model 重み **BreezeBlue Research and Non-Commercial License**（非商用）。plugin/repo 重み 同梱・再配布 不、公式 GitHub / HuggingFace 自 download・sha256 検証のみ。参照音声 同意 利用者責任。
 - **security**：Breeze service 認証 無、loopback のみ bind、network 公開 不。log `$DSH_HOME/api-balance-breeze.log`（0600）、config `$DSH_HOME/api-balance-breeze.json`（0600）。
 - **Breeze 無時**：用量・余額・状態 通常動作；音声 service 状態 接続不可 表示、設定 管理 Breeze install 可、或「朗読」子標籤「Breeze 不到時 browser 音声 fallback」有効化（fallback 語言 UI 語言 追従）。既定 fallback 無効、朗読 click 時 失敗通知 表示。
@@ -125,7 +127,7 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 ### 概要 與 開発者 mode
 
 - **概要**：設定 第 3 標籤 版・作者・repo・license・DSH 互換範囲・設定 file・開発者 mode 状態 表示。版本号 7 回連続 click（2 秒内、Android 式）隠 開発者 標籤 解放。
-- **開発者 menu**：内側標籤「診断」（旧音声診断：朗読 button 注入 一時停止、DOM / console / plugin 状態 debug 情報 export、開発者 option reset）與「界面」（ピーク / オフピーク 強制、残高 / 使用量 有効・無効 強制 與 debug 数値、界面 debug 情報 與 HUD、button 切替；脱敏 browser login scan 状態：件数・path label・所要時間・階層 のみ、token 値 含 不）。
+- **開発者 menu**：内側標籤「音声」（旧音声診断：朗読 button 注入 一時停止、DOM / console / plugin 状態 debug 情報 export、開発者 option reset）與「界面」（ピーク / オフピーク 強制、残高 / 使用量 有効・無効 強制 與 debug 数値、界面 debug 情報 與 HUD、button 切替；脱敏 browser login scan 状態：件数・path label・所要時間・階層 のみ、token 値 含 不）。
 - **button 表示**：何れ 開発者 option 有効時、設定 button 文字「⚙ 設定」→「開発者モード」変更。option 此 browser localStorage 只 保存。
 - **強制無効**：設定 file `"devMode": false`（NixKits `services.dsh-voice.devMode = false` 宣言的 書込）或 `DSH_API_BALANCE_DEV_MODE=0` 設定時、開発者 標籤 非表示・option 無効、版本号 連打 時 強制無効 旨 只 表示。
 
@@ -158,7 +160,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 
 再現可能 版本 必要 場合 npm 或 NixKits 固定 package 使用。`main` 開発中、再現性 保証 不。
 
-### 方式 C：宣言的（NixOS module、NixKits）
+### 方式 C：宣言的（NixKits module）
 
 ```nix
 {
@@ -179,6 +181,8 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 ```
 
 **方式 A/B 併用 不**——同一 entry id 重複登録。
+
+> 任意 OS 方式 A/B install 可；NixKits NixOS module 只 plugin 與 設定 系統設定 書込（音声部分 同 `config.json`）；非 NixOS 同 設定 schema 音声 service 利用 可。
 
 > 再現性：方式 A npm 精確版本、方式 C Nix 固定；方式 B git 経由 `flake.lock` 固定 無。
 

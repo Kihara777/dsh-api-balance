@@ -41,14 +41,14 @@ test('配置文件读取：路径覆盖、voice 字段、source 标记与非法 
     writeFileSync(configPath, JSON.stringify({
       source: 'nixos',
       devMode: false,
-      voice: { endpoint: 'http://127.0.0.1:8605', id: 'g41', instruction: 'calm', service: 'breeze-tts', defaultModel: '/m/q8.gguf', modelDirs: '/m', modelState: '/m/sel' },
+      voice: { endpoint: 'http://127.0.0.1:8605', id: 'my-voice', instruction: 'calm', service: 'breeze-tts', defaultModel: '/m/q8.gguf', modelDirs: '/m', modelState: '/m/sel' },
     }))
     cfg = api.readPluginConfig()
     assert.equal(cfg.exists, true)
     assert.equal(cfg.source, 'nixos')
     assert.equal(cfg.devMode, false)
     assert.equal(cfg.voice.endpoint, 'http://127.0.0.1:8605')
-    assert.equal(cfg.voice.id, 'g41')
+    assert.equal(cfg.voice.id, 'my-voice')
     assert.equal(cfg.voice.instruction, 'calm')
     assert.equal(cfg.voice.defaultModel, '/m/q8.gguf')
     writeFileSync(configPath, '{not json')
@@ -77,6 +77,10 @@ test('兼容设计静态约束：配置文件、env 优先、外部隐藏模型�
   assert.ok(client.includes('voice.agentPromptText'))
   assert.ok(client.includes('voice.agentPromptCopy'))
   assert.ok(client.includes('voice.agentPromptCopyFailed'))
-  assert.ok(client.includes('managedInfo.platform !== "linux" || managedInfo.nixos !== true'))
+	// 2026-12-23：提示词不再按 NixOS / 平台排除（NixKits 只生成同一份配置，非 NixOS 同样友好）。
+	const promptStart = client.indexOf('const showAgentPrompt =')
+	const promptBlock = client.slice(promptStart, client.indexOf(';', promptStart) + 1)
+	assert.ok(promptBlock.includes('managedInfo !== null') && promptBlock.includes('declarative !== true'))
+	assert.ok(!promptBlock.includes('nixos'))
   assert.ok(client.includes('showModelControls'), '外部模式应隐藏模型切换控件')
 })
