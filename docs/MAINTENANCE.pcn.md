@@ -4,6 +4,19 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T09:52:00+09:00
+
+**摘要**：session 切替後 使用量 ring 消失 修正——配置 自己修復、composer scope 限定、native ring fallback
+
+- 構造的根因：ring button React node composer dock 移動 原生 ContextMeter 置換。旧 logic 弱點 3：① `findOriginalMeterRoot()` 全 document `querySelector`、多 composer/過渡期 別 ring 可能；② 原生 ring 找到時 才 `MutationObserver` 設置、session 切替時 ring 未 mount/置換中 配置 放棄、再試行 無；③ CSS 原生 ring/trigger 無条件 非表示、替代 button DOM 不在（null 返却・slot 未描画・node 消失）時 位置 空。refresh 再 mount/再配置 所以「refresh 回復」。
+- 修正：検索 現在 composer（`[data-conversation-region="composer"]` / `conversation.composer.bar`）限定；anchor 探索前 composer subtree 観察；1 秒 fallback 再試行；同 composer `[data-dsh-api-balance]` 存在時 のみ composer scope CSS 原生 ring/trigger 隠、無 時 native ring fallback 残。
+- 検証（実 DSH session + 競合注入）：① mount 時 ring 不在 模擬（querySelector ring/dialog selector null）——旧 code button slot 残、新 code observer/timer composer dock 自己修復（`inDock=true, inSlot=false`）；② body 先頭 偽 `.JObwrW_root` 誘餌 置 時 も button 現在 composer 実 ring 直後 配置；③ 替代 button data 属性 外 時 native ring computed display `none` → `flex` 復帰；④ `npm test` 107 項全過（test/meter-placement.test.mjs 3 項追加）；WCAG 監査 95 状態 0 違反 / 0 target size 失敗（報告更新）。
+
+| 提交 | 説明 |
+|------|------|
+| `dde5fed` | fix(client): session 切替後 ring 配置 自己修復 與 native ring 検索 scope 限定 |
+| 本条 | docs(MAINTENANCE): session 切替 ring 消失 修正 與 WCAG 報告 更新 記録 |
+
 ## 2026-12-23T08:56:00+09:00
 
 **摘要**：Interface 設定 可用/棄用 分割、button 固定高 與 overflow 折返、Developer「診断」→「音声」改称

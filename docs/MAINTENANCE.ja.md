@@ -4,6 +4,19 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2026-12-23T09:52:00+09:00
+
+**概要**：セッション切替後に使用量リングが消える問題を修正——配置の自己修復・composer スコープ限定・ネイティブ環フォールバック
+
+- 構造的原因：リングボタンは React ノードを composer dock へ移動してネイティブ ContextMeter を置き換える。旧実装の弱点は 3 点：① `findOriginalMeterRoot()` が文書全体の `querySelector` を使い、複数 composer/遷移中に別の環を掴む可能性；② ネイティブ環を找到できた場合のみ `MutationObserver` を設置したため、セッション切替時に環が未マウント/置換中なら配置を諦め、再試行しなかった；③ CSS がネイティブ環/トリガーを無条件に非表示にするため、代替ボタンが DOM にない（null を返す・スロット未描画・ノード消失）とその位置が空になる。リフレッシュで再マウント・再配置されるため「リフレッシュで回復」となる。
+- 修正：検索を現在の composer（`[data-conversation-region="composer"]` / `conversation.composer.bar`）に限定；アンカーを探す前に composer サブツリーを観察；1 秒フォールバック再試行；同一 composer に `[data-dsh-api-balance]` がある場合だけ composer スコープ CSS でネイティブ環/トリガーを隠し、なければネイティブ環をフォールバックとして残す。
+- 検証（実 DSH セッション + 競合注入）：① マウント時に環が見つからない状況を模擬（querySelector が環/dialog セレクタに null）——旧コードはボタンがスロットに残り、新コードは観察器/タイマーで composer dock へ自己修復（`inDock=true, inSlot=false`）；② body 先頭に偽 `.JObwrW_root` を置いても、ボタンは現在の composer の実リング直後に配置；③ 代替ボタンの data 属性を外すと、ネイティブ環の計算 display が `none` から `flex` に復帰；④ `npm test` 107 項全通過（test/meter-placement.test.mjs 3 項追加）；WCAG 監査 95 状態 0 違反 / 0 ターゲットサイズ失敗（報告更新）。
+
+| コミット | 説明 |
+|------|------|
+| `dde5fed` | fix(client): セッション切替後のリング配置自己修復とネイティブ環検索のスコープ限定 |
+| 本エントリ | docs(MAINTENANCE): セッション切替リング消失修正と WCAG 報告更新を記録 |
+
 ## 2026-12-23T08:56:00+09:00
 
 **概要**：インターフェース設定を利用可能/非推奨に分割、ボタン固定高・オーバーフロー折り返し、開発者の「診断」を「音声」に改称

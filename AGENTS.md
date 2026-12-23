@@ -91,7 +91,7 @@ dsh plugin --profile web add 'github:Kihara777/dsh-api-balance#<40位commit>'
 
 ```bash
 node --check lib/index.js && node --check lib/client.js
-npm test                       # 104 项，node:test（含 WCAG 2.2 AA 报告/源码哈希/静态护栏）
+npm test                       # 107 项，node:test（含 WCAG 2.2 AA 报告/源码哈希/静态护栏）
 npm run audit:wcag             # 改动界面后重跑真实界面 axe 审计并更新报告
 npm pack --dry-run             # 确认 locale/icon/docs/assets 都在包里
 ```

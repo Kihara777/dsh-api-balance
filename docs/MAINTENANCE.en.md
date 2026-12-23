@@ -4,6 +4,19 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T09:52:00+09:00
+
+**Summary**: fix the usage ring vanishing after session switch — self-healing placement, composer scoping and native-ring fallback
+
+- Structural root cause: the ring button replaces the native ContextMeter by moving a React node into the composer dock. Three weak points: (1) `findOriginalMeterRoot()` used a whole-document `querySelector`, so during multi-composer/transitional states it could anchor to another ring; (2) the `MutationObserver` was only installed after a successful lookup, so when the native ring was absent/replaced during a session switch placement was abandoned with no retry; (3) CSS hid the native ring/trigger unconditionally, so whenever our replacement was not in the DOM (returned null, slot not rendered, node lost) the spot was simply empty. A refresh remounts and re-places it, hence "refresh restores".
+- Fix: scope the lookup to the current composer (`[data-conversation-region="composer"]` / `conversation.composer.bar`); observe the composer subtree before looking up the anchor; retry every 1s as a fallback; hide the native ring/trigger only when `[data-dsh-api-balance]` exists in the same composer via composer-scoped CSS, otherwise keep the native ring as fallback.
+- Verification (live DSH session + injected race): (1) simulated an anchor missing at mount (querySelector returned null for ring/dialog selectors) — old code left the button in the slot, new code returned it to the composer dock via observer/timer (`inDock=true, inSlot=false`); (2) with a fake `.JObwrW_root` decoy at body start, the button still landed after the real native ring in the current composer; (3) removing our button's data marker restored the native ring computed display from `none` to `flex`; (4) `npm test` 107 pass (new test/meter-placement.test.mjs, 3 tests); WCAG audit 95 states 0 violations / 0 target-size failures with updated report.
+
+| Commit | Description |
+|------|------|
+| `dde5fed` | fix(client): self-heal ring placement after session switch and scope native meter lookup |
+| this entry | docs(MAINTENANCE): record session-switch ring fix and WCAG report refresh |
+
 ## 2026-12-23T08:56:00+09:00
 
 **Summary**: Interface settings split into Available/Deprecated tabs, buttons fixed height with overflow ellipsis, Developer "Debug" tab renamed to Voice

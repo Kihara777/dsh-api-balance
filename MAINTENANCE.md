@@ -4,6 +4,19 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-23T09:52:00+09:00
+
+**摘要**：修复切换会话后用量环消失——定位自愈、作用域限定与原生环兜底
+
+- 根因（结构性）：圆环按钮是通过把 React 节点搬进 composer dock 来替代原生 ContextMeter 的。旧逻辑有三处薄弱：① `findOriginalMeterRoot()` 全页 `querySelector`，多 composer/过渡期可能锚到别的环；② 只有成功找到原生环后才挂 `MutationObserver`，会话切换时原生环尚未挂载/被替换就直接放弃，之后没有重试；③ CSS 无条件隐藏原生环/触发器，一旦替代按钮不在（返回 null、插槽未渲染或节点丢失）整个位置就空了。刷新会重新挂载并重新就位，所以「刷新即恢复」。
+- 修复：查找限定在当前 composer（`[data-conversation-region="composer"]` / `conversation.composer.bar`）；先观察 composer 子树再找锚点；1 秒兜底重试；仅当同 composer 存在 `[data-dsh-api-balance]` 时才用 composer 作用域规则隐藏原生环/触发器，否则保留原生环兜底。
+- 验证（真实 DSH 会话 + 注入模拟竞态）：① 模拟挂载时找不到原生环（临时让 querySelector 对环/dialog 返回 null），旧代码按钮留在 slot，新代码在定时器/观察器后自动回到 composer dock（`inDock=true, inSlot=false`）；② body 前置伪 `.JObwrW_root` 诱饵时，按钮仍落在当前 composer 的原生环之后；③ 去掉替代按钮的 data 标记后，原生环计算样式由 `none` 恢复为 `flex`（兜底可见）；④ `npm test` 107 项全过（新增 test/meter-placement.test.mjs 3 项）；WCAG 审计 95 状态 0 违规 / 0 目标尺寸失败（报告已更新）。
+
+| 提交 | 说明 |
+|------|------|
+| `dde5fed` | fix(client): 切换会话后圆环自愈并限定原生环查找范围 |
+| 本条目 | docs(MAINTENANCE): 记录切换会话圆环消失修复与 WCAG 报告刷新 |
+
 ## 2026-12-23T08:56:00+09:00
 
 **摘要**：界面设置分可用/弃用标签、按钮固定高度并折叠溢出文字、开发者内标签改名语音
