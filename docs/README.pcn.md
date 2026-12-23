@@ -1,6 +1,7 @@
+![用量環 icon](../assets/icon-180.png)
+
 # 用量環（dsh-api-balance）
 
-<img src="../assets/icon-180.png" alt="用量环图标" width="96" height="96" align="right" />
 
 [中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | 偽中国語
 
@@ -14,7 +15,7 @@ API 用量残高插件（DeepSeek Harness）——webui 用量圓環（送信按
 |------|-----|
 | 類型 | DSH Host + Client 插件 |
 | package 名 | `@kihara777/dsh-api-balance` |
-| 版 | `0.3.0-rc.4.1` |
+| 版 | `0.3.0-rc.4.2` |
 | 許可 | MITNC-1.0 |
 | 作者 | 狐莉和小爪 |
 | 數據來源 | DeepSeek 公式 `GET /user/balance`（API 鍵認証）+ platform 制御台用量 API（platform 会話 token 認証） |
@@ -105,11 +106,19 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 - **Breeze 無時**：用量・余額・状態 通常動作；音声 service 状態 接続不可 表示、設定 管理 Breeze install 可、或「朗読」子標籤「Breeze 不到時 browser 音声 fallback」有効化（fallback 語言 UI 語言 追従）。既定 fallback 無効、朗読 click 時 失敗通知 表示。
 - **上級**：`DSH_BREEZE_DATA_DIR` data dir 上書き；`DSH_BREEZE_BINARY` local `breeze-server` 指定 時 runtime download 省略 可（test/上級 deploy 向）。
 
-### 界面截图（偽中国語）
+### 界面截图（偽中国語・暗色）
 
-| 残高 panel | 音声設定 | 概要 |
-|---|---|---|
-| <img src="screenshots/panel-zh.png" width="240" alt="残高 panel" /> | <img src="screenshots/voice-zh.png" width="240" alt="音声設定" /> | <img src="screenshots/about-zh.png" width="240" alt="概要" /> |
+**残高 panel**
+
+![残高 panel](screenshots/panel-zh.png)
+
+**音声設定**
+
+![音声設定](screenshots/voice-zh.png)
+
+**概要**
+
+![概要](screenshots/about-zh.png)
 
 - **托管経路 検証（2026-12-23）**：Debian 12 container（非 NixOS Linux x64）実 download→起動→MP3 合成 検証（CPU backend）。[breeze-managed-validation.md](breeze-managed-validation.md) 参照。
 
@@ -135,7 +144,7 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 ```bash
 dsh plugin --profile web add @kihara777/dsh-api-balance
 # 版本固定 場合
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.1
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.2
 ```
 
 package 的 `dsh.bundle` `cordis.patch.yml` 指、導入後 profile layer 有効化。
@@ -154,7 +163,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
-    # 安定版：NixKits npm package 固定（0.3.0-rc.4.1）
+    # 安定版：NixKits npm package 固定（0.3.0-rc.4.2）
     package = pkgs.dsh-api-balance;
     # 最新版/本地開発：GitHub main 自 build
     # package = pkgs.dsh-api-balance-unstable;

@@ -1,6 +1,7 @@
+![使用量リング アイコン](../assets/icon-180.png)
+
 # 使用量リング（dsh-api-balance）
 
-<img src="../assets/icon-180.png" alt="用量环图标" width="96" height="96" align="right" />
 
 [中文](README.md) | [English](README.en.md) | 日本語 | [偽中国語](README.pcn.md)
 
@@ -14,7 +15,7 @@ API 使用量残高プラグイン（DeepSeek Harness）——webui の使用量
 |------|-----|
 | タイプ | DSH Host + Client プラグイン |
 | パッケージ名 | `@kihara777/dsh-api-balance` |
-| バージョン | `0.3.0-rc.4.1` |
+| バージョン | `0.3.0-rc.4.2` |
 | ライセンス | MITNC-1.0 |
 | 作者 | 狐莉和小爪 |
 | データソース | DeepSeek 公式 `GET /user/balance`（API キー認証）+ プラットフォームコンソール使用量 API（プラットフォームセッショントークン認証） |
@@ -105,11 +106,19 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 - **Breeze がない場合**：使用量・残高・状態は通常どおり動作。音声サービス状態は接続不可を表示し、設定から管理 Breeze をインストール可能。または「朗読」で「Breeze 不到時のブラウザ音声フォールバック」を有効にする（フォールバック言語は UI 言語に追従）。既定はフォールバック無効で、朗読を押すと失敗通知が出る。
 - **上級者向け**：`DSH_BREEZE_DATA_DIR` でデータディレクトリを上書き；`DSH_BREEZE_BINARY` でローカルの `breeze-server` を指定しランタイムダウンロードを省略可能（テスト/上級デプロイ向け）。
 
-### 界面截图（日本語）
+### スクリーンショット（日本語・ダークテーマ）
 
-| 残高パネル | 音声設定 | 概要 |
-|---|---|---|
-| <img src="screenshots/panel-ja.png" width="240" alt="残高パネル" /> | <img src="screenshots/voice-ja.png" width="240" alt="音声設定" /> | <img src="screenshots/about-ja.png" width="240" alt="概要" /> |
+**残高パネル**
+
+![残高パネル](screenshots/panel-ja.png)
+
+**音声設定**
+
+![音声設定](screenshots/voice-ja.png)
+
+**概要**
+
+![概要](screenshots/about-ja.png)
 
 - **托管経路の検証（2026-12-23）**：Debian 12 コンテナ（非 NixOS Linux x64）で実ダウンロード→起動→MP3 合成を検証（CPU バックエンド）。[breeze-managed-validation.md](breeze-managed-validation.md) を参照。
 
@@ -135,7 +144,7 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 ```bash
 dsh plugin --profile web add @kihara777/dsh-api-balance
 # バージョンを固定する場合
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.1
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.2
 ```
 
 パッケージの `dsh.bundle` が `cordis.patch.yml` を指すため、導入後は profile の layer として有効化される。
@@ -154,7 +163,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
-    # 安定版：NixKits が npm パッケージを固定（0.3.0-rc.4.1）
+    # 安定版：NixKits が npm パッケージを固定（0.3.0-rc.4.2）
     package = pkgs.dsh-api-balance;
     # 最新版/ローカル開発：GitHub main からビルド
     # package = pkgs.dsh-api-balance-unstable;

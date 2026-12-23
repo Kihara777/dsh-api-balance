@@ -1,6 +1,7 @@
+![用量环图标](../assets/icon-180.png)
+
 # 用量环（dsh-api-balance）
 
-<img src="../assets/icon-180.png" alt="用量环图标" width="96" height="96" align="right" />
 
 中文 | [English](README.en.md) | [日本語](README.ja.md) | [偽中国語](README.pcn.md)
 
@@ -14,7 +15,7 @@ API 用量余额插件（DeepSeek Harness）——在 webui 用量圆圈（发�
 |------|-----|
 | 类型 | DSH Host + Client 插件 |
 | 包名 | `@kihara777/dsh-api-balance` |
-| 版本 | `0.3.0-rc.4.1` |
+| 版本 | `0.3.0-rc.4.2` |
 | 许可 | MITNC-1.0 |
 | 作者 | 狐莉和小爪 |
 | 数据源 | DeepSeek 官方 `GET /user/balance`（API key 认证）+ 平台控制台用量接口（平台会话令牌认证） |
@@ -105,11 +106,19 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 - **没有 Breeze 时**：用量、余额、状态页照常工作；语音服务状态显示「连不上」，设置里可安装托管 Breeze，或到「朗读」子标签打开「Breeze 连不上时回落浏览器语音」（回落语言跟随界面语言）；默认回落关闭，点朗读会弹失败提示。
 - **高级**：`DSH_BREEZE_DATA_DIR` 覆盖数据目录；`DSH_BREEZE_BINARY` 指向自带 `breeze-server` 可跳过运行时下载（测试/高级部署）。
 
-### 界面截图（中文）
+### 界面截图（中文，暗色）
 
-| 余额面板 | 语音设置 | 关于 |
-|---|---|---|
-| <img src="screenshots/panel-zh.png" width="240" alt="余额面板" /> | <img src="screenshots/voice-zh.png" width="240" alt="语音设置" /> | <img src="screenshots/about-zh.png" width="240" alt="关于" /> |
+**余额面板**
+
+![余额面板](screenshots/panel-zh.png)
+
+**语音设置**
+
+![语音设置](screenshots/voice-zh.png)
+
+**关于**
+
+![关于](screenshots/about-zh.png)
 
 - **托管路径验证（2026-12-23）**：Debian 12 容器（非 NixOS Linux x64）完成真实下载→启动→MP3 合成端到端验证（CPU 后端），见 [breeze-managed-validation.md](breeze-managed-validation.md)。
 
@@ -135,7 +144,7 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 ```bash
 dsh plugin --profile web add @kihara777/dsh-api-balance
 # 或锁定版本
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.1
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.2
 ```
 
 包内 `dsh.bundle` 指向 `cordis.patch.yml`，安装后即作为 profile 的一个 layer 激活。
@@ -154,7 +163,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
-    # 稳定：NixKits 从 npm 包锁定（0.3.0-rc.4.1）
+    # 稳定：NixKits 从 npm 包锁定（0.3.0-rc.4.2）
     package = pkgs.dsh-api-balance;
     # 尝鲜/本地开发：从 GitHub main 构建
     # package = pkgs.dsh-api-balance-unstable;

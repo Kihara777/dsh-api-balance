@@ -1,6 +1,7 @@
+![Usage ring icon](../assets/icon-180.png)
+
 # Usage ring (dsh-api-balance)
 
-<img src="../assets/icon-180.png" alt="用量环图标" width="96" height="96" align="right" />
 
 [中文](README.md) | English | [日本語](README.ja.md) | [偽中国語](README.pcn.md)
 
@@ -14,7 +15,7 @@ API usage balance plugin (DeepSeek Harness) — adds a 「Usage / Balance」 tab
 |------|-----|
 | Type | DSH Host + Client plugin |
 | Package name | `@kihara777/dsh-api-balance` |
-| Version | `0.3.0-rc.4.1` |
+| Version | `0.3.0-rc.4.2` |
 | License | MITNC-1.0 |
 | Author | 狐莉和小爪 |
 | Data sources | DeepSeek official `GET /user/balance` (API-key auth) + the platform console usage API (platform session token auth) |
@@ -105,11 +106,19 @@ Speech needs a local Breeze-TTS-2 service (compatible `/v1/audio/speech`):
 - **Without Breeze**: usage, balance and status still work; the voice service status shows unreachable, Settings offers managed Breeze installation, or enable "browser-voice fallback when Breeze is unreachable" under Playback (fallback language follows the UI language). Fallback is off by default; clicking read shows a failure toast.
 - **Advanced**: `DSH_BREEZE_DATA_DIR` overrides the data dir; `DSH_BREEZE_BINARY` points at a local `breeze-server` to skip the runtime download (testing/advanced deployments).
 
-### 界面截图（English）
+### Screenshots (English, dark theme)
 
-| Balance panel | Voice settings | About |
-|---|---|---|
-| <img src="screenshots/panel-en.png" width="240" alt="Balance panel" /> | <img src="screenshots/voice-en.png" width="240" alt="Voice settings" /> | <img src="screenshots/about-en.png" width="240" alt="About" /> |
+**Balance panel**
+
+![Balance panel](screenshots/panel-en.png)
+
+**Voice settings**
+
+![Voice settings](screenshots/voice-en.png)
+
+**About**
+
+![About](screenshots/about-en.png)
 
 - **Managed-path validation (2026-12-23)**: end-to-end download → start → MP3 synthesis verified in a Debian 12 container (non-NixOS Linux x64, CPU backend); see [breeze-managed-validation.md](breeze-managed-validation.md).
 
@@ -135,7 +144,7 @@ Three routes are supported — **pick one**; all register the same `api-balance`
 ```bash
 dsh plugin --profile web add @kihara777/dsh-api-balance
 # or pin the version
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.1
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.2
 ```
 
 The package's `dsh.bundle` points at `cordis.patch.yml`, so it activates as a profile layer once installed.
@@ -154,7 +163,7 @@ Use npm or the NixKits pinned package when you need reproducibility; `main` is u
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
-    # stable: NixKits pins the npm package (0.3.0-rc.4.1)
+    # stable: NixKits pins the npm package (0.3.0-rc.4.2)
     package = pkgs.dsh-api-balance;
     # bleeding edge / local: built from GitHub main
     # package = pkgs.dsh-api-balance-unstable;

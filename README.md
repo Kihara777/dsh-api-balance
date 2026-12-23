@@ -1,6 +1,6 @@
-# 用量环（dsh-api-balance）
+![用量环图标](assets/icon-180.png)
 
-<img src="assets/icon-180.png" alt="用量环图标" width="96" height="96" align="right" />
+# 用量环（dsh-api-balance）
 
 中文 | [English](docs/README.en.md) | [日本語](docs/README.ja.md) | [偽中国語](docs/README.pcn.md)
 
@@ -8,11 +8,19 @@
 
 作者：狐莉和小爪。DeepSeek Harness 的 API 用量余额插件「用量环」——在 webui 用量圆环与弹出面板中查看账户余额、用量明细、消耗图表、服务状态，并支持本地 Breeze 语音播报。
 
-### 界面截图（中文）
+### 界面截图（中文，暗色主题）
 
-| 余额面板 | 语音设置 | 关于 |
-|---|---|---|
-| <img src="docs/screenshots/panel-zh.png" width="240" alt="余额面板" /> | <img src="docs/screenshots/voice-zh.png" width="240" alt="语音设置" /> | <img src="docs/screenshots/about-zh.png" width="240" alt="关于" /> |
+**余额面板**
+
+![余额面板](docs/screenshots/panel-zh.png)
+
+**语音设置**
+
+![语音设置](docs/screenshots/voice-zh.png)
+
+**关于**
+
+![关于](docs/screenshots/about-zh.png)
 
 其他语言截图：[English](docs/screenshots/panel-en.png) · [日本語](docs/screenshots/panel-ja.png)（页面内嵌见 [docs/README.en.md](docs/README.en.md) / [docs/README.ja.md](docs/README.ja.md)）。
 
@@ -25,7 +33,7 @@
 ```bash
 dsh plugin --profile web add @kihara777/dsh-api-balance
 # 或锁定版本
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.1
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.2
 ```
 
 包内 `dsh.bundle` 指向 `cordis.patch.yml`，安装后即作为 profile 的一个 layer 激活。
@@ -42,7 +50,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 ### 声明式安装（NixOS / NixKits）
 
 NixOS 用户可经 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.dsh` 模块声明式安装——
-`pkgs.dsh-api-balance` 从 npm 包锁定（0.3.0-rc.4.1），`pkgs.dsh-api-balance-unstable` 从 GitHub `main` 构建：
+`pkgs.dsh-api-balance` 从 npm 包锁定（0.3.0-rc.4.2），`pkgs.dsh-api-balance-unstable` 从 GitHub `main` 构建：
 
 ```nix
 {
@@ -112,7 +120,7 @@ npm test                          # node:test 全套测试
 | `icon.svg`、`assets/icon-180.png` | 用量环图标（插件管理器 / 市场卡片） |
 | `test/` | node:test 测试；`test/localization.test.mjs` 覆盖三语键与错误码映射 |
 
-当前发布为 `0.3.0-rc.4.1`（当前 DSH `0.3.0-rc.4` 的修复版）；`main` 是持续开发分支，release 快照在 `release/v0.3.0-rc.4.1` 分支与 `v0.3.0-rc.4.1` tag。
+当前发布为 `0.3.0-rc.4.2`（当前 DSH `0.3.0-rc.4` 的修复版）；`main` 是持续开发分支，release 快照在 `release/v0.3.0-rc.4.2` 分支与 `v0.3.0-rc.4.2` tag。
 
 ## 许可
 
