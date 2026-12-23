@@ -139,7 +139,7 @@ DeepSeek 现行峰谷计费规则（官方定价页脚注）为：**高峰 = 周
 
 ## 安装
 
-三种方式，**择一即可**——它们都会注册同一个 `api-balance` entry id，不要叠加。
+四种方式，**择一即可**——它们都会注册同一个 `api-balance` entry id，不要叠加。
 
 ### 方式 A：npm（推荐）
 
@@ -180,11 +180,18 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 }
 ```
 
-**不要与方式 A/B 同时使用**——两者注册同一 entry id 会重复。
+**不要与方式 A/B/D 同时使用**——注册同一 entry id 会重复。
 
 > 任何系统都可以用方式 A/B 安装；NixKits 的 NixOS 模块只负责把插件与配置写进系统配置（语音部分就是同一份 `config.json`），非 NixOS 使用同一份配置 schema 接入语音服务。
 
 > 版本可复现性：方式 A 走 npm 精确版本，方式 C 由 Nix 锁定；方式 B 的 git 解析不受 `flake.lock` 约束。
+
+### 方式 D：插件索引（DSH 发现页）
+
+在 DSH 打开「插件 → 实验性插件 → 自定义插件索引」，进入「发现」→「添加索引源」：
+`https://kihara777.github.io/NixKits/index.json`，然后搜索「用量环」或 `@kihara777/dsh-api-balance` 并安装（确认框的版本来源应为 npm 注册表）。
+
+**不要与方式 A/B/C 同时使用**——注册同一 entry id 会重复。
 
 ## 注意
 

@@ -139,7 +139,7 @@ The product UI has completed a **WCAG 2.2 AA** self-audit (axe-core scans plus k
 
 ## Install
 
-Three routes are supported — **pick one**; all register the same `api-balance` entry id.
+Four routes are supported — **pick one**; all register the same `api-balance` entry id.
 
 ### Route A: npm (recommended)
 
@@ -180,11 +180,18 @@ Use npm or the NixKits pinned package when you need reproducibility; `main` is u
 }
 ```
 
-**Do not combine with route A/B** — both register the same entry id and would duplicate it.
+**Do not combine with route A/B/D** — they register the same entry id and would duplicate it.
 
 > Any OS can install via route A/B; the NixKits NixOS module only writes the plugin and config into the system configuration (for voice it is the same `config.json`), and non-NixOS users use the same config schema for the voice service.
 
 > Reproducibility: route A installs an exact npm version, route C is pinned by Nix; route B resolves through git and is not locked by `flake.lock`.
+
+### Route D: plugin index (DSH Discover)
+
+In DSH open **Plugins → Experimental plugins → Custom plugin indexes**, go to **Discover → Add index source**:
+`https://kihara777.github.io/NixKits/index.json`, then search for `@kihara777/dsh-api-balance` and install (the confirmation source should be the npm registry).
+
+**Do not combine with route A/B/C** — they register the same entry id and would duplicate it.
 
 ## Notes
 

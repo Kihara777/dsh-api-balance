@@ -26,7 +26,7 @@
 
 ## 安装
 
-三种方式任选其一（都会注册同一个 `api-balance` entry id，**不可叠加**）。
+四种方式任选其一（都会注册同一个 `api-balance` entry id，**不可叠加**）。
 
 ### npm（推荐）
 
@@ -66,6 +66,11 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 ```
 
 详见[完整文档](docs/README.md#安装)；智能体部署指南见 [`AGENTS.md`](AGENTS.md)。
+
+### 插件索引（DSH 发现页）
+
+在 DSH 打开「插件 → 实验性插件 → 自定义插件索引」，进入「发现」→「添加索引源」：
+`https://kihara777.github.io/NixKits/index.json`，然后搜索「用量环」或 `@kihara777/dsh-api-balance` 并安装（确认框的版本来源应为 npm 注册表）。
 
 ### 语音（可选）
 

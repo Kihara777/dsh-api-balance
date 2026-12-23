@@ -139,7 +139,7 @@ DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜
 
 ## 導入
 
-3 方式 中 **一 選択**——何れ 同一 `api-balance` entry id 登録、併用 不。
+4 方式 中 **一 選択**——何れ 同一 `api-balance` entry id 登録、併用 不。
 
 ### 方式 A：npm（推奨）
 
@@ -180,11 +180,18 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 }
 ```
 
-**方式 A/B 併用 不**——同一 entry id 重複登録。
+**方式 A/B/D 併用 不**——同一 entry id 重複登録。
 
 > 任意 OS 方式 A/B install 可；NixKits NixOS module 只 plugin 與 設定 系統設定 書込（音声部分 同 `config.json`）；非 NixOS 同 設定 schema 音声 service 利用 可。
 
 > 再現性：方式 A npm 精確版本、方式 C Nix 固定；方式 B git 経由 `flake.lock` 固定 無。
+
+### 方式 D：plugin index（DSH 発見頁）
+
+DSH「plugin → 実験的 plugin → 自訂 plugin index」開、**発見 → index source 追加**：
+`https://kihara777.github.io/NixKits/index.json`、`@kihara777/dsh-api-balance` 検索 安裝（確認框 version 来源 npm registry 確認）。
+
+**方式 A/B/C 併用 不**——同一 entry id 重複登録。
 
 ## 注意
 
