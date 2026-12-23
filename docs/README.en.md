@@ -15,7 +15,7 @@ API usage balance plugin (DeepSeek Harness) — adds a 「Usage / Balance」 tab
 |------|-----|
 | Type | DSH Host + Client plugin |
 | Package name | `@kihara777/dsh-api-balance` |
-| Version | `0.3.0-rc.4.2` |
+| Version | `0.3.0-rc.4.3` |
 | License | MITNC-1.0 |
 | Author | 狐莉和小爪 |
 | Data sources | DeepSeek official `GET /user/balance` (API-key auth) + the platform console usage API (platform session token auth) |
@@ -146,7 +146,7 @@ Four routes are supported — **pick one**; all register the same `api-balance` 
 ```bash
 dsh plugin --profile web add @kihara777/dsh-api-balance
 # or pin the version
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.2
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.3
 ```
 
 The package's `dsh.bundle` points at `cordis.patch.yml`, so it activates as a profile layer once installed.
@@ -165,7 +165,7 @@ Use npm or the NixKits pinned package when you need reproducibility; `main` is u
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
-    # stable: NixKits pins the npm package (0.3.0-rc.4.2)
+    # stable: NixKits pins the npm package (0.3.0-rc.4.3)
     package = pkgs.dsh-api-balance;
     # bleeding edge / local: built from GitHub main
     # package = pkgs.dsh-api-balance-unstable;

@@ -15,7 +15,7 @@ API 使用量残高プラグイン（DeepSeek Harness）——webui の使用量
 |------|-----|
 | タイプ | DSH Host + Client プラグイン |
 | パッケージ名 | `@kihara777/dsh-api-balance` |
-| バージョン | `0.3.0-rc.4.2` |
+| バージョン | `0.3.0-rc.4.3` |
 | ライセンス | MITNC-1.0 |
 | 作者 | 狐莉和小爪 |
 | データソース | DeepSeek 公式 `GET /user/balance`（API キー認証）+ プラットフォームコンソール使用量 API（プラットフォームセッショントークン認証） |
@@ -146,7 +146,7 @@ DeepSeek の現行ピーク/オフピーク課金ルール（公式価格ペー�
 ```bash
 dsh plugin --profile web add @kihara777/dsh-api-balance
 # バージョンを固定する場合
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.2
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.3
 ```
 
 パッケージの `dsh.bundle` が `cordis.patch.yml` を指すため、導入後は profile の layer として有効化される。
@@ -165,7 +165,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
-    # 安定版：NixKits が npm パッケージを固定（0.3.0-rc.4.2）
+    # 安定版：NixKits が npm パッケージを固定（0.3.0-rc.4.3）
     package = pkgs.dsh-api-balance;
     # 最新版/ローカル開発：GitHub main からビルド
     # package = pkgs.dsh-api-balance-unstable;

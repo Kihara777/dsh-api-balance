@@ -33,7 +33,7 @@
 ```bash
 dsh plugin --profile web add @kihara777/dsh-api-balance
 # 或锁定版本
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.2
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.3
 ```
 
 包内 `dsh.bundle` 指向 `cordis.patch.yml`，安装后即作为 profile 的一个 layer 激活。
@@ -50,7 +50,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 ### 声明式安装（NixKits）
 
 可以通过 [NixKits](https://github.com/Kihara777/NixKits) 的 `nixkits.dsh` 模块声明式安装。NixKits 的 NixOS 模块只负责把插件与配置写进系统配置；任何系统也都可以用下面的 npm / GitHub 方式安装，语音配置仍是同一份 `config.json`。
-`pkgs.dsh-api-balance` 从 npm 包锁定（0.3.0-rc.4.2），`pkgs.dsh-api-balance-unstable` 从 GitHub `main` 构建：
+`pkgs.dsh-api-balance` 从 npm 包锁定（0.3.0-rc.4.3），`pkgs.dsh-api-balance-unstable` 从 GitHub `main` 构建：
 
 ```nix
 {
@@ -125,7 +125,7 @@ npm test                          # node:test 全套测试
 | `icon.svg`、`assets/icon-180.png` | 用量环图标（插件管理器 / 市场卡片） |
 | `test/` | node:test 测试；`test/localization.test.mjs` 覆盖三语键与错误码映射 |
 
-当前发布为 `0.3.0-rc.4.2`（当前 DSH `0.3.0-rc.4` 的修复版）；`main` 是持续开发分支，release 快照在 `release/v0.3.0-rc.4.2` 分支与 `v0.3.0-rc.4.2` tag。
+当前发布为 `0.3.0-rc.4.3`（当前 DSH `0.3.0-rc.4` 的修复版）；`main` 是持续开发分支，release 快照在 `release/v0.3.0-rc.4.3` 分支与 `v0.3.0-rc.4.3` tag。
 
 ## 许可
 
