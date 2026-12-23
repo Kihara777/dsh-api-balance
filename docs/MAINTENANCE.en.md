@@ -4,6 +4,20 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-23T10:20:00+09:00
+
+**Summary**: fix voice status and copy — remove "backend not measured", neutralize NixOS wording, drop G41 voice
+
+- Status: when healthy but backend logs are unavailable, show plain "OK"/"正常" (all three languages) with normal color; the confusing "(backend not measured)" parenthetical is gone.
+- NixOS wording neutralized: docs describe the NixKits module as generating the same `config.json` (and managing the Breeze service), with non-NixOS users free to hand-write the same schema; "Use default voice (NixOS)" loses NixOS; clone hint no longer mentions Nix store; agent-prompt description and step 5 drop NixOS-specific claims, and the prompt is no longer hidden by platform/NixOS (only hidden when managed is enabled or config is declarative); managed-NixOS hints and breeze-runtime error text updated too.
+- G41: removed "local G41 voice" from the greeting hint; the current-voice label no longer exposes the configured default voice id (private local content); all g41 references in README/four-language docs/AGENTS/index comments and test fixtures are gone.
+- Verification: live Chinese panel — Model shows "正常" with no parenthetical; Voice shows "当前音色：默认", "使用默认音色", clone hint "不会写入项目或仓库", and no G41/NixOS/Nix store; `npm test` 111 pass (new test/description-neutrality.test.mjs, 4 tests); WCAG audit 95 states 0 violations / 0 target-size failures with updated report.
+
+| Commit | Description |
+|------|------|
+| `93b513d` | fix(copy): remove backend-not-measured parenthetical, neutralize NixOS wording, remove G41 voice |
+| this entry | docs(MAINTENANCE): record copy neutrality changes and WCAG report refresh |
+
 ## 2026-12-23T09:52:00+09:00
 
 **Summary**: fix the usage ring vanishing after session switch — self-healing placement, composer scoping and native-ring fallback

@@ -1,8 +1,8 @@
 {
   "standard": "WCAG 2.2 AA",
   "result": "pass",
-  "generatedAt": "2026-12-23T00:49:51.647Z",
-  "sourceHash": "53c291d365b0cbe17cd3b5b11af561df9f3588f03b831a7e63a185311ae81a7b",
+  "generatedAt": "2026-12-23T01:16:27.581Z",
+  "sourceHash": "3d872607c46ecfc875022a06af8cab486731ebc99c33a1ee696dd598b7f18551",
   "environment": {
     "node": "v24.22.1",
     "platform": "linux",
@@ -56,7 +56,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {
@@ -144,7 +144,7 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {
@@ -304,7 +304,7 @@
       "lang": "en",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 8,
+      "incompleteContrast": 7,
       "targetSizeFailures": []
     },
     {
@@ -336,7 +336,7 @@
       "lang": "en",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {
@@ -368,7 +368,7 @@
       "lang": "en",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 2,
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {
@@ -392,7 +392,7 @@
       "lang": "en",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 8,
+      "incompleteContrast": 7,
       "targetSizeFailures": []
     },
     {
@@ -560,7 +560,7 @@
       "lang": "ja",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {
@@ -632,7 +632,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {
@@ -640,7 +640,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 2,
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {
@@ -664,7 +664,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {
@@ -720,7 +720,7 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {
@@ -752,7 +752,7 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {

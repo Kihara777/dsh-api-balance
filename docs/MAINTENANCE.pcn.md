@@ -4,6 +4,21 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-23T10:20:00+09:00
+
+**摘要**：修正 音声 status 與 文言——削除「后端没量到」、NixOS 表現 中立化、G41 声線 除去
+
+- status：健康 且 backend log 未取得 時 「正常」 のみ 表示（三語言 同期）、「（后端没量到）」 括弧 廃止、正常色 使用。
+- NixOS 表現 中立化：docs NixKits module 同 `config.json` 生成 だけ（Breeze service 管理者 NixKits）記載、非 NixOS 同 schema 手写 可。
+- 「使用默认音色（NixOS）」 NixOS 削除、clone 説明 Nix store 削除、agent prompt 説明 與 手順 5 NixOS 固有 表現 削除、prompt platform/NixOS 非表示 不（管理有効・宣言設定 時 のみ 非表示）、NixOS 管理 hint 與 breeze-runtime error 文 更新。
+- G41：挨拶 hint「本地 G41 声線」削除、現在音色 設定済 default 音色 id（私有 local 内容）表示 不。README/四語言 docs/AGENTS/index comment/test fixture g41 全削除。
+- 検証：実 panel 中国語 model 頁「正常」括弧無、音色頁「当前音色：默认」「使用默认音色」、clone 説明「不会写入项目或仓库」、G41/NixOS/Nix store 無；`npm test` 111 項全過（test/description-neutrality.test.mjs 4 項追加）；WCAG 監査 95 状態 0 違反 / 0 target size 失敗、報告 更新済。
+
+| 提交 | 説明 |
+|------|------|
+| `93b513d` | fix(copy): 未計測括弧削除、NixOS 表現 中立化、G41 声線 除去 |
+| 本条 | docs(MAINTENANCE): 文言 中立化 與 WCAG 報告 更新 記録 |
+
 ## 2026-12-23T09:52:00+09:00
 
 **摘要**：session 切替後 使用量 ring 消失 修正——配置 自己修復、composer scope 限定、native ring fallback
