@@ -16,7 +16,7 @@ API usage balance plugin (DeepSeek Harness) — adds a 「Usage / Balance」 tab
 | Type | DSH Host + Client plugin |
 | Package name | `@kihara777/dsh-api-balance` |
 | Version | `0.3.0-rc.4.3` |
-| License | MITNC-1.0 |
+| License | MITNC-1.1 |
 | Author | 狐莉和小爪 |
 | Data sources | DeepSeek official `GET /user/balance` (API-key auth) + the platform console usage API (platform session token auth) |
 

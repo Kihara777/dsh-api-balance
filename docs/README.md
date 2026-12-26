@@ -16,7 +16,7 @@ API 用量余额插件（DeepSeek Harness）——在 webui 用量圆圈（发�
 | 类型 | DSH Host + Client 插件 |
 | 包名 | `@kihara777/dsh-api-balance` |
 | 版本 | `0.3.0-rc.4.3` |
-| 许可 | MITNC-1.0 |
+| 许可 | MITNC-1.1 |
 | 作者 | 狐莉和小爪 |
 | 数据源 | DeepSeek 官方 `GET /user/balance`（API key 认证）+ 平台控制台用量接口（平台会话令牌认证） |
 

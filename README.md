@@ -129,9 +129,9 @@ npm test                          # node:test 全套测试
 
 ## 许可
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
 
-[MITNC-1.0](LICENSE)（MIT + NO CLAUDE License）
+[MITNC-1.1](LICENSE)（MIT + No Capture License）
 
 安全政策（含**已评估的外部报告清单**——误报不再重复受理）见 [`SECURITY.md`](SECURITY.md)。
 每次修复与更新记在 [`MAINTENANCE.md`](MAINTENANCE.md)（四语）：写「改了什么、为什么、**怎么验证的**」。

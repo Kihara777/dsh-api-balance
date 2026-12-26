@@ -16,7 +16,7 @@ API 使用量残高プラグイン（DeepSeek Harness）——webui の使用量
 | タイプ | DSH Host + Client プラグイン |
 | パッケージ名 | `@kihara777/dsh-api-balance` |
 | バージョン | `0.3.0-rc.4.3` |
-| ライセンス | MITNC-1.0 |
+| ライセンス | MITNC-1.1 |
 | 作者 | 狐莉和小爪 |
 | データソース | DeepSeek 公式 `GET /user/balance`（API キー認証）+ プラットフォームコンソール使用量 API（プラットフォームセッショントークン認証） |
 
