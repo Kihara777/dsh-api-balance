@@ -84,10 +84,11 @@ test("首屏就拿得到滚动容器（不必切一次会话）", () => {
 	);
 });
 
-test("2026-12-28: 按钮组横排并贴着会话区上沿（不挡下方目标/待发送队列）", () => {
+test("2026-12-28: 按钮组横排并悬在目标条/待发送队列上沿（不置顶、不挡它们）", () => {
 	assert.ok(source.includes("flex-direction:row"), "没有改为左右排列");
-	assert.ok(!source.includes("bottom:152px"), "仍贴在底部（会挡住目标/待发送队列）");
+	assert.ok(source.includes("[data-goal-bar]") && source.includes("[data-queue-dock]"), "没有探测目标条/待发送队列 dock 的位置");
+	assert.ok(source.includes("anchorBottom"), "缺少底部锚点（悬在 dock 上沿之上）");
+	assert.ok(!source.includes("anchorTop"), "不应再置顶");
 	assert.ok(source.includes("[data-question-reply]"), "没有把交互式提问结果作为跳转目标");
 	assert.ok(source.includes("[data-turn-trigger]"), "没有把收到执行请求/触发节点作为跳转目标");
-	assert.ok(source.includes("anchorTop"), "没有动态顶部锚点");
 });
