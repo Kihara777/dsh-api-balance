@@ -4,6 +4,19 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2026-12-28T17:57:25+09:00
+
+**摘要**：release 0.4.0-rc.1 — 只支持 DSH 0.4 宿主（^0.4.0-rc.1）
+
+- `engines.dsh`、`peerDependencies`/`devDependencies` 的 `@deepseek-ai/dsh-credentials` 收紧为 `^0.4.0-rc.1`/`0.4.0-rc.1`（0.3 宿主不再安装）
+- 自 0.3.0-rc.4.3 起：turn-jumper 所有定位平滑滚动、滚不动判定等滚动停稳、近底部向上跳先脱离跟随尾部；无会话首页隐藏 DSH 开发者工具 launcher；余额缓存与首次轮询重试；许可改为 MITNC-1.1
+- 判据：`npm test` 124 项全过；WCAG 95 状态 0 违规；`npm pack` / `publish --dry-run` 通过；turn-jumper 定位浏览器实测已验；四语版本引用同步
+
+| 提交 | 说明 |
+|------|------|
+| `3565d91` | chore(release): 0.4.0-rc.1 — engines/peer 收紧为 ^0.4.0-rc.1；版本与文档引用同步 |
+| 本条目 | docs(MAINTENANCE): 记录 0.4.0-rc.1 发布 |
+
 ## 2026-12-23T17:14:59+09:00
 
 **摘要**：修复切会话或首次轮询失败时用量环右侧余额文字缺失

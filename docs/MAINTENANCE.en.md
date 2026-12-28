@@ -4,6 +4,19 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-28T17:57:25+09:00
+
+**Summary**: release 0.4.0-rc.1 — DSH 0.4 hosts only (^0.4.0-rc.1)
+
+- `engines.dsh` and `@deepseek-ai/dsh-credentials` in `peerDependencies`/`devDependencies` tightened to `^0.4.0-rc.1`/`0.4.0-rc.1` (0.3 hosts can no longer install it)
+- Since 0.3.0-rc.4.3: smooth scrolling for all turn-jumper jumps, stuck detection waits for scrolling to settle, near-floor upward jumps leave the follow-tail zone first; hide the DSH developer-tools launcher on the session-less home; balance cache and first-poll retry; license changed to MITNC-1.1
+- Criteria: `npm test` 124 pass; WCAG 95 states 0 violations; `npm pack` / `publish --dry-run` pass; turn-jumper browser check confirmed; four-language version references synced
+
+| Commit | Description |
+|--------|-------------|
+| `3565d91` | chore(release): 0.4.0-rc.1 — tighten engines/peer to ^0.4.0-rc.1; sync version and docs refs |
+| this entry | docs(MAINTENANCE): record the 0.4.0-rc.1 release |
+
 ## 2026-12-23T17:14:59+09:00
 
 **Summary**: fix the missing balance text on the right of the usage ring after session switches or a failed first poll

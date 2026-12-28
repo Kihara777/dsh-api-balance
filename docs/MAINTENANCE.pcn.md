@@ -4,6 +4,19 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-28T17:57:25+09:00
+
+**摘要**：公開 0.4.0-rc.1 — DSH 0.4 宿主専用（^0.4.0-rc.1）
+
+- `engines.dsh` 與 `peerDependencies`/`devDependencies` 的 `@deepseek-ai/dsh-credentials` 収緊為 `^0.4.0-rc.1`/`0.4.0-rc.1`（0.3 宿主 不再 安装）
+- 自 0.3.0-rc.4.3 起：turn-jumper 全定位 平滑滾動、滾不動判定 等待滾動停穩、近底部 向上跳 先脱離 跟随尾部；無会話 首頁 隠藏 DSH 開発者工具 launcher；残額 cache 與 初回 poll 重試；許可 MITNC-1.1 変更
+- 判準：`npm test` 124 項全部通過；WCAG 95 状態 0 違規；`npm pack` / `publish --dry-run` 通過；turn-jumper 定位 実測已驗；四語 版本引用 同期
+
+| 提交 | 説明 |
+|------|------|
+| `3565d91` | chore(release): 0.4.0-rc.1 — engines/peer 収緊為 ^0.4.0-rc.1；版本與 docs 引用 同期 |
+| 本条目 | docs(MAINTENANCE): 0.4.0-rc.1 公開 記録 |
+
 ## 2026-12-23T17:14:59+09:00
 
 **摘要**：切替 session 又 初回 poll 失敗時 用量環右側 残高文字 欠落 修正
