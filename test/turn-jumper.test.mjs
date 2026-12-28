@@ -21,6 +21,13 @@ test("官方「回到底部」让位：toBottomSlot 被隐藏", () => {
 	assert.ok(source.includes('[class*="toBottomSlot"]{display:none !important}'), "官方圆钮没有被隐藏");
 });
 
+test("2026-12-28: 无会话页面（开始深度求索吧）不显示开发者工具 launcher", () => {
+	assert.ok(
+		source.includes(':root:not(:has([data-conversation-session])) button[aria-label*="NodeJS"]{display:none !important}'),
+		"没有在无会话页面隐藏 DSH 开发者工具 launcher（NodeJS 诊断 / CPU 采样）",
+	);
+});
+
 test("滚动时显示、静置后隐藏", () => {
 	assert.ok(source.includes("setTimeout(() => setVisible(false), 2500)"), "缺少静置隐藏");
 	assert.ok(source.includes('document.addEventListener("scroll", onScroll, { passive: true, capture: true })'), "没有在 document 捕获阶段监听滚动");
