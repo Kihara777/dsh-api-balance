@@ -13,7 +13,7 @@ const source = readFileSync(CLIENT_PATH, "utf8");
 test("按钮组挂在常驻 shell.overlay 上，与页面无关", () => {
 	assert.ok(source.includes("function TurnJumper({ t })"), "缺少跳跃按钮组件");
 	assert.ok(source.includes('id: "api-balance-turn-jumper"'), "没有注册到 shell.overlay");
-	assert.ok(source.includes("[...document.querySelectorAll('[class*=\"userRow\"]')]"), "没有查询用户消息行");
+	assert.ok(source.includes("[...document.querySelectorAll('[class*=\"userRow\"], [data-question-reply], [data-turn-trigger]')]"), "没有查询跳转目标行（用户消息/提问结果/触发节点）");
 	assert.ok(source.includes('document.querySelector(\'[class*="scrollBody"]\')'), "没有定位会话滚动区");
 });
 
@@ -82,4 +82,12 @@ test("首屏就拿得到滚动容器（不必切一次会话）", () => {
 		source.includes("setReady(next !== null);"),
 		"轮询里没有无条件刷新 ready",
 	);
+});
+
+test("2026-12-28: 按钮组横排并贴着会话区上沿（不挡下方目标/待发送队列）", () => {
+	assert.ok(source.includes("flex-direction:row"), "没有改为左右排列");
+	assert.ok(!source.includes("bottom:152px"), "仍贴在底部（会挡住目标/待发送队列）");
+	assert.ok(source.includes("[data-question-reply]"), "没有把交互式提问结果作为跳转目标");
+	assert.ok(source.includes("[data-turn-trigger]"), "没有把收到执行请求/触发节点作为跳转目标");
+	assert.ok(source.includes("anchorTop"), "没有动态顶部锚点");
 });
