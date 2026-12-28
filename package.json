@@ -48,7 +48,7 @@
     "audit:wcag": "node scripts/wcag-audit.mjs"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.4.0-rc.1 || ^0.3.0-rc.4"
   },
   "homepage": "https://github.com/Kihara777/dsh-api-balance#readme",
   "bugs": {
