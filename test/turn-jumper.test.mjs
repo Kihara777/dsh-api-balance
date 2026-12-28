@@ -106,5 +106,6 @@ test("2026-12-28: 所有定位都有移动动画（不再只有回到底部是�
 	const block = source.slice(at, at + 1800);
 	assert.ok(block.includes('behavior: "smooth"'), "定位没有走平滑滚动");
 	assert.ok(block.includes("prefersReducedMotion"), "减少动效时没有回退瞬时");
-	assert.ok(source.includes("}, JUMP_SETTLE_MS);"), "滚不动的判定没有等平滑滚动落定");
+	assert.ok(source.includes("lastScrollAtRef"), "判「滚不动」时没有等 scroll 静下来");
+	assert.ok(source.includes("checkSettled"), "缺少滚动落定后的复检");
 });

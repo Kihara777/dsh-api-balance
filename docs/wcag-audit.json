@@ -1,8 +1,8 @@
 {
   "standard": "WCAG 2.2 AA",
   "result": "pass",
-  "generatedAt": "2026-12-28T07:37:57.873Z",
-  "sourceHash": "8ca8133c73afcb4cf0f22631aff0e92dc433779d26573d50b066426c2a9a4842",
+  "generatedAt": "2026-12-28T07:55:53.497Z",
+  "sourceHash": "24400f5338a2e59bbaaf64e4773ae4c9e797cb5859845bb2e0ff9e0e17b61a39",
   "environment": {
     "node": "v24.22.1",
     "platform": "linux",
