@@ -4,6 +4,20 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2026-12-28T18:52:32+09:00
+
+**概要**：release 0.4.0-rc.1.1 — 音声サービス状態が CPU/GPU バックエンドを表示
+
+- `readVoiceBackend` を `journalctl --grep backend: -n 1 --reverse` に変更（旧 `-n 200` は TTS 出力に押し出され null →「正常」のみ表示）；「状態」タブ第一画面にローカル音声サービス状態カードを追加
+- `test/voice-backend-status.test.mjs` を追加；`npm test` 126 件全通過；WCAG 95 状態 0 違反
+- 検証：本機のバックエンド読み取りは `backend: CPU`（スクリーンショット「低下中：バックエンド CPU」と一致）；breeze-tts 再起動後は `Vulkan0`（同じ読み取り経路）
+
+| コミット | 説明 |
+|----------|------|
+| `3f61e5b` | fix(voice-status): バックエンド読み取りを journalctl --grep/--reverse に変更；「状態」タブ第一画面にローカル音声サービス状態を追加 |
+| `e9128f4` | chore(release): 0.4.0-rc.1.1 — バージョンとドキュメント参照を同期 |
+| 本エントリ | docs(MAINTENANCE): 0.4.0-rc.1.1 リリースを記録 |
+
 ## 2026-12-28T17:57:25+09:00
 
 **概要**：0.4.0-rc.1 を公開 — DSH 0.4 ホスト専用（^0.4.0-rc.1）

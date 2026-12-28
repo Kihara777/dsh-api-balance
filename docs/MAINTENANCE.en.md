@@ -4,6 +4,20 @@
 
 dsh-api-balance package update changelog.
 
+## 2026-12-28T18:52:32+09:00
+
+**Summary**: release 0.4.0-rc.1.1 — voice service status shows the CPU/GPU backend
+
+- `readVoiceBackend` now uses `journalctl --grep backend: -n 1 --reverse` (the old `-n 200` window was pushed out by TTS output → null → only "OK"); the Status tab's first screen now shows the local voice service status card
+- Added `test/voice-backend-status.test.mjs`; `npm test` 126 pass; WCAG 95 states 0 violations
+- Verified: the backend read returned `backend: CPU` on this machine (matching the "Degraded: backend CPU" screenshot); after restarting breeze-tts it is `Vulkan0` (same read path)
+
+| Commit | Description |
+|--------|-------------|
+| `3f61e5b` | fix(voice-status): read the backend via journalctl --grep/--reverse; show the local voice service status block on the Status tab's first screen |
+| `e9128f4` | chore(release): 0.4.0-rc.1.1 — version and doc references synced |
+| this entry | docs(MAINTENANCE): record the 0.4.0-rc.1.1 release |
+
 ## 2026-12-28T17:57:25+09:00
 
 **Summary**: release 0.4.0-rc.1 — DSH 0.4 hosts only (^0.4.0-rc.1)

@@ -4,6 +4,20 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2026-12-28T18:52:32+09:00
+
+**摘要**：release 0.4.0-rc.1.1 — 音声服務状態 表示 CPU/GPU 後端
+
+- `readVoiceBackend` 改 `journalctl --grep backend: -n 1 --reverse`（舊 `-n 200` 窗口被 TTS 輸出挤出→null→只表示「正常」）；「状態」頁 第一屏 加 本機 音声服務状態 塊
+- 追加 `test/voice-backend-status.test.mjs`；`npm test` 126 件 全通過；WCAG 95 状態 0 違反
+- 検証：本機 後端読取 `backend: CPU`（「低下中：後端 CPU」截图一致）；breeze-tts 再起動後 `Vulkan0`（同読取経路）
+
+| 提交 | 説明 |
+|------|------|
+| `3f61e5b` | fix(voice-status): 後端読取 改 journalctl --grep/--reverse；「状態」頁 第一屏 加 本機 音声服務状態 塊 |
+| `e9128f4` | chore(release): 0.4.0-rc.1.1 — 版本与 docs 参照 同期 |
+| 本条目 | docs(MAINTENANCE): 0.4.0-rc.1.1 布版 記録 |
+
 ## 2026-12-28T17:57:25+09:00
 
 **摘要**：公開 0.4.0-rc.1 — DSH 0.4 宿主専用（^0.4.0-rc.1）
