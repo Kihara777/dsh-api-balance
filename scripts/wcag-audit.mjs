@@ -123,14 +123,34 @@ function copyProfile() {
   return { dir, url };
 }
 
+/** 可见的用量环（隐藏视图里可能还留着旧会话的同一节点，boundingBox 为 null/0）。 */
+async function visibleMeterBox(page) {
+  const handles = await page.$$("[data-dsh-api-balance]");
+  for (const h of handles) {
+    const box = await h.boundingBox();
+    if (box !== null && box.width > 0 && box.height > 0) return box;
+  }
+  return null;
+}
+
+/** 点**可见的那个**用量环。 */
+async function clickMeter(page) {
+  const handles = await page.$$("[data-dsh-api-balance]");
+  for (const h of handles) {
+    const box = await h.boundingBox();
+    if (box !== null && box.width > 0 && box.height > 0) { await h.click(); return; }
+  }
+  throw new Error("没有可见的 [data-dsh-api-balance] 计量按钮");
+}
+
 async function ensureSession(page) {
-  if (await page.$("[data-dsh-api-balance]")) return;
+  if (await visibleMeterBox(page)) return;
   await page.evaluate(() => {
     const el = [...document.querySelectorAll("button")].find((b) => /打开侧边栏|Open sidebar|サイドバーを開く/i.test(b.getAttribute("aria-label") || b.textContent || ""));
     el?.click();
   });
   await sleep(600);
-  await page.evaluate(() => {
+  const titleHit = await page.evaluate(() => {
     const els = [...document.querySelectorAll("button,a,[role=button],[role=treeitem]")].filter((x) => /dsh-api-balance|插件完善/.test((x.getAttribute("aria-label") || x.textContent || "").trim()));
     // 标题会随会话内容变化；没有旧标题时选侧栏里**未选中**的已有会话
     // （「新会话」也用 session: 前缀的 row key 且 aria-selected=true，不能选它）。
@@ -138,9 +158,25 @@ async function ensureSession(page) {
       ?? document.querySelector('[role="treeitem"][data-row-key^="session:"][aria-selected="false"]')
       ?? document.querySelector('[role="treeitem"][data-row-key^="session:"]');
     target?.click();
+    return els.length > 0;
   });
-  await sleep(2000);
+  if (titleHit) {
+    await sleep(2000);
+    if (await visibleMeterBox(page)) return;
+  }
+  // 2026-12-28：有的会话页 meter 会落到 display:none 的旧 composer 里（切会话后隐藏视图仍留节点）。
+  // 逐个点侧栏的会话，直到找到一个 **可见** 的用量环。
+  const keys = await page.evaluate(() => [...document.querySelectorAll('[role="treeitem"][data-row-key^="session:"]')].map((x) => x.getAttribute("data-row-key")));
+  for (const key of keys) {
+    await page.evaluate((k) => {
+      const el = [...document.querySelectorAll('[role="treeitem"]')].find((x) => x.getAttribute("data-row-key") === k);
+      el?.click();
+    }, key);
+    await sleep(1500);
+    if (await visibleMeterBox(page)) return;
+  }
   await page.waitForSelector("[data-dsh-api-balance]", { timeout: 15000 });
+  throw new Error("ensureSession：没有找到带可见用量环的会话");
 }
 
 async function openPage(browser, value, vc = voiceConfig, storage = null) {
@@ -155,14 +191,14 @@ async function openPage(browser, value, vc = voiceConfig, storage = null) {
   await sleep(3200);
   await ensureSession(page);
   await page.addScriptTag({ path: axePath });
-  await page.click("[data-dsh-api-balance]");
+  await clickMeter(page);
   await sleep(600);
   return page;
 }
 
 async function ensurePanel(page) {
   if (await page.$(".dshAbPanel")) return;
-  await page.click("[data-dsh-api-balance]");
+  await clickMeter(page);
   await sleep(600);
 }
 
@@ -237,7 +273,7 @@ async function scan(page, id, lang, theme, states) {
 }
 
 async function resetPanel(page) {
-  if (!(await page.$(".dshAbPanel"))) { await page.click("[data-dsh-api-balance]"); await sleep(600); return; }
+  if (!(await page.$(".dshAbPanel"))) { await clickMeter(page); await sleep(600); return; }
   const back = await page.evaluate(() => {
     const b = [...document.querySelectorAll(".dshAbPanel button")].find((x) => /返回|Back|戻る/.test((x.getAttribute("aria-label") || x.textContent || "").trim()));
     if (b) { b.click(); return true; }
@@ -347,14 +383,14 @@ async function manualChecks(page) {
   const checks = {};
   if (await page.$(".dshAbPanel")) { await page.keyboard.press("Escape"); await sleep(500); }
   if (await page.$(".dshAbPanel")) throw new Error("panel did not close before manual checks");
-  await page.click("[data-dsh-api-balance]");
+  await clickMeter(page);
   await sleep(600);
   checks.focusOnOpen = await page.evaluate(() => document.activeElement.closest(".dshAbPanel") !== null || document.activeElement.matches("[data-dsh-api-balance]"));
   await page.keyboard.press("Escape");
   await sleep(500);
   checks.escapeClosesPanel = !(await page.$(".dshAbPanel"));
   checks.focusReturnsToTrigger = await page.evaluate(() => { const a = document.activeElement; return a.matches("[data-dsh-api-balance]") || a.closest("[data-dsh-api-balance]") !== null; });
-  await page.click("[data-dsh-api-balance]");
+  await clickMeter(page);
   await sleep(600);
   await page.evaluate(() => { const tabs = [...document.querySelectorAll(".dshAbPanel [role=tab]")]; tabs[1]?.click(); });
   await sleep(500);

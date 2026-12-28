@@ -103,9 +103,10 @@ test("2026-12-28: 按钮组横排并悬在目标条/待发送队列上沿（不�
 test("2026-12-28: 所有定位都有移动动画（不再只有回到底部是平滑的）", () => {
 	const at = source.indexOf("function jumpToRow(scroller, row, isCurrent)");
 	assert.ok(at > 0, "缺少对齐函数");
-	const block = source.slice(at, at + 1800);
+	const block = source.slice(at, at + 2600);
 	assert.ok(block.includes('behavior: "smooth"'), "定位没有走平滑滚动");
 	assert.ok(block.includes("prefersReducedMotion"), "减少动效时没有回退瞬时");
+	assert.ok(block.includes("FOLLOW_NEAR_FLOOR_PX") && block.includes("FOLLOW_ESCAPE_PX"), "近底部向上跳前没有先脱离「跟随尾部」区");
 	assert.ok(source.includes("lastScrollAtRef"), "判「滚不动」时没有等 scroll 静下来");
 	assert.ok(source.includes("checkSettled"), "缺少滚动落定后的复检");
 });
