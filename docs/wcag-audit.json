@@ -1,13 +1,13 @@
 {
   "standard": "WCAG 2.2 AA",
   "result": "pass",
-  "generatedAt": "2026-12-28T04:07:52.856Z",
-  "sourceHash": "2d4457558edac1981c4cff27dd9c8a10b96afcbd25a98f98d655a0d84cff4e99",
+  "generatedAt": "2026-12-28T07:17:22.817Z",
+  "sourceHash": "ae32405ab7e97ca92ba64211727a6cfb6382e515267772416dc7801983b28b8d",
   "environment": {
     "node": "v24.22.1",
     "platform": "linux",
     "arch": "x64",
-    "chromium": "/nix/store/swyvvpx6r2hn4vi0g17bry5sjniafbi9-chromium-159.0.8154.107/bin/chromium",
+    "chromium": "/nix/store/rxf83sv2x0ja1hi6vdli6ijll5v15x9j-chromium-151.0.7922.173/bin/chromium",
     "axe": "4.11.0",
     "languages": [
       "zh",
@@ -56,7 +56,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {
@@ -144,7 +144,7 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {

@@ -92,3 +92,12 @@ test("2026-12-28: 按钮组横排并悬在目标条/待发送队列上沿（不�
 	assert.ok(source.includes("[data-question-reply]"), "没有把交互式提问结果作为跳转目标");
 	assert.ok(source.includes("[data-turn-trigger]"), "没有把收到执行请求/触发节点作为跳转目标");
 });
+
+test("2026-12-28: 所有定位都有移动动画（不再只有回到底部是平滑的）", () => {
+	const at = source.indexOf("function jumpToRow(scroller, row, isCurrent)");
+	assert.ok(at > 0, "缺少对齐函数");
+	const block = source.slice(at, at + 1800);
+	assert.ok(block.includes('behavior: "smooth"'), "定位没有走平滑滚动");
+	assert.ok(block.includes("prefersReducedMotion"), "减少动效时没有回退瞬时");
+	assert.ok(source.includes("}, JUMP_SETTLE_MS);"), "滚不动的判定没有等平滑滚动落定");
+});
