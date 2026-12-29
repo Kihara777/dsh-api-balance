@@ -94,6 +94,7 @@ test("首屏就拿得到滚动容器（不必切一次会话）", () => {
 test("2026-12-28: 按钮组横排并悬在目标条/待发送队列上沿（不置顶、不挡它们）", () => {
 	assert.ok(source.includes("flex-direction:row"), "没有改为左右排列");
 	assert.ok(source.includes("[data-goal-bar]") && source.includes("[data-queue-dock]"), "没有探测目标条/待发送队列 dock 的位置");
+	assert.ok(source.includes("[data-composer-seat]"), "没有用 composer 座位（包住所有 dock 卡）作锚点");
 	assert.ok(source.includes("anchorBottom"), "缺少底部锚点（悬在 dock 上沿之上）");
 	assert.ok(!source.includes("anchorTop"), "不应再置顶");
 	assert.ok(source.includes("[data-question-reply]"), "没有把交互式提问结果作为跳转目标");

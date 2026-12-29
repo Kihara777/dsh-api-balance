@@ -1,8 +1,8 @@
 {
   "standard": "WCAG 2.2 AA",
   "result": "pass",
-  "generatedAt": "2026-12-28T09:23:50.823Z",
-  "sourceHash": "709bd5bf963f67c8255d7529200f88b658478356c84a2cda8020193fc3e99a0f",
+  "generatedAt": "2026-12-29T00:31:46.245Z",
+  "sourceHash": "a5fb3833b06b3d51e37e0946b2967574cfccadd49c066a54e7f0817e5ed852fa",
   "environment": {
     "node": "v24.22.1",
     "platform": "linux",
@@ -56,7 +56,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 2,
+      "incompleteContrast": 1,
       "targetSizeFailures": []
     },
     {
@@ -144,7 +144,7 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 2,
+      "incompleteContrast": 1,
       "targetSizeFailures": []
     },
     {
@@ -304,7 +304,7 @@
       "lang": "en",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 7,
+      "incompleteContrast": 8,
       "targetSizeFailures": []
     },
     {
@@ -336,7 +336,7 @@
       "lang": "en",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 2,
+      "incompleteContrast": 1,
       "targetSizeFailures": []
     },
     {
@@ -368,7 +368,7 @@
       "lang": "en",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 0,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {
@@ -392,7 +392,7 @@
       "lang": "en",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 7,
+      "incompleteContrast": 8,
       "targetSizeFailures": []
     },
     {
