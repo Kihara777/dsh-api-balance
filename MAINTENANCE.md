@@ -4,13 +4,23 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2027-01-02T16:10:00+09:00
+
+**摘要**：feat(holiday-theme) — 节假日按节日换主题色（7 套 + fallback）并整面板主题化
+
+- 节日主题表 `HOLIDAY_THEMES`（GPT 设计师）：元旦晴空蓝 / 春节琥珀金 / 清明柳绿 / 劳动鸢尾紫 / 端午青碧 / 中秋靛蓝 / 国庆锦绣紫 + fallback 远山蓝，浅/深各一套；春节、国庆刻意避开高峰红（色相 38–43° / 316–319°）
+- 图表 8 档改 OKLab 插值（chart1→chart8）；对比度：text/surface、text/bg、onAccent/accent ≥4.5:1，accent/track/chart1 对 surface ≥3:1
+- 整面板主题化：`data-holiday-theme` 挂在面板根与发送键旁的用量环；CSS 变量覆盖 `--dsw-specific-menu`、`--dsw-alias-border-*`、`--dsw-alias-interactive-bg-hover`、`--dsw-alias-brand-primary`、`--dshAb-primary-bg/text`；标签选中态（主题底+文字+2px 指示条）、环旁百分比色；多个节日按固定优先级取一个主题
+- 徽章去掉「· 全天低谷」后缀（只显示节日名，如「元旦」）；语音/aria/提示语仍保留「全天低谷计费」说明
+- 测试：新增 `test/holiday-theme.test.mjs`（数据完整性、对比度、色相、接线）；`npm test` 140 项（139 过；WCAG 审计待部署后重跑）
+
 ## 2027-01-02T14:25:00+09:00
 
 **摘要**：feat(holidays) — 中国法定节假日全天低谷计费（晴空蓝第三种颜色 + 语音 + 自动更新的数据源）
 
 - 判定依官方定价页脚注：周一至周五（**不含中国法定节假日**）09:00–12:00、14:00–18:00 为高峰，其余（含周末及中国法定节假日全天）低谷；三态 `peak / holiday / offpeak`
 - host：新增 `lib/holidays.js`（解析/合并/北京日期）与 `/api/api-balance/holidays` RPC（`api-balance/holidays`）；数据源 NateScarlet/holiday-cn（MIT），6 小时 TTL 拉当年±1 年 JSON，缓存 `$DSH_HOME/api-balance-holidays.json`，失败退盘标 stale，客户端降级按普通峰谷
-- client：`billingState()` 三态；节假日表 localStorage 缓存、6 小时刷新；环/进度条/明细点/图表/加载动画改晴空蓝（浅 #0066CC / 深 #79BDFF）；面板与图表头部显示带日历图标的「<节日名> · 全天低谷」徽章；关于页加数据来源行
+- client：`billingState()` 三态；节假日表 localStorage 缓存、6 小时刷新；环/进度条/明细点/图表/加载动画改晴空蓝（浅 #0066CC / 深 #79BDFF）；面板与图表头部显示带日历图标的「<节日名>」徽章；关于页加数据来源行
 - 语音：语音包新增 `holiday` 片段；中文「现在是法定假日时段，请注意休息哦～」，en/ja 不提休息；问候后与状态切换播报（边界播报三态化）
 - 测试：新增 `test/holidays.test.mjs`、`test/release-metadata.test.mjs` 加 files 覆盖守护；`npm test` 136 项全过；WCAG 117 状态 0 违规（含中文节假日模式 22 个状态，day 固定 mock）
 - 图标：GPT 设计师（gpt-6.3-astra）按「双轨计量环」重设计 `icon.svg`（外环红→琥珀→绿渐变 + 一段晴空蓝表示法定节假日；内环用量进度；中心琥珀刻度），并渲染 `assets/icon-180.png`（180×180）

@@ -4,13 +4,23 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2027-01-02T16:10:00+09:00
+
+**概要**：feat(holiday-theme) — 祝日ごとのテーマ色（7 セット + fallback）とパネル全体のテーマ化
+
+- 祝日テーマ表 `HOLIDAY_THEMES`（GPT デザイナー）：元日 晴空ブルー / 春節 琥珀の金 / 清明節 柳の緑 / 労働節 菖蒲の紫 / 端午節 青碧 / 中秋節 月華の藍 / 国慶節 錦の紫 ＋ fallback 遠山ブルー、ライト/ダーク各一。春節と国慶節はピーク赤を意図的に回避（色相 38–43° / 316–319°）
+- チャート 8 段は OKLab 補間（chart1→chart8）に変更。コントラスト：text/surface、text/bg、onAccent/accent ≥4.5:1、accent/track/chart1 対 surface ≥3:1
+- パネル全体のテーマ化：`data-holiday-theme` をパネル根と送信キー左の用量リングに付与。CSS 変数 `--dsw-specific-menu`・`--dsw-alias-border-*`・`--dsw-alias-interactive-bg-hover`・`--dsw-alias-brand-primary`・`--dshAb-primary-bg/text` を上書き。選択タブ（テーマ色の地＋文字＋2px インジケータ）、リング横の割合色。複数祝日名は固定優先順位で一つを選ぶ
+- バッジの「· 終日オフピーク」接尾辞を削除（祝日名のみ、例「元旦」）。音声・aria・ツールチップには「終日オフピーク」の説明が残る
+- テスト：`test/holiday-theme.test.mjs` を追加（データ完全性・コントラスト・色相・配線）；`npm test` 140 件（139 通過、WCAG 監査はデプロイ後に再実行）
+
 ## 2027-01-02T14:25:00+09:00
 
 **概要**：feat(holidays) — 中国の法定祝日は終日オフピーク（第三色の晴空ブルー＋音声＋自動更新のデータ源）
 
 - 判定は公式価格ページ脚注に従う：月〜金（**中国の法定祝日を除く**）09:00–12:00、14:00–18:00 がピーク、それ以外（週末および中国の法定祝日終日）はオフピーク。三状態 `peak / holiday / offpeak`
 - host：`lib/holidays.js`（解析・統合・北京日付）と `/api/api-balance/holidays` RPC（`api-balance/holidays`）を追加。データ源は NateScarlet/holiday-cn（MIT）、6 時間 TTL で当年±1 年の JSON を取得し `$DSH_HOME/api-balance-holidays.json` にキャッシュ、失敗時はディスクへ退避して stale を付与、クライアントは通常のピーク判定へフォールバック
-- client：`billingState()` 三状態。祝日表は localStorage にキャッシュし 6 時間ごとに更新。リング・進捗バー・明細点・チャート・ローディングを晴空ブルー（ライト #0066CC / ダーク #79BDFF）に。パネルとチャート見出しにカレンダーアイコン付き「<祝日名> · 終日オフピーク」バッジ。概要ページにデータ源の行を追加
+- client：`billingState()` 三状態。祝日表は localStorage にキャッシュし 6 時間ごとに更新。リング・進捗バー・明細点・チャート・ローディングを晴空ブルー（ライト #0066CC / ダーク #79BDFF）に。パネルとチャート見出しにカレンダーアイコン付き「<祝日名>」バッジ。概要ページにデータ源の行を追加
 - 音声：音声パックに `holiday` セグメントを追加。中国語「现在是法定假日时段，请注意休息哦～」、en/ja は休息に触れない。挨拶の後と状態切り替え時に読み上げ（境界通知も三状態化）
 - テスト：`test/holidays.test.mjs` を追加、`test/release-metadata.test.mjs` に files 覆盖の守護を追加。`npm test` 136 件全通過。WCAG 117 状態 0 違反（中文の法定祝日モード 22 状態を含む、今日=祝日を mock）
 - アイコン：GPT デザイナー（gpt-6.3-astra）が「双軌計量リング」として `icon.svg` を再設計（外環は赤→琥珀→緑のグラデーション＋法定祝日の晴空ブルー区間、内環は用量進捗、中央は琥珀の残高ドット）、`assets/icon-180.png`（180×180）を書き出し

@@ -4,13 +4,23 @@
 
 dsh-api-balance package update changelog.
 
+## 2027-01-02T16:10:00+09:00
+
+**Summary**: feat(holiday-theme) — per-festival theme colours (7 + fallback) and whole-panel theming
+
+- Festival theme table `HOLIDAY_THEMES` (GPT designer): New Year sky blue / Spring Festival amber gold / Qingming willow green / Labour iris purple / Dragon Boat jade / Mid-Autumn indigo / National Day orchid purple + mountain-blue fallback, light and dark; Spring Festival and National Day avoid peak red on purpose (hue 38–43° / 316–319°)
+- Chart 8-step scale now uses OKLab interpolation (chart1→chart8); contrast: text/surface, text/bg, onAccent/accent ≥4.5:1, accent/track/chart1 vs surface ≥3:1
+- Whole-panel theming: `data-holiday-theme` on the panel root and the composer ring; CSS overrides `--dsw-specific-menu`, `--dsw-alias-border-*`, `--dsw-alias-interactive-bg-hover`, `--dsw-alias-brand-primary`, `--dshAb-primary-bg/text`; selected tab (themed bg/text + 2px indicator), ring percentage colour; multiple festival names pick one theme by fixed priority
+- Badge drops the "· Off-peak all day" suffix (name only, e.g. 「元旦」); speech/aria/tooltips still explain "off-peak all day"
+- Tests: new `test/holiday-theme.test.mjs` (data completeness, contrast, hue, wiring); `npm test` 140 items (139 pass; WCAG audit to be re-run after deploy)
+
 ## 2027-01-02T14:25:00+09:00
 
 **Summary**: feat(holidays) — China statutory public holidays are off-peak all day (sky-blue third colour + speech + auto-updated data source)
 
 - Decision follows the official pricing footnote: Mon–Fri (**excluding Chinese statutory public holidays**) 09:00–12:00 and 14:00–18:00 are peak; everything else (weekends and Chinese statutory public holidays all day) is off-peak; three states `peak / holiday / offpeak`
 - host: new `lib/holidays.js` (parse/merge/Beijing date) and the `/api/api-balance/holidays` RPC (`api-balance/holidays`); source NateScarlet/holiday-cn (MIT), 6-hour TTL fetch of the current ±1 year JSONs, cached at `$DSH_HOME/api-balance-holidays.json`, disk fallback marked stale, client falls back to the ordinary peak/off-peak rule
-- client: `billingState()` three states; holiday table cached in localStorage and refreshed every 6 h; ring/progress/details/chart/loading switch to sky blue (light #0066CC / dark #79BDFF); panel and chart header show a calendar-icon badge "<holiday name> · Off-peak all day"; About lists the data source
+- client: `billingState()` three states; holiday table cached in localStorage and refreshed every 6 h; ring/progress/details/chart/loading switch to sky blue (light #0066CC / dark #79BDFF); panel and chart header show a calendar-icon badge "<holiday name>"; About lists the data source
 - speech: new voicepack segment `holiday`; Chinese 「现在是法定假日时段，请注意休息哦～」, en/ja omit "rest"; announced after greetings and on state changes (boundary speech now three-state)
 - tests: new `test/holidays.test.mjs` and a files-coverage guard in `test/release-metadata.test.mjs`; `npm test` 136 pass; WCAG 117 states, 0 violations (incl. 22 zh holiday-mode states, mocked today=holiday)
 - icon: GPT designer (gpt-6.3-astra) redesigned `icon.svg` as a "dual-track meter ring" (outer track red→amber→green gradient plus a sky-blue segment for statutory holidays; inner ring = usage progress; centre = amber balance dot), rendered to `assets/icon-180.png` (180×180)

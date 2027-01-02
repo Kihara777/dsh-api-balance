@@ -4,13 +4,23 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2027-01-02T16:10:00+09:00
+
+**摘要**：feat(holiday-theme) — 祝日毎 theme 色（7 套 ＋ fallback）、panel 全体的 theme 化
+
+- 祝日 theme 表 `HOLIDAY_THEMES`（GPT designer）：元日 晴空藍 / 春節 琥珀金 / 清明節 柳緑 / 労働節 菖蒲紫 / 端午節 青碧 / 中秋節 月華藍 / 国慶節 錦紫 ＋ fallback 遠山藍、light/dark 各一。春節 與 国慶節 故意 峰赤 回避（色相 38–43° / 316–319°）
+- chart 8 段 OKLab 補間（chart1→chart8）変更。contrast：text/surface、text/bg、onAccent/accent ≥4.5:1、accent/track/chart1 vs surface ≥3:1
+- panel 全体 theme 化：`data-holiday-theme` を panel 根 與 送信 key 左 用量環 付与。CSS 変数 `--dsw-specific-menu`・`--dsw-alias-border-*`・`--dsw-alias-interactive-bg-hover`・`--dsw-alias-brand-primary`・`--dshAb-primary-bg/text` 上書き。選択 tab（theme 色 地＋文字＋2px 指示条）、環横 割合色。複数祝日名 固定優先順位 一つ選択
+- badge 接尾辞「· 終日低谷」廃止（祝日名 のみ、例「元旦」）。音声・aria・tooltip は「終日オフピーク」説明 残存
+- test：`test/holiday-theme.test.mjs` 追加（data 完全性・contrast・色相・配線）；`npm test` 140 件（139 通過、WCAG 監査 deploy 後 再実行）
+
 ## 2027-01-02T14:25:00+09:00
 
 **摘要**：feat(holidays) — 中国法定祝日 全日低谷 課金（第三色 晴空藍 ＋ 音声 ＋ 自動更新 data 出典）
 
 - 判定 官方価格頁脚注 従：週一〜週五（**中国法定祝日 除**）09:00–12:00、14:00–18:00 峰、其余（週末 及 中国法定祝日終日 含）低谷；三状態 `peak / holiday / offpeak`
 - host：`lib/holidays.js`（解析・統合・北京日付）與 `/api/api-balance/holidays` RPC（`api-balance/holidays`）追加。data 出典 NateScarlet/holiday-cn（MIT）、六 時間 TTL 当年±1 年 JSON 取得、`$DSH_HOME/api-balance-holidays.json` cache、失敗 時 disk 退避 與 stale 付与、client 通常峰谷判定 fallback
-- client：`billingState()` 三状態。祝日表 localStorage cache、六 時間 毎 更新。環・進捗 bar・明細点・chart・load 動画 晴空藍（light #0066CC / dark #79BDFF）。panel 與 chart 見出 日历図標付「<祝日名> · 終日低谷」badge。概要頁 data 出典 行 追加
+- client：`billingState()` 三状態。祝日表 localStorage cache、六 時間 毎 更新。環・進捗 bar・明細点・chart・load 動画 晴空藍（light #0066CC / dark #79BDFF）。panel 與 chart 見出 日历図標付「<祝日名>」badge。概要頁 data 出典 行 追加
 - 音声：音声 pack `holiday` segment 追加。中国語「现在是法定假日时段，请注意休息哦～」、en/ja 休息 言及 不。挨拶 後 與 状態切替 時 朗読（境界通知 三状態化）
 - test：`test/holidays.test.mjs` 追加、`test/release-metadata.test.mjs` 加 files 覆盖 守護。`npm test` 136 件 全通過。WCAG 117 状態 0 違反（中文 法定祝日 mode 22 状態 含、今日=祝日 mock）
 - icon：GPT designer（gpt-6.3-astra）「双軌計量環」再設計 `icon.svg`（外環 紅→琥珀→緑 gradient ＋ 法定祝日 晴空藍 区間、内環 用量進捗、中央 琥珀 残高 dot）、`assets/icon-180.png`（180×180）出力
