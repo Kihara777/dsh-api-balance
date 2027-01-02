@@ -4,6 +4,14 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2027-01-02T17:02:00+09:00
+
+**摘要**：fix(holiday): 节假日徽章只留面板头部一处（图表标题旁不再重复）
+
+- `UsageChart` 不再渲染 holiday 徽章（`billingBadge(t, peak ? "peak" : null)`，去掉 holidayLabel prop）；图表配色仍按节日主题
+- 面板头部（tabs 旁）的「<节日名>」徽章保留；aria/说明不变
+- README 四语同步；`npm test` 140 项（139 过；WCAG 审计待重跑）
+
 ## 2027-01-02T16:30:00+09:00
 
 **摘要**：feat(dev): 开发者模式总开关——关闭即上锁，需再次连点版本号 7 次启用

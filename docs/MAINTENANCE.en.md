@@ -4,6 +4,14 @@
 
 dsh-api-balance package update changelog.
 
+## 2027-01-02T17:02:00+09:00
+
+**Summary**: fix(holiday): holiday badge only in the panel header (no duplicate at the chart title)
+
+- `UsageChart` no longer renders a holiday badge (`billingBadge(t, peak ? "peak" : null)`, holidayLabel prop removed); chart colours still follow the festival theme
+- The panel-header (next to the tabs) "<holiday name>" badge stays; aria/tooltips unchanged
+- Four-language README synced; `npm test` 140 items (139 pass; WCAG audit to be re-run)
+
 ## 2027-01-02T16:30:00+09:00
 
 **Summary**: feat(dev): developer mode master switch — turning it off locks it, and 7 version taps are needed to enable it again
