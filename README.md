@@ -6,7 +6,7 @@
 
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-2ea44f)](docs/accessibility-audit.md) [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![npm version](https://img.shields.io/npm/v/@kihara777/dsh-api-balance)](https://www.npmjs.com/package/@kihara777/dsh-api-balance)
 
-作者：狐莉和小爪。DeepSeek Harness 的 API 用量余额插件「用量环」——在 webui 用量圆环与弹出面板中查看账户余额、用量明细、消耗图表、服务状态，并支持本地 Breeze 语音播报。
+作者：狐莉和小爪。DeepSeek Harness 的 API 用量余额插件「用量环」——在 webui 用量圆环与弹出面板中查看账户余额、用量明细、消耗图表、服务状态，支持峰谷 / 中国法定节假日低谷计费标记（7 套节日主题色）与本地 Breeze 语音播报。
 
 ### 界面截图（中文，暗色主题）
 
@@ -94,10 +94,11 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance
 - **用量明细**：当日 / 当月 / 30 日消耗（金额 + token + 分模型明细）与图表
 - **服务状态页**：代理 `status.deepseek.com`（该站无公开 JSON API 且无 CORS 头，故走服务端桥）。主视图是各组件可用性 + 30 天条带，可折叠「对话服务」下的子项；副屏是历史事件（可刷新、滑到底自动续、到底有提示）。**接口失败时自动落到这一页**并说明原因
 - **平台令牌自动获取**：默认从本机浏览器登录态自动扫描，手动连接为回退
-- **语音播报**：Breeze-TTS 本地合成；设置页分「模型 / 音色 / 朗读」三个子标签，支持官方量化模型切换与自定义克隆音色（参考 WAV + 逐字文本），峰谷计费自动提示；外部服务通过配置文件 / 环境变量指定（NixKits 的 NixOS 声明式配置会生成同一份配置文件并管理 Breeze）；非 NixOS Linux x64 也可由插件下载并托管 Breeze 运行时，模型切换会重启对应服务
-- **关于与开发者模式**：设置页新增「关于」标签（版本、作者、仓库、许可、DSH 兼容、配置文件、开发者状态）；连续点击版本号 7 次（Android 式）解锁隐藏的「开发者」标签。开发者菜单内分「语音」（原语音排查：暂停注入探针、导出调试信息）与「界面」（强制峰谷计费、强制余额 / 用量有效或失效并显示调试数字、界面调试信息与 HUD、脱敏的浏览器登录获取状态）。任一开发者选项启用时，设置按钮文字显示「开发者模式」。配置文件写 `"devMode": false`（或 NixKits `services.dsh-voice.devMode = false`、环境变量 `DSH_API_BALANCE_DEV_MODE=0`）可强制禁用；此时连点版本号只提示不可用。
-- **多语言**：中文 / English / 日本語（425 条文案，三语逐键对齐）
-- **界面增强**：峰时红色标识、面板按内容自适应宽度、回车换行开关、右上「…」菜单切换全屏等
+- **语音播报**：Breeze-TTS 本地合成；设置页分「模型 / 音色 / 朗读」三个子标签，支持官方量化模型切换与自定义克隆音色（参考 WAV + 逐字文本），峰谷与法定节假日计费自动提示；外部服务通过配置文件 / 环境变量指定（NixKits 的 NixOS 声明式配置会生成同一份配置文件并管理 Breeze）；非 NixOS Linux x64 也可由插件下载并托管 Breeze 运行时，模型切换会重启对应服务
+- **关于与开发者模式**：设置页新增「关于」标签（版本、作者、仓库、许可、DSH 兼容、配置文件、开发者状态）；连续点击版本号 7 次（Android 式）解锁隐藏的「开发者」标签。开发者页顶部有「开发者模式」总开关（关闭即上锁，需再次连点版本号 7 次启用）。开发者菜单内分「语音」（原语音排查：暂停注入探针、导出调试信息）与「界面」（强制峰谷计费、强制节假日主题（7 个节日 + 通用 fallback / 关闭）、强制余额 / 用量有效或失效并显示调试数字、界面调试信息与 HUD、脱敏的浏览器登录获取状态）。任一开发者选项启用时，设置按钮文字显示「开发者模式」。配置文件写 `"devMode": false`（或 NixKits `services.dsh-voice.devMode = false`、环境变量 `DSH_API_BALANCE_DEV_MODE=0`）可强制禁用；此时连点版本号只提示不可用。
+- **多语言**：中文 / English / 日本語（三语逐键对齐）
+- **峰谷 / 法定节假日计费**：按 DeepSeek 官方定价规则判定高峰（红）、普通低谷、中国法定节假日全天低谷（7 套节日主题色：元旦晴空蓝、春节琥珀金、清明节柳绿、劳动节鸢尾紫、端午节青碧、中秋节靛蓝、国庆节锦绣紫 + 通用 fallback；浅/深各一套，整面板主题化）；节假日数据来自 [NateScarlet/holiday-cn](https://github.com/NateScarlet/holiday-cn)，host 按 6 小时 TTL 自动拉取并缓存，法定节假日语音提醒与徽章
+- **界面增强**：面板按内容自适应宽度、回车换行开关、右上「…」菜单切换全屏等
 
 ## 无障碍声明
 
@@ -118,8 +119,9 @@ npm test                          # node:test 全套测试
 
 | 文件 | 作用 |
 |------|------|
-| `lib/index.js` | host 半部：端点、令牌管理、上游查询 |
+| `lib/index.js` | host 半部：端点、令牌管理、上游查询、节假日数据 |
 | `lib/client.js` | client 半部：webui 面板与交互 |
+| `lib/holidays.js` | 中国法定节假日数据：holiday-cn 解析 / 合并 / 北京日期判定 |
 | `cordis.patch.yml` | bundle patch：供 `dsh plugin add` 注册本插件 |
 | `locale/*.json` | 插件管理器展示元数据（en / zh / ja） |
 | `icon.svg`、`assets/icon-180.png` | 用量环图标（插件管理器 / 市场卡片） |
