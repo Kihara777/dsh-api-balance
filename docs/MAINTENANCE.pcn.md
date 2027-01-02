@@ -10,7 +10,7 @@ dsh-api-balance 軟件更新維護記録。
 
 - `UsageChart` 不描画 祝日 badge（`billingBadge(t, peak ? "peak" : null)`、holidayLabel prop 削除）。chart 配色 祝日 theme 維持
 - panel header（tab 横）「<祝日名>」badge 維持。aria/tooltip 不変
-- 四言語 README 同期；`npm test` 140 件（139 通過；WCAG 監査 再実行 必要）
+- 四言語 README 同期；`npm test` 140 件 全通過。WCAG 117 状態 0 違反（祝日 page badge 只 panel header 1 箇所）
 
 ## 2027-01-02T16:30:00+09:00
 

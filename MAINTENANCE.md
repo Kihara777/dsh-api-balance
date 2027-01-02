@@ -10,7 +10,7 @@ dsh-api-balance 软件更新维护日志。
 
 - `UsageChart` 不再渲染 holiday 徽章（`billingBadge(t, peak ? "peak" : null)`，去掉 holidayLabel prop）；图表配色仍按节日主题
 - 面板头部（tabs 旁）的「<节日名>」徽章保留；aria/说明不变
-- README 四语同步；`npm test` 140 项（139 过；WCAG 审计待重跑）
+- README 四语同步；`npm test` 140 项全过；WCAG 117 状态 0 违规（节假日页面现在只有面板头部 1 处徽章）
 
 ## 2027-01-02T16:30:00+09:00
 

@@ -10,7 +10,7 @@ dsh-api-balance パッケージ更新履歴。
 
 - `UsageChart` は祝日バッジを描画しない（`billingBadge(t, peak ? "peak" : null)`、holidayLabel prop 削除）。チャート配色は祝日テーマのまま
 - パネル見出し（タブ横）の「<祝日名>」バッジは維持。aria/ツールチップは不変
-- 四言語 README 同期；`npm test` 140 件（139 通過；WCAG 監査は再実行が必要）
+- 四言語 README 同期；`npm test` 140 件全通過。WCAG 117 状態 0 違反（祝日ページのバッジはパネル見出しの 1 箇所のみ）
 
 ## 2027-01-02T16:30:00+09:00
 

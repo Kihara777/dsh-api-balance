@@ -10,7 +10,7 @@ dsh-api-balance package update changelog.
 
 - `UsageChart` no longer renders a holiday badge (`billingBadge(t, peak ? "peak" : null)`, holidayLabel prop removed); chart colours still follow the festival theme
 - The panel-header (next to the tabs) "<holiday name>" badge stays; aria/tooltips unchanged
-- Four-language README synced; `npm test` 140 items (139 pass; WCAG audit to be re-run)
+- Four-language README synced; `npm test` 140 pass; WCAG 117 states 0 violations (holiday pages now carry one badge, in the panel header only)
 
 ## 2027-01-02T16:30:00+09:00
 
