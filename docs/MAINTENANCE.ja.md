@@ -12,7 +12,7 @@ dsh-api-balance パッケージ更新履歴。
 - host：`lib/holidays.js`（解析・統合・北京日付）と `/api/api-balance/holidays` RPC（`api-balance/holidays`）を追加。データ源は NateScarlet/holiday-cn（MIT）、6 時間 TTL で当年±1 年の JSON を取得し `$DSH_HOME/api-balance-holidays.json` にキャッシュ、失敗時はディスクへ退避して stale を付与、クライアントは通常のピーク判定へフォールバック
 - client：`billingState()` 三状態。祝日表は localStorage にキャッシュし 6 時間ごとに更新。リング・進捗バー・明細点・チャート・ローディングを晴空ブルー（ライト #0066CC / ダーク #79BDFF）に。パネルとチャート見出しにカレンダーアイコン付き「<祝日名> · 終日オフピーク」バッジ。概要ページにデータ源の行を追加
 - 音声：音声パックに `holiday` セグメントを追加。中国語「现在是法定假日时段，请注意休息哦～」、en/ja は休息に触れない。挨拶の後と状態切り替え時に読み上げ（境界通知も三状態化）
-- テスト：`test/holidays.test.mjs` を追加。`npm test` 135 件（134 通過、WCAG 監査は新版デプロイ後に再実行）
+- テスト：`test/holidays.test.mjs` を追加、`test/release-metadata.test.mjs` に files 覆盖の守護を追加。`npm test` 136 件全通過。WCAG 117 状態 0 違反（中文の法定祝日モード 22 状態を含む、今日=祝日を mock）
 - アイコン：GPT デザイナー（gpt-6.3-astra）が「双軌計量リング」として `icon.svg` を再設計（外環は赤→琥珀→緑のグラデーション＋法定祝日の晴空ブルー区間、内環は用量進捗、中央は琥珀の残高ドット）、`assets/icon-180.png`（180×180）を書き出し
 
 ## 2026-12-28T18:52:32+09:00

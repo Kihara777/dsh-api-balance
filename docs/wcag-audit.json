@@ -1,10 +1,10 @@
 {
   "standard": "WCAG 2.2 AA",
   "result": "pass",
-  "generatedAt": "2026-12-29T00:31:46.245Z",
-  "sourceHash": "a5fb3833b06b3d51e37e0946b2967574cfccadd49c066a54e7f0817e5ed852fa",
+  "generatedAt": "2027-01-02T06:10:14.401Z",
+  "sourceHash": "3d0ff275abee27d5fbb5c21f8d756bdf293f3484f44f2215927bd462382b4174",
   "environment": {
-    "node": "v24.22.1",
+    "node": "v24.22.3",
     "platform": "linux",
     "arch": "x64",
     "chromium": "/nix/store/rxf83sv2x0ja1hi6vdli6ijll5v15x9j-chromium-151.0.7922.173/bin/chromium",
@@ -21,7 +21,7 @@
     "url": "http://harukax.lan:8625/"
   },
   "summary": {
-    "states": 95,
+    "states": 117,
     "violations": 0,
     "targetSizeFailures": 0,
     "failures": []
@@ -56,7 +56,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {
@@ -144,7 +144,7 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 2,
       "targetSizeFailures": []
     },
     {
@@ -753,6 +753,182 @@
       "theme": "dark",
       "violations": [],
       "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 7,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 7,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {
@@ -815,7 +991,8 @@
         "secondary": 5.73,
         "ok": 4.95,
         "warn": 4.96,
-        "danger": 5.66
+        "danger": 5.66,
+        "holiday": 7.22
       }
     },
     {
@@ -827,7 +1004,8 @@
         "secondary": 9.91,
         "ok": 10.63,
         "warn": 10.35,
-        "danger": 7.86
+        "danger": 7.86,
+        "holiday": 9.68
       }
     }
   ],

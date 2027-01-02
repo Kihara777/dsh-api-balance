@@ -87,9 +87,33 @@ const debugInfo = {
 const statusPayload = { ok: true, summary: { status: "operational", description: "All systems operational" }, components: [{ id: "a", name: "Chat Service", status: "operational", uptime: 99.9, impact: "none", children: [{ id: "a1", name: "Web", status: "operational", uptime: 99.9, impact: "none", children: [] }] }], events: [] };
 const statusEvents = { ok: true, total: 12, events: Array.from({ length: 12 }, (_, i) => ({ id: `e${i}`, title: `Test event ${i}`, publishedAt: Math.floor(Date.now() / 1000) - i * 3600, status: "resolved" })) };
 
-function makeResponder(value, vc = voiceConfig) {
+/**
+ * 审计用的法定节假日数据（固定注入，不依赖外网，也不依赖「今天」是
+ * 不是真的假日）：把北京时间今天写成放假日，让节假日三态 UI 一定被扫到。
+ */
+function holidayValue(isHoliday) {
+  const beijing = new Date(Date.now() + 480 * 60_000).toISOString().slice(0, 10);
+  return {
+    source: { repo: "NateScarlet/holiday-cn", url: "https://github.com/NateScarlet/holiday-cn", license: "MIT" },
+    fetchedAt: new Date().toISOString(),
+    years: [Number(beijing.slice(0, 4))],
+    missingYears: [],
+    papers: [],
+    days: isHoliday ? [{ date: beijing, names: ["元旦"], isOffDay: true }] : [],
+    stale: false,
+  };
+}
+const holidayToday = holidayValue(true);
+const holidayNone = holidayValue(false);
+
+function makeResponder(value, vc = voiceConfig, holidays = holidayNone) {
   return (req) => {
     const u = req.url();
+    if (req.method() === "POST" && u.includes("/api/api-balance/holidays")) {
+      let body = {};
+      try { body = JSON.parse(req.postData() || "{}"); } catch {}
+      return req.respond({ status: 200, contentType: "application/json", body: JSON.stringify({ type: "server-response", rpcId: body.rpcId, result: { ok: true, value: holidays } }) });
+    }
     if (req.method() === "GET" && u.includes("/api/api-balance/voice-status")) return req.respond({ status: 200, contentType: "application/json", body: JSON.stringify(voiceStatus) });
     if (req.method() === "GET" && u.includes("/api/api-balance/voice-config")) return req.respond({ status: 200, contentType: "application/json", body: JSON.stringify(vc) });
     if (req.method() === "GET" && u.includes("/api/api-balance/debug")) return req.respond({ status: 200, contentType: "application/json", body: JSON.stringify(debugInfo) });
@@ -179,11 +203,11 @@ async function ensureSession(page) {
   throw new Error("ensureSession：没有找到带可见用量环的会话");
 }
 
-async function openPage(browser, value, vc = voiceConfig, storage = null) {
+async function openPage(browser, value, vc = voiceConfig, storage = null, holidays = holidayNone) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1000, height: 900 });
   await page.setRequestInterception(true);
-  page.on("request", makeResponder(value, vc));
+  page.on("request", makeResponder(value, vc, holidays));
   if (storage !== null) {
     await page.evaluateOnNewDocument((s) => localStorage.setItem("dsh-api-balance-developer", JSON.stringify(s)), storage);
   }
@@ -350,7 +374,7 @@ async function contrastProbe(page, theme) {
     const host = document.querySelector(".dshAbPanel") ?? document.body;
     let probe = document.getElementById("wcag-contrast-probe");
     if (!probe) { probe = document.createElement("div"); probe.id = "wcag-contrast-probe"; probe.style.cssText = "position:absolute;left:-9999px;top:0;"; host.appendChild(probe); }
-    for (const v of ["primary", "secondary", "ok", "warn", "danger"]) {
+    for (const v of ["primary", "secondary", "ok", "warn", "danger", "holiday"]) {
       const el = document.createElement("span");
       el.id = `wcag-probe-${v}`;
       const css = v === "primary" ? "var(--dsw-alias-label-primary)" : v === "secondary" ? "var(--dsw-alias-label-secondary)" : `var(--dshAb-${v}-text)`;
@@ -363,7 +387,7 @@ async function contrastProbe(page, theme) {
     const panel = document.querySelector(".dshAbPanel");
     const body = document.body;
     const cs = getComputedStyle(panel);
-    return { panelBg: cs.backgroundColor, bodyBg: getComputedStyle(body).backgroundColor, bgBase: getComputedStyle(document.documentElement).getPropertyValue("--dsw-alias-bg-base").trim(), colors: Object.fromEntries(["primary", "secondary", "ok", "warn", "danger"].map((v) => [v, getComputedStyle(document.getElementById(`wcag-probe-${v}`)).color])) };
+    return { panelBg: cs.backgroundColor, bodyBg: getComputedStyle(body).backgroundColor, bgBase: getComputedStyle(document.documentElement).getPropertyValue("--dsw-alias-bg-base").trim(), colors: Object.fromEntries(["primary", "secondary", "ok", "warn", "danger", "holiday"].map((v) => [v, getComputedStyle(document.getElementById(`wcag-probe-${v}`)).color])) };
   });
   let base = parseColor(raw.bodyBg);
   if (base.a < 1) base = blend(base, { r: 255, g: 255, b: 255, a: 1 });
@@ -592,6 +616,20 @@ async function run() {
       console.error("FAIL zh/peak", e);
     }
     await peakPage.close();
+    // Chinese-only holiday state (light+dark): RPC mock says today is a statutory holiday.
+    const holidayPage = await openPage(browser, baseValue, voiceConfig, null, holidayToday);
+    try {
+      await setLanguage(holidayPage, "中文");
+      await ensurePanel(holidayPage);
+      await traverseStates(holidayPage, "zh", "light", axeStates);
+      await holidayPage.evaluate(() => document.body.setAttribute("data-ds-dark-theme", ""));
+      await sleep(300);
+      await traverseStates(holidayPage, "zh", "dark", axeStates);
+    } catch (e) {
+      failures.push(`zh/holiday: ${e.message}`);
+      console.error("FAIL zh/holiday", e);
+    }
+    await holidayPage.close();
     const agentPage = await openPage(browser, baseValue, voiceConfigDarwin);
     try {
       await agentPage.evaluate(() => { const b = [...document.querySelectorAll(".dshAbPanel button")].find((x) => /⚙/.test(x.textContent || "")); b?.click(); });

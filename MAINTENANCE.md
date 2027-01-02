@@ -12,7 +12,7 @@ dsh-api-balance 软件更新维护日志。
 - host：新增 `lib/holidays.js`（解析/合并/北京日期）与 `/api/api-balance/holidays` RPC（`api-balance/holidays`）；数据源 NateScarlet/holiday-cn（MIT），6 小时 TTL 拉当年±1 年 JSON，缓存 `$DSH_HOME/api-balance-holidays.json`，失败退盘标 stale，客户端降级按普通峰谷
 - client：`billingState()` 三态；节假日表 localStorage 缓存、6 小时刷新；环/进度条/明细点/图表/加载动画改晴空蓝（浅 #0066CC / 深 #79BDFF）；面板与图表头部显示带日历图标的「<节日名> · 全天低谷」徽章；关于页加数据来源行
 - 语音：语音包新增 `holiday` 片段；中文「现在是法定假日时段，请注意休息哦～」，en/ja 不提休息；问候后与状态切换播报（边界播报三态化）
-- 测试：新增 `test/holidays.test.mjs`；`npm test` 135 项（134 过；WCAG 审计待部署新版后重跑）
+- 测试：新增 `test/holidays.test.mjs`、`test/release-metadata.test.mjs` 加 files 覆盖守护；`npm test` 136 项全过；WCAG 117 状态 0 违规（含中文节假日模式 22 个状态，day 固定 mock）
 - 图标：GPT 设计师（gpt-6.3-astra）按「双轨计量环」重设计 `icon.svg`（外环红→琥珀→绿渐变 + 一段晴空蓝表示法定节假日；内环用量进度；中心琥珀刻度），并渲染 `assets/icon-180.png`（180×180）
 
 ## 2026-12-28T18:52:32+09:00

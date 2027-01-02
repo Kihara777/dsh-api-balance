@@ -12,7 +12,7 @@ dsh-api-balance package update changelog.
 - host: new `lib/holidays.js` (parse/merge/Beijing date) and the `/api/api-balance/holidays` RPC (`api-balance/holidays`); source NateScarlet/holiday-cn (MIT), 6-hour TTL fetch of the current ±1 year JSONs, cached at `$DSH_HOME/api-balance-holidays.json`, disk fallback marked stale, client falls back to the ordinary peak/off-peak rule
 - client: `billingState()` three states; holiday table cached in localStorage and refreshed every 6 h; ring/progress/details/chart/loading switch to sky blue (light #0066CC / dark #79BDFF); panel and chart header show a calendar-icon badge "<holiday name> · Off-peak all day"; About lists the data source
 - speech: new voicepack segment `holiday`; Chinese 「现在是法定假日时段，请注意休息哦～」, en/ja omit "rest"; announced after greetings and on state changes (boundary speech now three-state)
-- tests: new `test/holidays.test.mjs`; `npm test` 135 items (134 pass; WCAG audit to be re-run after deploying the new build)
+- tests: new `test/holidays.test.mjs` and a files-coverage guard in `test/release-metadata.test.mjs`; `npm test` 136 pass; WCAG 117 states, 0 violations (incl. 22 zh holiday-mode states, mocked today=holiday)
 - icon: GPT designer (gpt-6.3-astra) redesigned `icon.svg` as a "dual-track meter ring" (outer track red→amber→green gradient plus a sky-blue segment for statutory holidays; inner ring = usage progress; centre = amber balance dot), rendered to `assets/icon-180.png` (180×180)
 
 ## 2026-12-28T18:52:32+09:00

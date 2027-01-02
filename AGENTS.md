@@ -82,7 +82,7 @@ dsh plugin --profile web add 'github:Kihara777/dsh-api-balance#<40位commit>'
 
 - **作者**：`狐莉和小爪`（`package.json.author`、关于页、LICENSE）。
 - **产品无障碍声明**：审计报告 `docs/accessibility-audit.md`、机器可读结果 `docs/wcag-audit.json`；README 与四语文档展示 WCAG 2.2 AA 徽章并链接报告。关于页的「无障碍开发声明」是另一件事，不要混用。
-- **测试项**：`test/wcag.test.mjs` 校验 56 条 A/AA 准则结论、axe 95 个状态零违规、目标尺寸 0 失败、15 项键盘/焦点/重排/文字间距手工检查、明暗主题对比度探针，以及报告 `sourceHash` 与当前 `lib/client.js` + `lib/index.js` 一致。
+- **测试项**：`test/wcag.test.mjs` 校验 56 条 A/AA 准则结论、axe 117 个状态零违规、目标尺寸 0 失败、15 项键盘/焦点/重排/文字间距手工检查、明暗主题对比度探针，以及报告 `sourceHash` 与当前 `lib/client.js` + `lib/index.js` 一致。
 - **修改界面后**：必须运行 `npm run audit:wcag` 重跑审计并提交新的 `docs/wcag-audit.json`，否则 `npm test` 的哈希校验会失败。审计需要运行中的 DSH（默认 `http://harukax.lan:8625/`）、Chromium 与可进入会话的浏览器 profile；可用 `DSH_A11Y_URL` / `DSH_A11Y_CHROMIUM` / `DSH_A11Y_PROFILE` / `DSH_A11Y_TOKEN` 覆盖。依赖为 devDependencies 的 `axe-core` 与 `puppeteer-core`。
 
 ## 验收清单
