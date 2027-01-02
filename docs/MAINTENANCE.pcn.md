@@ -4,6 +4,15 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2027-01-02T17:20:00+09:00
+
+**摘要**：docs(screenshots): 三言語 界面截图 再撮（暗色 theme、祝日 theme 與 開発者 UI 含）
+
+- `docs/screenshots/{panel,voice,about}-{zh,en,ja}.png` 全 新版 plugin 暗色 theme 再撮（1200×1000 viewport @2x。残高 tab / 音声 model tab / 概要 tab）
+- data wcag-audit mock（baseValue / voiceConfig）＋ 祝日 mock（今日=元旦）流用、実残高 出 不
+- 概要 0.4.0-rc.1.1 / MITNC-1.1 / ^0.4.0-rc.1 / 祝日 data NateScarlet/holiday-cn 行 表示
+- コード変更 無（WCAG sourceHash 不変、再実行 不要）；`npm test` 140 件 全通過
+
 ## 2027-01-02T17:02:00+09:00
 
 **摘要**：fix(holiday): 祝日 badge 只 面板 header 一箇所（chart 標題横 重複 削除）

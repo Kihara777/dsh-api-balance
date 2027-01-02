@@ -4,6 +4,15 @@
 
 dsh-api-balance パッケージ更新履歴。
 
+## 2027-01-02T17:20:00+09:00
+
+**概要**：docs(screenshots): 三言語のスクリーンショットを撮り直し（ダークテーマ、祝日テーマと開発者 UI 入り）
+
+- `docs/screenshots/{panel,voice,about}-{zh,en,ja}.png` を新プラグインでダークテーマで撮り直し（1200×1000 ビューポート @2x。残高タブ / 音声モデルタブ / 概要タブ）
+- データは wcag-audit のモック（baseValue / voiceConfig）＋祝日モック（今日=元旦）を流用。実際の残高は出さない
+- 概要は 0.4.0-rc.1.1 / MITNC-1.1 / ^0.4.0-rc.1 / 祝日データ NateScarlet/holiday-cn の行を表示
+- コード変更なし（WCAG sourceHash 不変、再実行不要）；`npm test` 140 件全通過
+
 ## 2027-01-02T17:02:00+09:00
 
 **概要**：fix(holiday): 祝日バッジはパネル見出しの一箇所のみ（チャートタイトル横の重複を削除）

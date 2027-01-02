@@ -4,6 +4,15 @@
 
 dsh-api-balance package update changelog.
 
+## 2027-01-02T17:20:00+09:00
+
+**Summary**: docs(screenshots): refreshed the three-language screenshots (dark theme, holiday theme + developer UI)
+
+- `docs/screenshots/{panel,voice,about}-{zh,en,ja}.png` retaken with the new plugin in dark theme (1200×1000 viewport @2x; Balance tab / Voice model tab / About tab)
+- Data reuses the wcag-audit mocks (baseValue / voiceConfig) plus a holiday mock (today = New Year's Day); no real balance is exposed
+- About now shows 0.4.0-rc.1.1 / MITNC-1.1 / ^0.4.0-rc.1 / the holiday-data NateScarlet/holiday-cn row
+- No code changes (WCAG sourceHash unchanged); `npm test` 140 pass
+
 ## 2027-01-02T17:02:00+09:00
 
 **Summary**: fix(holiday): holiday badge only in the panel header (no duplicate at the chart title)

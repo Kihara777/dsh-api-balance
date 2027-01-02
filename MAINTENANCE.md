@@ -4,6 +4,15 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2027-01-02T17:20:00+09:00
+
+**摘要**：docs(screenshots): 三语界面截图重拍（暗色主题，含节假日主题与开发者 UI）
+
+- `docs/screenshots/{panel,voice,about}-{zh,en,ja}.png` 全部用新版插件在暗色主题下重拍（1200×1000 视口 @2x；余额 tab / 语音模型 tab / 关于 tab）
+- 数据沿用 wcag-audit 的 mock（baseValue / voiceConfig）＋ 节假日 mock（今天=元旦），不暴露真实余额
+- about 现在显示 0.4.0-rc.1.1 / MITNC-1.1 / ^0.4.0-rc.1 / 节假日数据 NateScarlet/holiday-cn 行
+- 无代码改动（WCAG sourceHash 未变，无需重跑）；`npm test` 140 项全过
+
 ## 2027-01-02T17:02:00+09:00
 
 **摘要**：fix(holiday): 节假日徽章只留面板头部一处（图表标题旁不再重复）
