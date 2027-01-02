@@ -12,7 +12,7 @@ dsh-api-balance 软件更新维护日志。
 - 图表 8 档改 OKLab 插值（chart1→chart8）；对比度：text/surface、text/bg、onAccent/accent ≥4.5:1，accent/track/chart1 对 surface ≥3:1
 - 整面板主题化：`data-holiday-theme` 挂在面板根与发送键旁的用量环；CSS 变量覆盖 `--dsw-specific-menu`、`--dsw-alias-border-*`、`--dsw-alias-interactive-bg-hover`、`--dsw-alias-brand-primary`、`--dshAb-primary-bg/text`；标签选中态（主题底+文字+2px 指示条）、环旁百分比色；多个节日按固定优先级取一个主题
 - 徽章去掉「· 全天低谷」后缀（只显示节日名，如「元旦」）；语音/aria/提示语仍保留「全天低谷计费」说明
-- 测试：新增 `test/holiday-theme.test.mjs`（数据完整性、对比度、色相、接线）；`npm test` 140 项（139 过；WCAG 审计待部署后重跑）
+- 测试：新增 `test/holiday-theme.test.mjs`（数据完整性、对比度、色相、接线）；`npm test` 140 项全过；WCAG 117 状态 0 违规（中文节假日模式 22 状态，holiday 探针 6.56 / 8.28）
 
 ## 2027-01-02T14:25:00+09:00
 

@@ -12,7 +12,7 @@ dsh-api-balance 軟件更新維護記録。
 - chart 8 段 OKLab 補間（chart1→chart8）変更。contrast：text/surface、text/bg、onAccent/accent ≥4.5:1、accent/track/chart1 vs surface ≥3:1
 - panel 全体 theme 化：`data-holiday-theme` を panel 根 與 送信 key 左 用量環 付与。CSS 変数 `--dsw-specific-menu`・`--dsw-alias-border-*`・`--dsw-alias-interactive-bg-hover`・`--dsw-alias-brand-primary`・`--dshAb-primary-bg/text` 上書き。選択 tab（theme 色 地＋文字＋2px 指示条）、環横 割合色。複数祝日名 固定優先順位 一つ選択
 - badge 接尾辞「· 終日低谷」廃止（祝日名 のみ、例「元旦」）。音声・aria・tooltip は「終日オフピーク」説明 残存
-- test：`test/holiday-theme.test.mjs` 追加（data 完全性・contrast・色相・配線）；`npm test` 140 件（139 通過、WCAG 監査 deploy 後 再実行）
+- test：`test/holiday-theme.test.mjs` 追加（data 完全性・contrast・色相・配線）；`npm test` 140 件 全通過。WCAG 117 状態 0 違反（中文 法定祝日 mode 22 状態、holiday probe 6.56 / 8.28）
 
 ## 2027-01-02T14:25:00+09:00
 

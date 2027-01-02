@@ -12,7 +12,7 @@ dsh-api-balance package update changelog.
 - Chart 8-step scale now uses OKLab interpolation (chart1→chart8); contrast: text/surface, text/bg, onAccent/accent ≥4.5:1, accent/track/chart1 vs surface ≥3:1
 - Whole-panel theming: `data-holiday-theme` on the panel root and the composer ring; CSS overrides `--dsw-specific-menu`, `--dsw-alias-border-*`, `--dsw-alias-interactive-bg-hover`, `--dsw-alias-brand-primary`, `--dshAb-primary-bg/text`; selected tab (themed bg/text + 2px indicator), ring percentage colour; multiple festival names pick one theme by fixed priority
 - Badge drops the "· Off-peak all day" suffix (name only, e.g. 「元旦」); speech/aria/tooltips still explain "off-peak all day"
-- Tests: new `test/holiday-theme.test.mjs` (data completeness, contrast, hue, wiring); `npm test` 140 items (139 pass; WCAG audit to be re-run after deploy)
+- Tests: new `test/holiday-theme.test.mjs` (data completeness, contrast, hue, wiring); `npm test` 140 pass; WCAG 117 states 0 violations (22 zh holiday-mode states; holiday probe 6.56 / 8.28)
 
 ## 2027-01-02T14:25:00+09:00
 

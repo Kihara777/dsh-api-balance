@@ -131,20 +131,29 @@ function makeResponder(value, vc = voiceConfig, holidays = holidayNone) {
   };
 }
 
+/**
+ * 页面登录用的 URL：有 launch-token 就带上它。
+ * 2027-01-02 实测：dsh 重启后 profile 里的旧 cookie 失效，审计卡在
+ * ensureSession（「没有找到带可见用量环的会话」）——带同一次运行的
+ * token 登录一次，profile 仍用来提供浏览器偏好。
+ */
+function tokenUrl() {
+  if (process.env.DSH_A11Y_TOKEN) return `${TARGET_URL}?token=${encodeURIComponent(process.env.DSH_A11Y_TOKEN)}`;
+  const tokenFile = "/run/dsh/launch-token";
+  if (fs.existsSync(tokenFile)) return `${TARGET_URL}?token=${encodeURIComponent(fs.readFileSync(tokenFile, "utf8").trim())}`;
+  return TARGET_URL;
+}
+
 function copyProfile() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dsh-wcag-profile-"));
   const sources = [process.env.DSH_A11Y_PROFILE, path.join(os.homedir(), ".config/microsoft-edge/Default"), path.join(os.homedir(), ".config/google-chrome/Default")].filter(Boolean);
   for (const src of sources) {
     if (fs.existsSync(src)) {
       fs.cpSync(src, dir, { recursive: true });
-      return { dir, url: TARGET_URL };
+      return { dir, url: tokenUrl() };
     }
   }
-  let url = TARGET_URL;
-  const tokenFile = "/run/dsh/launch-token";
-  if (process.env.DSH_A11Y_TOKEN) url = `${TARGET_URL}?token=${encodeURIComponent(process.env.DSH_A11Y_TOKEN)}`;
-  else if (fs.existsSync(tokenFile)) url = `${TARGET_URL}?token=${encodeURIComponent(fs.readFileSync(tokenFile, "utf8").trim())}`;
-  return { dir, url };
+  return { dir, url: tokenUrl() };
 }
 
 /** 可见的用量环（隐藏视图里可能还留着旧会话的同一节点，boundingBox 为 null/0）。 */

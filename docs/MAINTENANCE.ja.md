@@ -12,7 +12,7 @@ dsh-api-balance パッケージ更新履歴。
 - チャート 8 段は OKLab 補間（chart1→chart8）に変更。コントラスト：text/surface、text/bg、onAccent/accent ≥4.5:1、accent/track/chart1 対 surface ≥3:1
 - パネル全体のテーマ化：`data-holiday-theme` をパネル根と送信キー左の用量リングに付与。CSS 変数 `--dsw-specific-menu`・`--dsw-alias-border-*`・`--dsw-alias-interactive-bg-hover`・`--dsw-alias-brand-primary`・`--dshAb-primary-bg/text` を上書き。選択タブ（テーマ色の地＋文字＋2px インジケータ）、リング横の割合色。複数祝日名は固定優先順位で一つを選ぶ
 - バッジの「· 終日オフピーク」接尾辞を削除（祝日名のみ、例「元旦」）。音声・aria・ツールチップには「終日オフピーク」の説明が残る
-- テスト：`test/holiday-theme.test.mjs` を追加（データ完全性・コントラスト・色相・配線）；`npm test` 140 件（139 通過、WCAG 監査はデプロイ後に再実行）
+- テスト：`test/holiday-theme.test.mjs` を追加（データ完全性・コントラスト・色相・配線）；`npm test` 140 件全通過。WCAG 117 状態 0 違反（中文の法定祝日 mode 22 状態、holiday probe 6.56 / 8.28）
 
 ## 2027-01-02T14:25:00+09:00
 
