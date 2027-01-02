@@ -13,7 +13,7 @@ dsh-api-balance 軟件更新維護記録。
 - client：`billingState()` 三状態。祝日表 localStorage cache、六 時間 毎 更新。環・進捗 bar・明細点・chart・load 動画 晴空藍（light #0066CC / dark #79BDFF）。panel 與 chart 見出 日历図標付「<祝日名> · 終日低谷」badge。概要頁 data 出典 行 追加
 - 音声：音声 pack `holiday` segment 追加。中国語「现在是法定假日时段，请注意休息哦～」、en/ja 休息 言及 不。挨拶 後 與 状態切替 時 朗読（境界通知 三状態化）
 - test：`test/holidays.test.mjs` 追加。`npm test` 135 件（134 通過、WCAG 監査 新版 deploy 後 再実行）
-- 未完了：icon 再設計（GPT designer 確認 timeout 未実行）
+- icon：GPT designer（gpt-6.3-astra）「双軌計量環」再設計 `icon.svg`（外環 紅→琥珀→緑 gradient ＋ 法定祝日 晴空藍 区間、内環 用量進捗、中央 琥珀 残高 dot）、`assets/icon-180.png`（180×180）出力
 
 ## 2026-12-28T18:52:32+09:00
 
