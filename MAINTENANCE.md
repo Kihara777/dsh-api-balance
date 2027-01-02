@@ -4,6 +4,15 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2027-01-02T16:30:00+09:00
+
+**摘要**：feat(dev): 开发者模式总开关——关闭即上锁，需再次连点版本号 7 次启用
+
+- 开发者页顶部新增「开发者模式」总开关（pill 按钮「开（点击关闭）」，aria-pressed=true，title 提示后果）；点击 → `updateDev({ unlocked: false })` 并切回「关于」tab（既有 effect 在 unlocked 变 false 时把 settingsTab 调回 about）
+- 锁定后「开发者」tab 与所有 dev 覆盖（强制峰/节假日/余额/用量数字/HUD）全部不生效（都以 devUnlocked 为前提）
+- 再次启用仍走「关于」页连点版本号 7 次（tapVersion 原有路径）
+- 三语字典 dev.masterLabel / dev.masterOn / dev.masterHint；`npm test` 140 项（139 过；WCAG 审计待重跑）
+
 ## 2027-01-02T16:18:00+09:00
 
 **摘要**：feat(dev-ui) — 开发者「界面」加节假日主题强制（7 节日 + fallback / 关闭）；HUD 与 debug 加 holiday 状态
