@@ -5,17 +5,17 @@
 ## 版本与兼容性
 
 - 插件显示名：**用量环**（英文 Usage ring，日文 使用量リング）；npm 包名 `@kihara777/dsh-api-balance`。
-- 当前 release：`0.4.0-rc.1.1`（兼容当前 DSH `0.4.0-rc.1`，只支持 0.4 宿主）；`engines.dsh = "^0.4.0-rc.1"`。
+- 当前 release：`0.4.0-rc.1.2`（兼容当前 DSH `0.4.0-rc.1`，只支持 0.4 宿主）；`engines.dsh = "^0.4.0-rc.1"`。
 - 部署前先用 `dsh --version` 确认宿主版本；不满足 `engines.dsh` 时不要强行安装。
 - **三条安装路线只能选一条**：它们都会注册同一个 `api-balance` entry id，叠加会重复注册。
-- 稳定版从 npm 安装 / 由 Nix 锁定；`main` 分支是持续开发的不稳定版，release 快照在 `release/v0.4.0-rc.1.1` 分支和 `v0.4.0-rc.1.1` tag。
+- 稳定版从 npm 安装 / 由 Nix 锁定；`main` 分支是持续开发的不稳定版，release 快照在 `release/v0.4.0-rc.1.2` 分支和 `v0.4.0-rc.1.2` tag。
 
 ## 路线 A：npm（推荐）
 
 ```bash
 dsh plugin --profile web add @kihara777/dsh-api-balance
 # 需要精确版本时：
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.4.0-rc.1.1
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.4.0-rc.1.2
 ```
 
 包内 `dsh.bundle` 指向 `cordis.patch.yml`，安装后作为 profile 的一个 layer 激活。
@@ -38,7 +38,7 @@ dsh plugin --profile web add 'github:Kihara777/dsh-api-balance#<40位commit>'
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
-    # 稳定版：NixKits 从 npm 包锁定（0.4.0-rc.1.1）
+    # 稳定版：NixKits 从 npm 包锁定（0.4.0-rc.1.2）
     package = pkgs.dsh-api-balance;
     # 本地/尝鲜：从 GitHub main 构建，不走 npm
     # package = pkgs.dsh-api-balance-unstable;
@@ -118,7 +118,7 @@ npm pack --dry-run             # 确认 locale/icon/docs/assets 都在包里
 
 ## 发布与分支（维护者）
 
-- 发布版本跟随当前 DSH 版本；`main` 继续不稳定开发；release 分支 `release/v0.4.0-rc.1.1` 与 tag `v0.4.0-rc.1.1` 对应 npm `0.4.0-rc.1.1`。
+- 发布版本跟随当前 DSH 版本；`main` 继续不稳定开发；release 分支 `release/v0.4.0-rc.1.2` 与 tag `v0.4.0-rc.1.2` 对应 npm `0.4.0-rc.1.2`。
 - npm 发布前：干净工作树 → 全量测试 → `npm pack --dry-run` → `npm publish --access public --tag latest`。
 - NixKits 的 `dsh-api-balance` 包装锁 npm tarball；`dsh-api-balance-unstable` 包装从 GitHub `main` 的 commit 构建。
 - 依赖约定：`@deepseek-ai/dsh-credentials` 放在 `peerDependencies`（`^0.4.0-rc.1`）与 `devDependencies`（`0.4.0-rc.1`），运行时由 DSH 宿主提供；不要放回 `dependencies`。
