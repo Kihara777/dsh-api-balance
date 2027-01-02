@@ -1,8 +1,8 @@
 {
   "standard": "WCAG 2.2 AA",
   "result": "pass",
-  "generatedAt": "2027-01-02T06:57:33.365Z",
-  "sourceHash": "f6857b60384798b25a56350bfb16542e6a4b5243e818239e8d883eee81633c22",
+  "generatedAt": "2027-01-02T07:22:12.731Z",
+  "sourceHash": "e23615eb67a6c91e0d92436d06d3d44414162675bb5c0922bde810067c216fa4",
   "environment": {
     "node": "v24.22.3",
     "platform": "linux",
@@ -112,7 +112,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 7,
+      "incompleteContrast": 14,
       "targetSizeFailures": []
     },
     {
@@ -200,7 +200,7 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 7,
+      "incompleteContrast": 14,
       "targetSizeFailures": []
     },
     {
@@ -304,7 +304,7 @@
       "lang": "en",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 8,
+      "incompleteContrast": 15,
       "targetSizeFailures": []
     },
     {
@@ -392,7 +392,7 @@
       "lang": "en",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 8,
+      "incompleteContrast": 15,
       "targetSizeFailures": []
     },
     {
@@ -496,7 +496,7 @@
       "lang": "ja",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 7,
+      "incompleteContrast": 14,
       "targetSizeFailures": []
     },
     {
@@ -584,7 +584,7 @@
       "lang": "ja",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 7,
+      "incompleteContrast": 14,
       "targetSizeFailures": []
     },
     {
@@ -688,7 +688,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 7,
+      "incompleteContrast": 14,
       "targetSizeFailures": []
     },
     {
@@ -776,7 +776,7 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 7,
+      "incompleteContrast": 14,
       "targetSizeFailures": []
     },
     {
@@ -864,7 +864,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 7,
+      "incompleteContrast": 14,
       "targetSizeFailures": []
     },
     {
@@ -952,7 +952,7 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 7,
+      "incompleteContrast": 14,
       "targetSizeFailures": []
     },
     {

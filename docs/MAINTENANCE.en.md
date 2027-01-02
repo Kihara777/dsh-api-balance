@@ -11,7 +11,7 @@ dsh-api-balance package update changelog.
 - `dev.forceHoliday` (auto / off / `new-year` `spring-festival` `qingming` `labour-day` `dragon-boat` `mid-autumn` `national-day` `holiday-default`): picks a festival theme regardless of today's date; off hides holiday state. `readDevConfig` whitelist-checks it and `devOptionsActive` counts it
 - "Force holiday theme" choice row + hint on the UI tab; precedence: forced holiday > forced peak/off-peak (forced peak still suppresses automatic holidays)
 - Debug object adds `holiday: {auto, forced, theme, shown}`; HUD adds `holiday .../theme`
-- `npm test` 140 items (139 pass; WCAG audit to be re-run after deploy)
+- `npm test` 140 pass; WCAG 117 states 0 violations (22 zh holiday-mode states; the developer-ui state covers the new Force holiday theme row)
 
 ## 2027-01-02T16:10:00+09:00
 

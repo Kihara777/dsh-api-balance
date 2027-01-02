@@ -11,7 +11,7 @@ dsh-api-balance 軟件更新維護記録。
 - `dev.forceHoliday`（auto / off / `new-year` `spring-festival` `qingming` `labour-day` `dragon-boat` `mid-autumn` `national-day` `holiday-default`）：祝日選択 時 今日 祝日 不 也 該 theme 表示、「オフ」時 祝日状態 非表示。`readDevConfig` 白名单検証、`devOptionsActive` 計上
 - 「界面」tab 「法定祝日 theme 強制」選択行 + hint 追加。優先順位：強制祝日 > 強制峰/低谷（強制峰 自動祝日 仍 抑止）
 - debug object `holiday: {auto, forced, theme, shown}`、HUD `holiday .../theme` 追加
-- `npm test` 140 件（139 通過、WCAG 監査 deploy 後 再実行）
+- `npm test` 140 件 全通過。WCAG 117 状態 0 違反（中文 法定祝日 mode 含、developer-ui 状態 新「法定祝日テーマ強制」行 覆盖）
 
 ## 2027-01-02T16:10:00+09:00
 

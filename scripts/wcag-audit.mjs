@@ -177,6 +177,9 @@ async function clickMeter(page) {
 }
 
 async function ensureSession(page) {
+  // 2027-01-02：dsh 刚重启时首屏（composer / 用量环）要 3–4 秒才出现，原先固定
+  // sleep(3200) 会在这个窗口里误报「没有找到带可见用量环的会话」。先等它出现。
+  await page.waitForSelector("[data-dsh-api-balance]", { timeout: 12000 }).catch(() => {});
   if (await visibleMeterBox(page)) return;
   await page.evaluate(() => {
     const el = [...document.querySelectorAll("button")].find((b) => /打开侧边栏|Open sidebar|サイドバーを開く/i.test(b.getAttribute("aria-label") || b.textContent || ""));
@@ -221,7 +224,7 @@ async function openPage(browser, value, vc = voiceConfig, storage = null, holida
     await page.evaluateOnNewDocument((s) => localStorage.setItem("dsh-api-balance-developer", JSON.stringify(s)), storage);
   }
   await page.goto(TARGET_URL, { waitUntil: "domcontentloaded", timeout: 30000 });
-  await sleep(3200);
+  await sleep(4200);
   await ensureSession(page);
   await page.addScriptTag({ path: axePath });
   await clickMeter(page);
