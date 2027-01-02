@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync } from 'node:fs'
 
 const root = new URL('../', import.meta.url)
 const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'))
@@ -32,4 +32,12 @@ test('发布元数据：三语 locale、图标、exports/files/engines 齐备', 
   assert.ok(pkg.files.includes('lib/breeze-runtime.js'))
   assert.equal(pkg.publishConfig.access, 'public')
   assert.ok(existsSync(new URL('AGENTS.md', root)))
+})
+
+test('package.json 的 files 覆盖 lib/ 下全部模块（漏一个 = host 端 import 失败）', () => {
+  const libFiles = readdirSync(new URL('lib/', root)).filter((f) => f.endsWith('.js')).map((f) => `lib/${f}`)
+  const covered = (file) => pkg.files.includes(file) || pkg.files.includes('lib') || pkg.files.includes('lib/')
+  for (const file of libFiles) {
+    assert.ok(covered(file), `package.json files 缺 ${file} —— npm 打包会漏掉它，宿主 import 时 ERR_MODULE_NOT_FOUND`)
+  }
 })

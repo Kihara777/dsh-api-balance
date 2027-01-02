@@ -23,6 +23,7 @@
   "files": [
     "lib/index.js",
     "lib/client.js",
+    "lib/holidays.js",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
