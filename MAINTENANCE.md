@@ -4,6 +4,17 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2027-01-02T14:25:00+09:00
+
+**摘要**：feat(holidays) — 中国法定节假日全天低谷计费（晴空蓝第三种颜色 + 语音 + 自动更新的数据源）
+
+- 判定依官方定价页脚注：周一至周五（**不含中国法定节假日**）09:00–12:00、14:00–18:00 为高峰，其余（含周末及中国法定节假日全天）低谷；三态 `peak / holiday / offpeak`
+- host：新增 `lib/holidays.js`（解析/合并/北京日期）与 `/api/api-balance/holidays` RPC（`api-balance/holidays`）；数据源 NateScarlet/holiday-cn（MIT），6 小时 TTL 拉当年±1 年 JSON，缓存 `$DSH_HOME/api-balance-holidays.json`，失败退盘标 stale，客户端降级按普通峰谷
+- client：`billingState()` 三态；节假日表 localStorage 缓存、6 小时刷新；环/进度条/明细点/图表/加载动画改晴空蓝（浅 #0066CC / 深 #79BDFF）；面板与图表头部显示带日历图标的「<节日名> · 全天低谷」徽章；关于页加数据来源行
+- 语音：语音包新增 `holiday` 片段；中文「现在是法定假日时段，请注意休息哦～」，en/ja 不提休息；问候后与状态切换播报（边界播报三态化）
+- 测试：新增 `test/holidays.test.mjs`；`npm test` 135 项（134 过；WCAG 审计待部署新版后重跑）
+- 未完成：图标重设计（GPT 设计师确认超时未调用）
+
 ## 2026-12-28T18:52:32+09:00
 
 **摘要**：release 0.4.0-rc.1.1 — 语音服务状态显示 CPU/GPU 后端

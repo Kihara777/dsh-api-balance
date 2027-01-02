@@ -4,6 +4,17 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2027-01-02T14:25:00+09:00
+
+**摘要**：feat(holidays) — 中国法定祝日 全日低谷 課金（第三色 晴空藍 ＋ 音声 ＋ 自動更新 data 出典）
+
+- 判定 官方価格頁脚注 従：週一〜週五（**中国法定祝日 除**）09:00–12:00、14:00–18:00 峰、其余（週末 及 中国法定祝日終日 含）低谷；三状態 `peak / holiday / offpeak`
+- host：`lib/holidays.js`（解析・統合・北京日付）與 `/api/api-balance/holidays` RPC（`api-balance/holidays`）追加。data 出典 NateScarlet/holiday-cn（MIT）、六 時間 TTL 当年±1 年 JSON 取得、`$DSH_HOME/api-balance-holidays.json` cache、失敗 時 disk 退避 與 stale 付与、client 通常峰谷判定 fallback
+- client：`billingState()` 三状態。祝日表 localStorage cache、六 時間 毎 更新。環・進捗 bar・明細点・chart・load 動画 晴空藍（light #0066CC / dark #79BDFF）。panel 與 chart 見出 日历図標付「<祝日名> · 終日低谷」badge。概要頁 data 出典 行 追加
+- 音声：音声 pack `holiday` segment 追加。中国語「现在是法定假日时段，请注意休息哦～」、en/ja 休息 言及 不。挨拶 後 與 状態切替 時 朗読（境界通知 三状態化）
+- test：`test/holidays.test.mjs` 追加。`npm test` 135 件（134 通過、WCAG 監査 新版 deploy 後 再実行）
+- 未完了：icon 再設計（GPT designer 確認 timeout 未実行）
+
 ## 2026-12-28T18:52:32+09:00
 
 **摘要**：release 0.4.0-rc.1.1 — 音声服務状態 表示 CPU/GPU 後端

@@ -64,9 +64,14 @@ not carry `x-forwarded-for`** -- so every local request lands in the same `"unkn
 throttle (`browserScanIntervalMs`), and voice announcements are limited to **30 minutes**.
 
 **4. This plugin has no high-frequency polling.** The only 30-second `setInterval` in the source
-runs `isPeakPricing()` (**a purely local time check** for peak/off-peak pricing hints) and
-**issues no network request**; another poll runs on a 15-minute interval. Estimated at human
-operating speed, the most active usage is roughly **5-10 calls per minute** -- the scanner's
+runs `billingState()` (**a purely local decision** from the cached holiday table plus the clock,
+for peak/holiday hints) and **issues no network request**. The holiday table is fetched by the
+host from `https://raw.githubusercontent.com/NateScarlet/holiday-cn/master/<year>.json`
+(current and adjacent year JSONs, about 15 KB, **no credentials and no account data**), cached
+with a **6-hour** TTL at `$DSH_HOME/api-balance-holidays.json`, with a second copy in the
+client's localStorage; on failure the last cache is kept, and without any cache the plugin falls
+back to the ordinary peak/off-peak rule. Another poll runs on a 15-minute interval. Estimated at
+human operating speed, the most active usage is roughly **5-10 calls per minute** -- the scanner's
 suggested 30/minute is already 3-6 times that, effectively unreachable by a human.
 
 **5. The real boundary is not at the application layer.** Endpoint reachability is decided by the

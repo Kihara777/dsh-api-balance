@@ -59,10 +59,14 @@ endpoint 影響 主張、但 **diff 変更 `/query` 一 path 限定**。
 （`browserScanIntervalMs`）有、音声 announcement **三十 分** 限制 有。
 
 **④ 本 plugin 高頻度 polling 無。** source 中 唯一 三十 秒 `setInterval` 実行
-`isPeakPricing()`（**純粋 local 時刻 判定** peak／off-peak 料金 hint）、**network
-要求 一切 発行 不**。他 十五 分 間隔 polling 有。人間 操作 速度 見積、最 活発 使方
-**毎分 五〜十 回** 程度——scanner 推奨 毎分 三十 回 既 其 三〜六 倍、人間 操作 到達
-不可。
+`billingState()`（**純粋 local 判定**：local cache 祝日表 與 時刻、peak／祝日 hint）、
+**network 要求 一切 発行 不**。祝日表 host 取得：
+`https://raw.githubusercontent.com/NateScarlet/holiday-cn/master/<year>.json` 当年 與
+隣接年 JSON（約 15 KB、**認証情報 無、account 情報 無**）、**六 時間** TTL
+`$DSH_HOME/api-balance-holidays.json` cache、client localStorage 也 cache。取得不可 時
+最後 cache 使用、無 時 通常峰谷判定 fallback。他 十五 分 間隔 polling 有。人間 操作
+速度 見積、最 活発 使方 **毎分 五〜十 回** 程度——scanner 推奨 毎分 三十 回 既 其 三〜六 倍、
+人間 操作 到達 不可。
 
 **⑤ 真 境界 application 層 無。** endpoint 到達可否 **DSH 宿主 認証 與 Host authority**
 決定。該境界 突破 可 者 毎分 三十 回 制限 止 不、一方 此 制限 通常 更新 操作 害

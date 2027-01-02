@@ -76,7 +76,7 @@ switch 区域 **列数 自動**：広画面 3 列、中間 2 列、手機 1 列�
 
 ### 峰谷課金標記
 
-DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜週五 北京時間 09:00–12:00、14:00–18:00、其余（週末終日含）低谷価格**。峰時間帯：用量環（送信 key 左円形按鈕）、用量頁 context 進捗 bar 與各明細色塊、更新/load 動画、使用量 chart 一括紅色系表示——chart 内各 model 異紅 tone（紅但区分可、図例同同期）維持、chart 標題横赤「峰時課金」badge 表示（hover 時間帯説明）。紅表示官方峰時間帯合致自動入/解除（30 秒毎境界再検査）、手動更新不要。峰開始與終了両方通知自動再生（本地 Breeze 音声、不到時 設定従 browser 音声 fallback）。「余額」標籤 click（手動更新）挨拶音声後峰提示追加。
+DeepSeek 現行峰谷課金規則（官方価格頁脚注）：**峰 = 週一〜週五（中国法定祝日 除）北京時間 09:00–12:00、14:00–18:00、其余（週末終日 及 中国法定祝日終日 含）低谷価格**。料金状態 三種視覚：**峰** 時 用量環（送信 key 左円形按鈕）、用量頁 context 進捗 bar 與 明細色塊、更新/load 動画、使用量 chart 一括紅色系——chart 内 model 異紅 tone（紅但区分可、図例同同期）、chart 標題横「峰時課金」赤 badge（hover 時間帯説明）。**法定祝日（終日低谷）** 当日 第三色「晴空藍」（light #0066CC / dark #79BDFF）使用：用量環、進捗 bar、明細点、chart、load 動画 全部青系、panel header 與 chart 標題横 日历図標付「<祝日名> · 終日低谷」badge（祝日名 zh/en/ja 表示）、tooltip 與 aria label 当日 終日低谷、峰時間帯 入不 説明。**通常低谷** 従来配色。色切替 公式時間帯 合致 自動入/解除（30 秒毎再検査）、手動更新 不要。峰開始 與 終了 音声通知（本地 Breeze、不到時 設定従 browser 音声）。「残高」tab 手動更新 挨拶 後 峰/祝日 hint 追加。法定祝日 入時（状態変化 時 與 挨拶 後）「今日 中国法定祝日、終日オフピーク料金」朗読（中国語「现在是法定假日时段，请注意休息哦～」）。音声 pack `holiday` segment 録音 有 優先、無 TTS fallback。祝日 data 出典：[NateScarlet/holiday-cn](https://github.com/NateScarlet/holiday-cn)（MIT、CI 毎日 gov.cn 国務院公告 取得）。host 当年 與 隣接年 JSON 六 時間 TTL 取得、`$DSH_HOME/api-balance-holidays.json` cache（認証情報 無、account 情報 無）、client localStorage 也 cache。取得不可 時 最後 cache 使用、無 時 通常峰谷判定 fallback。「概要」頁 data 出典 行 有。
 
 ### 音声放送
 
