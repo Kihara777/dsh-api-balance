@@ -11,7 +11,7 @@ dsh-api-balance 軟件更新維護記録。
 - 開発者 page 上部「開発者 mode」master switch 追加（pill button「オン（クリックでオフ）」、aria-pressed=true、title 結果 説明）；click → `updateDev({ unlocked: false })` 與「概要」tab へ戻る（既存 effect が settingsTab を about へ）
 - lock 後「開発者」tab 與 全 dev override（強制峰/祝日/残高/使用量 数値/HUD）無効（全部 devUnlocked 前提）
 - 再有効化 従来 同「概要」版番号 7 連打（既存 tapVersion 経路）
-- 三言語 key dev.masterLabel / dev.masterOn / dev.masterHint；`npm test` 140 件（139 通過；WCAG 監査 後で再実行）
+- 三言語 key dev.masterLabel / dev.masterOn / dev.masterHint；`npm test` 140 件 全通過。WCAG 117 状態 0 違反（開発者 2 子 tab 新 switch 確認）
 
 ## 2027-01-02T16:18:00+09:00
 

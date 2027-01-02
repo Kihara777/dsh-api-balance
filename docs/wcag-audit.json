@@ -1,8 +1,8 @@
 {
   "standard": "WCAG 2.2 AA",
   "result": "pass",
-  "generatedAt": "2027-01-02T07:22:12.731Z",
-  "sourceHash": "e23615eb67a6c91e0d92436d06d3d44414162675bb5c0922bde810067c216fa4",
+  "generatedAt": "2027-01-02T07:31:18.557Z",
+  "sourceHash": "d06fa4b15c3aa341b9bef6b14cf9db92f9c62dcefeeafa08d1b631b28a58e218",
   "environment": {
     "node": "v24.22.3",
     "platform": "linux",
@@ -112,204 +112,12 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 14,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-balance",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-usage",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-status",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "topup-modal",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-interface",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-model",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-clone",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-playback",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-about",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "developer-debug",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "developer-ui",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 14,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "login-prompt",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "manual-token-form",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-balance",
-      "lang": "en",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-usage",
-      "lang": "en",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-status",
-      "lang": "en",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "topup-modal",
-      "lang": "en",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-interface",
-      "lang": "en",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 2,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-model",
-      "lang": "en",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-clone",
-      "lang": "en",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-playback",
-      "lang": "en",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 2,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-about",
-      "lang": "en",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "developer-debug",
-      "lang": "en",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "developer-ui",
-      "lang": "en",
-      "theme": "light",
-      "violations": [],
       "incompleteContrast": 15,
       "targetSizeFailures": []
     },
     {
       "id": "panel-balance",
-      "lang": "en",
+      "lang": "zh",
       "theme": "dark",
       "violations": [],
       "incompleteContrast": 0,
@@ -317,7 +125,7 @@
     },
     {
       "id": "panel-usage",
-      "lang": "en",
+      "lang": "zh",
       "theme": "dark",
       "violations": [],
       "incompleteContrast": 0,
@@ -325,7 +133,7 @@
     },
     {
       "id": "panel-status",
-      "lang": "en",
+      "lang": "zh",
       "theme": "dark",
       "violations": [],
       "incompleteContrast": 0,
@@ -333,7 +141,7 @@
     },
     {
       "id": "topup-modal",
-      "lang": "en",
+      "lang": "zh",
       "theme": "dark",
       "violations": [],
       "incompleteContrast": 1,
@@ -341,7 +149,7 @@
     },
     {
       "id": "settings-interface",
-      "lang": "en",
+      "lang": "zh",
       "theme": "dark",
       "violations": [],
       "incompleteContrast": 0,
@@ -349,7 +157,7 @@
     },
     {
       "id": "settings-voice-model",
-      "lang": "en",
+      "lang": "zh",
       "theme": "dark",
       "violations": [],
       "incompleteContrast": 0,
@@ -357,7 +165,7 @@
     },
     {
       "id": "settings-voice-clone",
-      "lang": "en",
+      "lang": "zh",
       "theme": "dark",
       "violations": [],
       "incompleteContrast": 1,
@@ -365,15 +173,15 @@
     },
     {
       "id": "settings-voice-playback",
-      "lang": "en",
+      "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 2,
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {
       "id": "settings-about",
-      "lang": "en",
+      "lang": "zh",
       "theme": "dark",
       "violations": [],
       "incompleteContrast": 0,
@@ -381,7 +189,7 @@
     },
     {
       "id": "developer-debug",
-      "lang": "en",
+      "lang": "zh",
       "theme": "dark",
       "violations": [],
       "incompleteContrast": 0,
@@ -389,7 +197,7 @@
     },
     {
       "id": "developer-ui",
-      "lang": "en",
+      "lang": "zh",
       "theme": "dark",
       "violations": [],
       "incompleteContrast": 15,
@@ -397,6 +205,198 @@
     },
     {
       "id": "login-prompt",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "manual-token-form",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "en",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 22,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "en",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 22,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "login-prompt",
       "lang": "en",
       "theme": "light",
       "violations": [],
@@ -472,7 +472,7 @@
       "lang": "ja",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {
@@ -496,7 +496,7 @@
       "lang": "ja",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 14,
+      "incompleteContrast": 15,
       "targetSizeFailures": []
     },
     {
@@ -560,7 +560,7 @@
       "lang": "ja",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 1,
+      "incompleteContrast": 0,
       "targetSizeFailures": []
     },
     {
@@ -584,7 +584,7 @@
       "lang": "ja",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 14,
+      "incompleteContrast": 15,
       "targetSizeFailures": []
     },
     {
@@ -632,182 +632,6 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-interface",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 2,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-model",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-clone",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-playback",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-about",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "developer-debug",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "developer-ui",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 14,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-balance",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-usage",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-status",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "topup-modal",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-interface",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-model",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-clone",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-voice-playback",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "settings-about",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 1,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "developer-debug",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "developer-ui",
-      "lang": "zh",
-      "theme": "dark",
-      "violations": [],
-      "incompleteContrast": 14,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-balance",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-usage",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "panel-status",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
-      "incompleteContrast": 0,
-      "targetSizeFailures": []
-    },
-    {
-      "id": "topup-modal",
-      "lang": "zh",
-      "theme": "light",
-      "violations": [],
       "incompleteContrast": 2,
       "targetSizeFailures": []
     },
@@ -864,7 +688,7 @@
       "lang": "zh",
       "theme": "light",
       "violations": [],
-      "incompleteContrast": 14,
+      "incompleteContrast": 15,
       "targetSizeFailures": []
     },
     {
@@ -952,7 +776,183 @@
       "lang": "zh",
       "theme": "dark",
       "violations": [],
-      "incompleteContrast": 14,
+      "incompleteContrast": 15,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "zh",
+      "theme": "light",
+      "violations": [],
+      "incompleteContrast": 15,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-balance",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-usage",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "panel-status",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "topup-modal",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 2,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-interface",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-model",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-clone",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 1,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-voice-playback",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "settings-about",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-debug",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 0,
+      "targetSizeFailures": []
+    },
+    {
+      "id": "developer-ui",
+      "lang": "zh",
+      "theme": "dark",
+      "violations": [],
+      "incompleteContrast": 15,
       "targetSizeFailures": []
     },
     {

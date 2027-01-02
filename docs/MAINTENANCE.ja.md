@@ -11,7 +11,7 @@ dsh-api-balance パッケージ更新履歴。
 - 開発者ページ上部に「開発者モード」マスタースイッチを追加（pill ボタン「オン（クリックでオフ）」、aria-pressed=true、title で結果を説明）；クリック → `updateDev({ unlocked: false })` して「概要」タブへ（既存 effect が unlocked=false で settingsTab を about に戻す）
 - ロックすると「開発者」タブと全 dev 上書き（強制ピーク/祝日/残高/使用量の数値/HUD）が無効（すべて devUnlocked 前提）
 - 再有効化は従来どおり「概要」のバージョン番号 7 回連打（既存 tapVersion 経路）
-- 三言語のキー dev.masterLabel / dev.masterOn / dev.masterHint；`npm test` 140 件（139 通過；WCAG 監査は後で再実行）
+- 三言語のキー dev.masterLabel / dev.masterOn / dev.masterHint；`npm test` 140 件全通過。WCAG 117 状態 0 違反（開発者 2 サブタブが新スイッチを確認）
 
 ## 2027-01-02T16:18:00+09:00
 

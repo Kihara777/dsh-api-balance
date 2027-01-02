@@ -176,7 +176,7 @@ async function clickMeter(page) {
   throw new Error("没有可见的 [data-dsh-api-balance] 计量按钮");
 }
 
-async function ensureSession(page) {
+async function ensureSessionOnce(page) {
   // 2027-01-02：dsh 刚重启时首屏（composer / 用量环）要 3–4 秒才出现，原先固定
   // sleep(3200) 会在这个窗口里误报「没有找到带可见用量环的会话」。先等它出现。
   await page.waitForSelector("[data-dsh-api-balance]", { timeout: 12000 }).catch(() => {});
@@ -213,6 +213,21 @@ async function ensureSession(page) {
   }
   await page.waitForSelector("[data-dsh-api-balance]", { timeout: 15000 });
   throw new Error("ensureSession：没有找到带可见用量环的会话");
+}
+
+/**
+ * 2027-01-02：dsh 刚重启后第一次开页，首屏可能连会话列表都还没回来——这一次
+ * 找会话会失败（审计因此中断）。整段重来一次（reload + 多等）而不是把「页面
+ * 还没就绪」当成「没有会话」。
+ */
+async function ensureSession(page) {
+  try {
+    await ensureSessionOnce(page);
+  } catch (error) {
+    await page.reload({ waitUntil: "domcontentloaded" }).catch(() => {});
+    await sleep(5000);
+    await ensureSessionOnce(page);
+  }
 }
 
 async function openPage(browser, value, vc = voiceConfig, storage = null, holidays = holidayNone) {

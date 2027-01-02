@@ -11,7 +11,7 @@ dsh-api-balance 软件更新维护日志。
 - 开发者页顶部新增「开发者模式」总开关（pill 按钮「开（点击关闭）」，aria-pressed=true，title 提示后果）；点击 → `updateDev({ unlocked: false })` 并切回「关于」tab（既有 effect 在 unlocked 变 false 时把 settingsTab 调回 about）
 - 锁定后「开发者」tab 与所有 dev 覆盖（强制峰/节假日/余额/用量数字/HUD）全部不生效（都以 devUnlocked 为前提）
 - 再次启用仍走「关于」页连点版本号 7 次（tapVersion 原有路径）
-- 三语字典 dev.masterLabel / dev.masterOn / dev.masterHint；`npm test` 140 项（139 过；WCAG 审计待重跑）
+- 三语字典 dev.masterLabel / dev.masterOn / dev.masterHint；`npm test` 140 项全过；WCAG 117 状态 0 违规（developer 两子页覆盖新开关）
 
 ## 2027-01-02T16:18:00+09:00
 

@@ -11,7 +11,7 @@ dsh-api-balance package update changelog.
 - New "Developer mode" master switch at the top of the Developer page (pill button "On (click to turn off)", aria-pressed=true, title explains the consequence); click → `updateDev({ unlocked: false })` and back to the About tab (the existing effect moves settingsTab to about when unlocked becomes false)
 - Once locked, the Developer tab and every dev override (forced peak/holiday/balance/usage numbers/HUD) are inert (all gated on devUnlocked)
 - Re-enabling still requires 7 taps on the version number in About (existing tapVersion path)
-- Three-language keys dev.masterLabel / dev.masterOn / dev.masterHint; `npm test` 140 items (139 pass; WCAG audit to be re-run)
+- Three-language keys dev.masterLabel / dev.masterOn / dev.masterHint; `npm test` 140 pass; WCAG 117 states 0 violations (both developer sub-tabs cover the new switch)
 
 ## 2027-01-02T16:18:00+09:00
 
