@@ -4,6 +4,15 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2027-01-02T16:18:00+09:00
+
+**摘要**：feat(dev-ui) — 开发者「界面」加节假日主题强制（7 节日 + fallback / 关闭）；HUD 与 debug 加 holiday 状态
+
+- `dev.forceHoliday`（auto / off / `new-year` `spring-festival` `qingming` `labour-day` `dragon-boat` `mid-autumn` `national-day` `holiday-default`）：选节日按该主题着色（不看今天是不是节假日），选「关闭」不显示节假日状态；`readDevConfig` 白名单校验、`devOptionsActive` 计入
+- 「界面」页新增「强制节假日主题」选择行 + 提示；优先级：强制节假日 > 强制高峰/低谷（强制高峰仍盖掉自动节假日）
+- 调试对象加 `holiday: {auto, forced, theme, shown}`；HUD 文本加 `holiday .../theme`
+- `npm test` 140 项（139 过；WCAG 审计待部署后重跑）
+
 ## 2027-01-02T16:10:00+09:00
 
 **摘要**：feat(holiday-theme) — 节假日按节日换主题色（7 套 + fallback）并整面板主题化
