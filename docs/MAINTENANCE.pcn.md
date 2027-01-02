@@ -4,6 +4,15 @@
 
 dsh-api-balance 軟件更新維護記録。
 
+## 2027-01-02T21:34:09+09:00
+
+**摘要**：release 0.4.0-rc.1.2 — 中国法定祝日 終日低谷課金、7 套祝日主題、開発者 switch、docs 截图 更新
+
+- `package.json` 0.4.0-rc.1.2。tag `v0.4.0-rc.1.2` 与 分支 `release/v0.4.0-rc.1.2` 本 release commit 指
+- 0.4.0-rc.1.1 以降 21 commit：中国法定祝日 終日低谷課金（`lib/holidays.js`、`/api/api-balance/holidays` RPC、holiday-cn data 源、6h TTL / cache / fallback、peak/holiday/offpeak 三状態）、7 套祝日主題色（+fallback）全 panel 主題化 与 OKLab 8 档 chart、祝日 三言語音声、開発者「祝日主題強制」与 HUD/debug holiday 状態、開発者 mode master switch、icon 再設計（双轨 meter ring）、祝日 badge 只 panel header 1 箇所、暗色 screenshot 9 枚 再撮
+- `npm test` 140 件 全通過；WCAG 117 状態 0 違反（sourceHash 現 source 一致）；`npm pack` 36 file / 1,118,057 B
+- 四言語 README 与 AGENTS.md 版 / 分支 / tag 参照 0.4.0-rc.1.2 同期
+
 ## 2027-01-02T17:20:00+09:00
 
 **摘要**：docs(screenshots): 三言語 界面截图 再撮（暗色 theme、祝日 theme 與 開発者 UI 含）

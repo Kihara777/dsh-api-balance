@@ -4,6 +4,15 @@
 
 dsh-api-balance 软件更新维护日志。
 
+## 2027-01-02T21:34:09+09:00
+
+**摘要**：release 0.4.0-rc.1.2 — 中国法定节假日低谷计费、7 套节日主题、开发者开关与文档截图
+
+- `package.json` 0.4.0-rc.1.2；tag `v0.4.0-rc.1.2` 与分支 `release/v0.4.0-rc.1.2` 指向本次发布的提交
+- 自 0.4.0-rc.1.1 起的 21 个提交：中国法定节假日全天低谷计费（`lib/holidays.js`、`/api/api-balance/holidays` RPC、holiday-cn 数据源、6h TTL / 缓存 / 降级、三态 peak/holiday/offpeak）、7 套节日主题色（+fallback）整面板主题化与 OKLab 8 档图表、节假日三语语音、开发者「强制节假日主题」与 HUD/debug 的 holiday 状态、开发者模式总开关、图标重设计（双轨计量环）、徽章只留面板头部一处、九张暗色截图重拍
+- `npm test` 140 项全过；WCAG 117 状态 0 违规（sourceHash 与当前源码一致）；`npm pack` 36 文件 / 1,118,057 B
+- 四语 README 与 AGENTS.md 的版本 / 分支 / tag 引用同步为 0.4.0-rc.1.2
+
 ## 2027-01-02T17:20:00+09:00
 
 **摘要**：docs(screenshots): 三语界面截图重拍（暗色主题，含节假日主题与开发者 UI）

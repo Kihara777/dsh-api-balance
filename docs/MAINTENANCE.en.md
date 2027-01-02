@@ -4,6 +4,15 @@
 
 dsh-api-balance package update changelog.
 
+## 2027-01-02T21:34:09+09:00
+
+**Summary**: release 0.4.0-rc.1.2 — Chinese statutory-holiday off-peak billing, 7 festival themes, developer switch and docs screenshots
+
+- `package.json` 0.4.0-rc.1.2; tag `v0.4.0-rc.1.2` and branch `release/v0.4.0-rc.1.2` point at this release commit
+- 21 commits since 0.4.0-rc.1.1: Chinese statutory-holiday all-day off-peak billing (`lib/holidays.js`, `/api/api-balance/holidays` RPC, holiday-cn data source, 6h TTL / cache / fallback, tri-state peak/holiday/offpeak), 7 festival themes (+fallback) applied to the whole panel with OKLab 8-step charts, three-language holiday voice cue, developer "force holiday theme" with holiday state in HUD/debug, developer-mode master switch, redesigned icon (dual-track meter ring), holiday badge only in the panel header, nine dark-theme screenshots retaken
+- `npm test` 140 pass; WCAG 117 states, 0 violations (sourceHash matches current source); `npm pack` 36 files / 1,118,057 B
+- Four-language README and AGENTS.md version / branch / tag references synced to 0.4.0-rc.1.2
+
 ## 2027-01-02T17:20:00+09:00
 
 **Summary**: docs(screenshots): refreshed the three-language screenshots (dark theme, holiday theme + developer UI)
